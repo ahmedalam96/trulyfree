@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>PDF &amp; Image Toolkit</title>
 <meta name="claude:search" content="PDF and Image Toolkit. Also compresses, resizes, crops, converts (JPG, PNG, WebP, HEIC) and strips metadata from photos. PDF Toolkit is a free browser tool to merge, split, reorder, rotate, delete, compress, edit, sign and redact PDF pages. Drop in PDFs, drag page thumbnails into order, add text, images, highlights, drawings and a drawn or typed signature to a page, black out sensitive text permanently, then download one PDF or a ZIP of single pages. Files never leave your device. No watermark, no daily limit.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<script src="../lib/pdf-lib.min.js"></script>
+<script src="../lib/pdf.min.js"></script>
 <style>:root{--bg:#f6f7fb;--panel:#fff;--ink:#0f172a;--mute:#64748b;--line:#e2e8f0;--acc:#4f46e5;--btn:#4f46e5;--btn2:#7c3aed;--r:14px;--shadow:0 1px 2px rgba(15,23,42,.05),0 10px 28px -12px rgba(15,23,42,.16);--delbg:#fdecea;--addbg:#e6f6ec;--delmk:#f6b8b2;--addmk:#a7e3bf;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root{--bg:#0b1020;--panel:#131a33;--ink:#e6eaf5;--mute:#93a0bd;--line:#263153;--acc:#a5b4fc;--btn:#6366f1;--btn2:#8b5cf6;--shadow:0 1px 2px rgba(0,0,0,.3),0 12px 32px -14px rgba(0,0,0,.6);--delbg:#3a1f22;--addbg:#173525;--delmk:#7a2f33;--addmk:#25704a}}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
@@ -135,7 +135,16 @@ select,input[type=text]{font:13px "JetBrains Mono",monospace;background:var(--pa
 .tabs button[aria-selected=true]{background:linear-gradient(135deg,var(--btn),var(--btn2));color:#fff}
 [hidden]{display:none!important}
 
+.fpg{position:relative;margin:12px auto;width:fit-content;max-width:100%;background:#fff;box-shadow:0 2px 14px rgba(0,0,0,.25);border-radius:2px}
+.fpg canvas{display:block}
+.fpg .pl{position:absolute;left:6px;top:-9px;background:var(--acc);color:#fff;border-radius:999px;font-size:.72rem;padding:0 8px;z-index:2}
+.fpg .ff{position:absolute;box-sizing:border-box!important;border:1px solid rgba(79,70,229,.6)!important;background:rgba(99,102,241,.12)!important;color:#111!important;font-family:Helvetica,Arial,sans-serif!important;padding:0 2px!important;margin:0!important;border-radius:2px!important;min-width:0}
+.fpg .ff:focus{outline:2px solid #4f46e5!important;background:rgba(255,255,255,.95)!important}
+.fpg textarea.ff{resize:none;padding:2px 3px!important;white-space:pre-wrap;line-height:1.2;overflow:auto}
+.fpg input[type=checkbox].ff,.fpg input[type=radio].ff{accent-color:#4f46e5;padding:0!important}
+.fpg .sigf{position:absolute;border:1px dashed #94a3b8;color:#64748b;font-size:.68rem;display:flex;align-items:center;justify-content:center;background:rgba(148,163,184,.1)}
 </style>
+<link rel="icon" href="../icon-192.png"><link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#4f46e5"><link rel="apple-touch-icon" href="../icon-192.png">
 </head>
 <body>
 <main>
@@ -147,16 +156,22 @@ select,input[type=text]{font:13px "JetBrains Mono",monospace;background:var(--pa
 <label class="drop" id="dz"><input type="file" id="fi" accept="application/pdf,.pdf,image/*" multiple hidden><b>Drop PDFs or images here</b><br><span style="color:var(--mute)">or tap to choose files. Add several to merge them. Images are turned into PDF pages.</span></label>
 <div class="chips" id="chips"></div>
 <div class="msg" id="msg" role="status"></div>
+<div class="tb" id="lockrow" hidden><b id="lockname"></b><input type="password" id="lockpw" placeholder="Password" autocomplete="off"><button id="lockgo">Unlock and add</button><button class="g" id="lockx">Skip this file</button></div>
 <div id="work" hidden>
 <div class="tb">
-<button id="signTop">&#9997; Sign a page</button><button class="g" id="addBlank">Add blank page</button><button class="g" id="sa">Select all</button><button class="g" id="sn">Clear</button>
+<button id="signTop">&#9997; Sign a page</button><button class="g" id="fillBtn" hidden>&#128221; Fill form</button><button class="g" id="addBlank">Add blank page</button><button class="g" id="sa">Select all</button><button class="g" id="sn">Clear</button>
 <button class="g" id="rs">Rotate selected</button><button class="g" id="ds">Remove selected</button><button class="g" id="rv">Reverse order</button><button class="g" id="un" hidden>Undo remove</button>
 <span class="sp"></span><span id="cnt" style="color:var(--mute)"></span>
 </div>
 <div class="pgs" id="grid"></div>
 <p class="note">Drag pages to reorder, or use the arrows. Press <b>Edit &amp; sign</b> under any page to sign it, add text or images, draw, add shapes, highlight, white out or redact.</p>
 <div class="ex">
-<div class="tb" style="margin-top:0"><label>File size<select id="comp"><option value="none">Keep as is (text stays selectable)</option><option value="light">Compress: light (pages become images)</option><option value="strong">Compress: strong (smaller, lower quality)</option></select></label></div>
+<div class="tb" style="margin-top:0"><label>File size<select id="comp"><option value="none">Keep as is</option><option value="smart">Smaller, keep text sharp (recommended)</option><option value="smartx">Smallest, keep text sharp (photos shrink more)</option><option value="light">Flatten to images: light (text not selectable)</option><option value="strong">Flatten to images: strong (text not selectable)</option></select></label></div>
+<details style="margin-top:10px" id="protd"><summary style="cursor:pointer;font-weight:600">Password protect this PDF</summary>
+<div class="tb"><label>Password to open <input type="password" id="pw1" autocomplete="new-password" size="18"></label><label>Repeat it <input type="password" id="pw2" autocomplete="new-password" size="18"></label></div>
+<div class="tb"><label><input type="checkbox" id="pnp1"> Block printing</label><label><input type="checkbox" id="pnc1"> Block copying text</label><label><input type="checkbox" id="pne1"> Block editing</label></div>
+<p class="note">Applies to <b>Download PDF</b> and <b>Download selected pages only</b>. Uses AES 256-bit encryption, done on your device. Leave the password empty for no password. The block options are respected by Acrobat, browsers and most viewers, but they are not a lock against determined tools, so use a password for anything sensitive. If you forget the password, nobody can recover the file.</p>
+</details>
 <details style="margin-top:10px"><summary style="cursor:pointer;font-weight:600">Page numbers, header, footer, watermark and document info</summary>
 <div class="tb"><label><input type="checkbox" id="pn"> Page numbers</label><label>Position<select id="pnp"><option value="bc">Bottom center</option><option value="br">Bottom right</option><option value="bl">Bottom left</option><option value="tc">Top center</option><option value="tr">Top right</option><option value="tl">Top left</option></select></label><label>Format<select id="pnf"><option value="{n}">1</option><option value="Page {n}">Page 1</option><option value="Page {n} of {N}">Page 1 of N</option><option value="{n} / {N}">1 / N</option></select></label><label>Start at <input type="number" id="pns" value="1" min="0" style="width:64px"></label></div>
 <div class="tb"><label>Header <input type="text" id="ht" placeholder="Shown at the top of every page" size="28"></label><label>Footer <input type="text" id="ft" placeholder="Shown at the bottom, e.g. Confidential" size="28"></label></div>
@@ -167,6 +182,13 @@ select,input[type=text]{font:13px "JetBrains Mono",monospace;background:var(--pa
 <div class="sum" id="res"></div>
 </div>
 </div>
+
+<div class="modal" id="fm" hidden>
+<div class="mbox" role="dialog" aria-modal="true" aria-label="Fill form">
+<div class="tb" style="margin-top:0"><b>Fill form</b><label id="fmsel" hidden>File <select id="fmf"></select></label><span class="sp"></span><button class="g" id="fmClear">Clear entries</button><button id="fmDone">Done</button></div>
+<p class="note" id="fmnote"></p>
+<div id="fmpages"></div>
+</div></div>
 
 <div class="modal" id="mk" hidden>
 <div class="mbox" role="dialog" aria-modal="true" aria-label="Edit page">
@@ -233,7 +255,8 @@ select,input[type=text]{font:13px "JetBrains Mono",monospace;background:var(--pa
 var $=function(i){return document.getElementById(i)};
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
 function kb(n){return n>=1048576?(n/1048576).toFixed(2)+' MB':Math.max(1,Math.round(n/1024))+' KB'}
-if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc='../lib/pdf.worker.min.js';
+function PJ(f){return f.pjR||f.pj}
 var files=[],pages=[],uid=0,trash=null,busy=false,thumbRun=false,MAXP=400;
 function msg(t,bad){$('msg').textContent=t||'';$('msg').style.color=bad?'#b3261e':'var(--mute)'}
 function loadScript(u){return new Promise(function(ok,no){var s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=function(){no(new Error('Could not load a helper library. Check your connection.'))};document.head.appendChild(s)})}
@@ -259,19 +282,21 @@ async function addFiles(list){
   for(var k=0;k<list.length;k++){
     var f=list[k];
     try{
-      var bytes=await f.arrayBuffer(),pj=await pdfjsLib.getDocument({data:bytes.slice(0)}).promise;
+      var bytes=await f.arrayBuffer(),prep=await prepare(bytes),pj=await pdfjsLib.getDocument({data:prep.bytes.slice(0)}).promise;
+      bytes=prep.bytes;
       if(pages.length+pj.numPages>MAXP){msg('Limit is '+MAXP+' pages at a time. '+f.name+' was skipped.',1);continue}
-      var fi=files.length;files.push({name:f.name,bytes:bytes,pj:pj,size:f.size,gone:false,pc:pj.numPages});
+      var fi=files.length;files.push({name:f.name,bytes:bytes,pj:pj,size:f.size,gone:false,pc:pj.numPages,form:prep.form,fill:null});
       for(var i=0;i<pj.numPages;i++)pages.push({id:++uid,f:fi,i:i,rot:0,sel:false,marks:[],th:null,tw:0,thh:0});
     }catch(e){
-      msg(e&&e.name==='PasswordException'?f.name+' is password protected. Remove the password first, then add it again.':'Could not read '+f.name+': '+(e.message||'not a valid PDF'),1);
+      if(e&&e.name==='PasswordException'){locked.push({f:f});showLock();msg('')}
+      else msg('Could not read '+f.name+': '+(e.message||'not a valid PDF'),1);
     }
   }
   if(pages.length&&$('msg').style.color!=='rgb(179, 38, 30)')msg('');
-  grid();thumbs();
+  grid();thumbs();updFill();
 }
 async function renderThumb(p){
-  var pg=await files[p.f].pj.getPage(p.i+1),v1=pg.getViewport({scale:1}),sc=220/Math.max(v1.width,v1.height),vp=pg.getViewport({scale:sc});
+  var pg=await PJ(files[p.f]).getPage(p.i+1),v1=pg.getViewport({scale:1}),sc=220/Math.max(v1.width,v1.height),vp=pg.getViewport({scale:sc});
   var c=document.createElement('canvas');c.width=Math.ceil(vp.width);c.height=Math.ceil(vp.height);
   var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);
   await pg.render({canvasContext:x,viewport:vp}).promise;
@@ -372,7 +397,7 @@ function drawMarks(x,W,H,marks,preview,sel){
   });
 }
 async function rasterPage(p,sc,q){
-  var pg=await files[p.f].pj.getPage(p.i+1),eff=((pg.rotate||0)+p.rot)%360,v1=pg.getViewport({scale:1,rotation:eff});
+  var pg=await PJ(files[p.f]).getPage(p.i+1),eff=((pg.rotate||0)+p.rot)%360,v1=pg.getViewport({scale:1,rotation:eff});
   var cap=Math.sqrt(16e6/(v1.width*v1.height));if(sc>cap)sc=cap;
   var vp=pg.getViewport({scale:sc,rotation:eff}),c=document.createElement('canvas');c.width=Math.ceil(vp.width);c.height=Math.ceil(vp.height);
   var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);
@@ -382,7 +407,7 @@ async function rasterPage(p,sc,q){
   c.width=c.height=0;return{buf:buf,w:v1.width,h:v1.height};
 }
 function sameBox(pg){var a=pg.getMediaBox(),b=pg.getCropBox();return a.x===b.x&&a.y===b.y&&a.width===b.width&&a.height===b.height}
-var COMP={none:null,light:{s:1.5,q:.72},strong:{s:1.0,q:.55}};
+var COMP={none:null,smart:null,smartx:null,light:{s:1.5,q:.72},strong:{s:1.0,q:.55}},SMART={smart:{max:1600,q:.72},smartx:{max:1100,q:.55}};
 function rgbc(PL,h){return PL.rgb(parseInt(h.substr(1,2),16)/255,parseInt(h.substr(3,2),16)/255,parseInt(h.substr(5,2),16)/255)}
 function clean(t){return String(t).replace(/[^\x20-\x7E\xA0-\xFF]/g,'?')}
 function readOpts(){return{pn:$('pn').checked,pnp:$('pnp').value,pnf:$('pnf').value,start:parseInt($('pns').value,10)||0,ht:$('ht').value.trim(),ft:$('ft').value.trim(),wm:$('wm').value.trim(),wmo:+$('wmo').value/100,mt:$('mt').value.trim(),ma:$('ma').value.trim()}}
@@ -405,10 +430,10 @@ async function stamps(out,PL,o){
 }
 async function build(list,comp,prog){
   var PL=PDFLib,out=await PL.PDFDocument.create(),libs={},fonts={},flat=0,cfg=COMP[comp];
-  async function lib(fi){if(!libs[fi])libs[fi]=await PL.PDFDocument.load(files[fi].bytes.slice(0));return libs[fi]}
+  async function lib(fi){if(!libs[fi])libs[fi]=await PL.PDFDocument.load((files[fi].fbytes||files[fi].bytes).slice(0));return libs[fi]}
   for(var k=0;k<list.length;k++){
     var p=list[k];if(prog)prog(k+1,list.length);
-    var pj=await files[p.f].pj.getPage(p.i+1),eff=((pj.rotate||0)+p.rot)%360,red=p.marks.some(function(m){return m.type==='red'}),mk=p.marks,vec=false,L,src;
+    var pj=await PJ(files[p.f]).getPage(p.i+1),eff=((pj.rotate||0)+p.rot)%360,red=p.marks.some(function(m){return m.type==='red'}),mk=p.marks,vec=false,L,src;
     if(!cfg&&!red){L=await lib(p.f);src=L.getPage(p.i);vec=!mk.length||(eff===0&&sameBox(src)&&mk.every(function(m){return m.type!=='text'||winOk(m.str)}))}
     if(vec){
       var cp=(await out.copyPages(L,[p.i]))[0];if(p.rot)cp.setRotation(PL.degrees(eff));out.addPage(cp);
@@ -434,7 +459,7 @@ async function build(list,comp,prog){
       np.drawImage(im,{x:0,y:0,width:r.w,height:r.h});flat++;
     }
   }
-  var skipped=await stamps(out,PL,readOpts()),bytes=await out.save();return{bytes:bytes,flat:flat,skipped:skipped};
+  var shr=SMART[comp]?await shrinkImages(out,SMART[comp]):null,skipped=await stamps(out,PL,readOpts()),bytes=await out.save();return{bytes:bytes,flat:flat,skipped:skipped,shr:shr};
 }
 function save(blob,name){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove()}
 function baseName(){var f=files.filter(function(x){return !x.gone})[0];return f?f.name.replace(/\.pdf$/i,''):'document'}
@@ -454,28 +479,230 @@ async function buildSmart(list,comp,prog){
   return r;
 }
 function report(r,list,name){
-  $('res').innerHTML='<b>'+esc(name)+'</b> &middot; '+list.length+' pages &middot; '+kb(r.bytes.length)+' (sources: about '+kb(srcEst(list))+')'+(r.flat?' &middot; '+r.flat+' page'+(r.flat>1?'s':'')+' converted to images':'')+(r.skipped?'<br>Page numbers, header, footer and watermark were skipped on '+r.skipped+' rotated page'+(r.skipped>1?'s':'')+'.':'')+(r.note?'<br>'+esc(r.note):'');
+  $('res').innerHTML='<b>'+esc(name)+'</b> &middot; '+list.length+' pages &middot; '+kb(r.bytes.length)+' (sources: about '+kb(srcEst(list))+')'+(r.flat?' &middot; '+r.flat+' page'+(r.flat>1?'s':'')+' converted to images':'')+(r.skipped?'<br>Page numbers, header, footer and watermark were skipped on '+r.skipped+' rotated page'+(r.skipped>1?'s':'')+'.':'')+(r.shr&&r.shr.n?' &middot; '+r.shr.n+' image'+(r.shr.n>1?'s':'')+' shrunk, '+kb(r.shr.saved)+' saved':'')+(r.prot?' &middot; password protected':'')+(r.note?'<br>'+esc(r.note):'');
 }
 $('dl').onclick=function(){job(async function(){
-  if(!pages.length)return;var r=await buildSmart(pages,$('comp').value,prog),n=baseName()+(files.filter(function(f){return !f.gone}).length>1?'-merged':'-edited')+'.pdf';
+  if(!pages.length)return;var r=await buildSmart(pages,$('comp').value,prog);await protect(r);var n=baseName()+(files.filter(function(f){return !f.gone}).length>1?'-merged':'-edited')+'.pdf';
   report(r,pages,n);save(new Blob([r.bytes],{type:'application/pdf'}),n);
 })};
 $('dsel').onclick=function(){job(async function(){
-  var l=pages.filter(function(p){return p.sel});if(!l.length)return;var r=await buildSmart(l,$('comp').value,prog),n=baseName()+'-selected.pdf';
+  var l=pages.filter(function(p){return p.sel});if(!l.length)return;var r=await buildSmart(l,$('comp').value,prog);await protect(r);var n=baseName()+'-selected.pdf';
   report(r,l,n);save(new Blob([r.bytes],{type:'application/pdf'}),n);
 })};
 $('dimg').onclick=function(){job(async function(){
-  if(!pages.length)return;if(!window.JSZip)await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js');
+  if(!pages.length)return;if(!window.JSZip)await loadScript('../lib/jszip.min.js');
   var z=new JSZip(),pad=String(pages.length).length;
   for(var i=0;i<pages.length;i++){prog(i+1,pages.length);var r=await rasterPage(pages[i],2,.92);z.file(baseName()+'-page-'+String(i+1).padStart(pad,'0')+'.jpg',r.buf)}
   var b=await z.generateAsync({type:'blob'});$('res').innerHTML='<b>'+esc(baseName())+'-images.zip</b> &middot; '+pages.length+' images &middot; '+kb(b.size);save(b,baseName()+'-images.zip');
 })};
 $('dz2').onclick=function(){job(async function(){
-  if(!pages.length)return;if(!window.JSZip)await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js');
+  if(!pages.length)return;if(!window.JSZip)await loadScript('../lib/jszip.min.js');
   var z=new JSZip(),pad=String(pages.length).length,flat=0,tot=0;
   for(var i=0;i<pages.length;i++){prog(i+1,pages.length);var r=await build([pages[i]],$('comp').value);flat+=r.flat;tot+=r.bytes.length;z.file(String(i+1).padStart(pad,'0')+'-'+files[pages[i].f].name.replace(/\.pdf$/i,'')+'-p'+(pages[i].i+1)+'.pdf',r.bytes)}
   var b=await z.generateAsync({type:'blob'});$('res').innerHTML='<b>'+baseName()+'-pages.zip</b> &middot; '+pages.length+' files &middot; '+kb(b.size);save(b,baseName()+'-pages.zip');
 })};
+
+
+/* ---------- qpdf (passwords), smarter compression, form filling ---------- */
+var locked=[];
+async function qpdfRun(bytes,argsFn){
+  if(typeof window.Module!=='function')await loadScript('../lib/qpdf/qpdf.js');
+  var err=[],q=await window.Module({locateFile:function(){return new URL('../lib/qpdf/qpdf.wasm',location.href).href},noInitialRun:true,print:function(){},printErr:function(t){err.push(t)}});
+  q.FS.writeFile('/in.pdf',new Uint8Array(bytes));
+  var code;try{code=q.callMain(argsFn('/in.pdf','/out.pdf'))}catch(e){code=(e&&typeof e.status==='number')?e.status:2}
+  if(code!==0&&code!==3)throw new Error(err.join(' ')||'The password tool failed');
+  return q.FS.readFile('/out.pdf');
+}
+function showLock(){var l=locked[0];$('lockrow').hidden=!l;if(l){$('lockname').textContent=l.f.name+' needs a password.';$('lockpw').value='';$('lockpw').focus()}}
+$('lockgo').onclick=async function(){
+  var l=locked[0];if(!l)return;
+  try{
+    msg('Unlocking…');var pw=$('lockpw').value,bytes=new Uint8Array(await l.f.arrayBuffer());
+    var out=await qpdfRun(bytes,function(i,o){return['--password='+pw,'--decrypt',i,o]});
+    locked.shift();showLock();msg('');await addFiles([pseudo(l.f.name,out)]);
+  }catch(e){msg(/password/i.test(e.message||'')?'That password did not work. Try again.':'Could not unlock this file: '+(e.message||e),1)}
+};
+$('lockx').onclick=function(){locked.shift();showLock();msg('')};
+$('lockpw').onkeydown=function(e){if(e.key==='Enter')$('lockgo').click()};
+async function protect(r){
+  var u=$('pw1').value,u2=$('pw2').value,np=$('pnp1').checked,nc=$('pnc1').checked,ne=$('pne1').checked;
+  if(!u&&!np&&!nc&&!ne)return;
+  if(u!==u2)throw new Error('The two passwords do not match.');
+  var o=u||Array.prototype.map.call(crypto.getRandomValues(new Uint8Array(12)),function(b){return b.toString(16)}).join('')+'Xq';
+  var a=['--encrypt',u,o,'256'];
+  if(np)a.push('--print=none');if(nc)a.push('--extract=n');if(ne)a.push('--modify=none');
+  a.push('--');
+  r.bytes=await qpdfRun(r.bytes,function(i,out){return a.concat([i,out])});r.prot=true;
+}
+/* make sure pdf-lib can read the file (unlock owner-only encryption), and look for form fields */
+async function prepare(bytes){
+  var PL=PDFLib,u8=new Uint8Array(bytes),doc=null;
+  try{doc=await PL.PDFDocument.load(u8.slice(0),{updateMetadata:false})}
+  catch(e){
+    if(/encrypt/i.test(e.message||'')){
+      try{u8=await qpdfRun(u8,function(i,o){return['--decrypt',i,o]});doc=await PL.PDFDocument.load(u8.slice(0),{updateMetadata:false})}catch(x){return{bytes:bytes.slice?bytes:u8.buffer,form:null}}
+    }else return{bytes:bytes,form:null};
+  }
+  var out=u8.buffer.slice(u8.byteOffset,u8.byteOffset+u8.byteLength),form=null;
+  try{form=scanForm(doc)}catch(e){form=null}
+  return{bytes:out,form:form};
+}
+function scanForm(doc){
+  var PL=PDFLib,fl=doc.getForm().getFields();if(!fl.length)return null;
+  var pgs=doc.getPages(),pgOf={};
+  pgs.forEach(function(pg,i){var an=pg.node.Annots();if(an)for(var k=0;k<an.size();k++){var r=an.get(k);if(r)pgOf[String(r)]=i}});
+  var res=[];
+  fl.forEach(function(f){
+    var kind=f instanceof PL.PDFTextField?'text':f instanceof PL.PDFCheckBox?'check':f instanceof PL.PDFRadioGroup?'radio':f instanceof PL.PDFDropdown?'drop':f instanceof PL.PDFOptionList?'list':f instanceof PL.PDFSignature?'sig':'btn';
+    if(kind==='btn')return;
+    var o={name:f.getName(),kind:kind,ws:[],opts:[],init:kind==='check'?false:kind==='list'?[]:'',ro:false,tip:'',multi:false,max:0};
+    try{o.ro=f.isReadOnly()}catch(e){}
+    try{var tu=f.acroField.dict.lookupMaybe(PL.PDFName.of('TU'),PL.PDFString,PL.PDFHexString);if(tu)o.tip=tu.decodeText()}catch(e){}
+    try{
+      if(kind==='text'){o.multi=f.isMultiline();o.max=f.getMaxLength()||0;o.init=f.getText()||''}
+      else if(kind==='check')o.init=f.isChecked();
+      else if(kind==='radio'){o.opts=f.getOptions();o.init=f.getSelected()||''}
+      else if(kind==='drop'){o.opts=f.getOptions();o.init=(f.getSelected()||[])[0]||''}
+      else if(kind==='list'){o.opts=f.getOptions();o.init=f.getSelected()||[]}
+    }catch(e){}
+    var ws=f.acroField.getWidgets();
+    ws.forEach(function(w,wi){
+      var rc=w.getRectangle(),ref=null,pi=-1;
+      try{ref=doc.context.getObjectRef(w.dict)}catch(e){}
+      if(ref&&pgOf[String(ref)]!==undefined)pi=pgOf[String(ref)];
+      else{try{var P=w.P();if(P)pgs.forEach(function(pg,i){if(String(pg.ref)===String(P))pi=i})}catch(e){}}
+      if(pi<0||!rc.width||!rc.height)return;
+      var opt='';if(kind==='radio'){try{opt=o.opts.length===ws.length?o.opts[wi]:w.getOnValue().decodeText()}catch(e){}}
+      o.ws.push({p:pi,r:[rc.x,rc.y,rc.x+rc.width,rc.y+rc.height],o:opt});
+    });
+    if(o.ws.length)res.push(o);
+  });
+  return res.length?res:null;
+}
+function formFiles(){var a=[];files.forEach(function(f,i){if(!f.gone&&f.form)a.push(i)});return a}
+function updFill(){var n=formFiles().length;$('fillBtn').hidden=!n;if(n&&!updFill.said){updFill.said=1;msg('This PDF has fillable form fields. Press "Fill form" to type into them.')}}
+var fmFi=-1,fmVals={},fmTok=0;
+async function openFill(){
+  var ff=formFiles();if(!ff.length)return;
+  $('fmf').innerHTML=ff.map(function(i){return'<option value="'+i+'">'+esc(files[i].name)+'</option>'}).join('');$('fmsel').hidden=ff.length<2;
+  $('fm').hidden=false;document.body.style.overflow='hidden';await paintFill(ff[0]);
+}
+function initVals(f){var v={};f.form.forEach(function(o){v[o.name]=o.init});return v}
+function keepFill(){
+  if(fmFi<0)return;var f=files[fmFi],base=initVals(f),ch={};
+  Object.keys(fmVals).forEach(function(n){if(JSON.stringify(fmVals[n])!==JSON.stringify(base[n]))ch[n]=fmVals[n]});
+  f.fill=Object.keys(ch).length?ch:null;
+}
+async function paintFill(fi){
+  var my=++fmTok,f=files[fi];fmFi=fi;
+  var vals=initVals(f);if(f.fill)Object.keys(f.fill).forEach(function(n){vals[n]=f.fill[n]});fmVals=vals;
+  var host=$('fmpages');host.innerHTML='';
+  var nf=f.form.filter(function(o){return o.kind!=='sig'}).length,ns=f.form.length-nf;
+  $('fmnote').textContent=nf+' field'+(nf===1?'':'s')+' found. Click a highlighted box and type. Use Tab to jump to the next one.'+(ns?' '+ns+' signature field'+(ns>1?'s are':' is')+' shown dashed. Use "Sign a page" on the main screen for those.':'');
+  var byPage={};f.form.forEach(function(o){o.ws.forEach(function(w){(byPage[w.p]=byPage[w.p]||[]).push({o:o,w:w})})});
+  var idx=Object.keys(byPage).map(Number).sort(function(a,b){return a-b}),cssW=Math.min(860,Math.max(280,$('fm').querySelector('.mbox').clientWidth-40));
+  for(var k=0;k<idx.length;k++){
+    var pi=idx[k],pg=await f.pj.getPage(pi+1),b=pg.getViewport({scale:1}),sc=cssW/b.width,vp=pg.getViewport({scale:sc}),hi=pg.getViewport({scale:sc*1.5});
+    var c=document.createElement('canvas');c.width=Math.ceil(hi.width);c.height=Math.ceil(hi.height);c.style.width=Math.ceil(vp.width)+'px';c.style.height=Math.ceil(vp.height)+'px';
+    var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);
+    await pg.render({canvasContext:x,viewport:hi,annotationMode:0}).promise;
+    if(my!==fmTok)return;
+    var wrap=document.createElement('div');wrap.className='fpg';wrap.style.width=Math.ceil(vp.width)+'px';wrap.appendChild(c);
+    var lab=document.createElement('span');lab.className='pl';lab.textContent='Page '+(pi+1);wrap.appendChild(lab);
+    byPage[pi].forEach(function(it){wrap.appendChild(fieldEl(it.o,it.w,vp))});
+    host.appendChild(wrap);
+  }
+  if(!idx.length)host.innerHTML='<p class="note">No fillable fields were found on the pages.</p>';
+}
+function fieldEl(o,w,vp){
+  var r=vp.convertToViewportRectangle(w.r),L=Math.min(r[0],r[2]),T=Math.min(r[1],r[3]),W=Math.abs(r[2]-r[0]),H=Math.abs(r[3]-r[1]),el;
+  if(o.kind==='sig'){el=document.createElement('div');el.className='sigf';el.textContent='Signature';}
+  else if(o.kind==='check'){el=document.createElement('input');el.type='checkbox';el.className='ff';el.checked=!!fmVals[o.name];el.onchange=function(){fmVals[o.name]=el.checked}}
+  else if(o.kind==='radio'){el=document.createElement('input');el.type='radio';el.className='ff';el.name='r_'+o.name;el.checked=fmVals[o.name]===w.o&&w.o!=='';el.onchange=function(){if(el.checked)fmVals[o.name]=w.o}}
+  else if(o.kind==='drop'||o.kind==='list'){
+    el=document.createElement('select');el.className='ff';if(o.kind==='list'){el.multiple=true}
+    var cur=fmVals[o.name];if(o.kind==='drop')el.innerHTML='<option value=""></option>';
+    o.opts.forEach(function(t){var op=document.createElement('option');op.value=op.textContent=t;op.selected=o.kind==='list'?(cur||[]).indexOf(t)>=0:cur===t;el.appendChild(op)});
+    el.onchange=function(){fmVals[o.name]=o.kind==='list'?[].filter.call(el.options,function(x){return x.selected}).map(function(x){return x.value}):el.value};
+  }else{
+    el=document.createElement(o.multi?'textarea':'input');if(!o.multi)el.type='text';el.className='ff';el.value=fmVals[o.name]||'';if(o.max)el.maxLength=o.max;
+    el.oninput=function(){fmVals[o.name]=el.value};
+  }
+  el.style.left=L+'px';el.style.top=T+'px';el.style.width=W+'px';el.style.height=H+'px';
+  if(o.kind==='text'||o.kind==='drop')el.style.fontSize=Math.max(8,Math.min(15,(o.multi?14:H*.68)))+'px';
+  if(o.tip)el.title=o.tip;else el.title=o.name;
+  if(o.ro&&o.kind!=='sig')el.disabled=true;
+  return el;
+}
+async function applyFill(fi){
+  var f=files[fi];
+  if(!f.fill){f.fbytes=null;f.pjR=null;return}
+  var PL=PDFLib,doc=await PL.PDFDocument.load(f.bytes.slice(0),{updateMetadata:false}),form=doc.getForm(),bad=0,fixed=0;
+  Object.keys(f.fill).forEach(function(n){
+    var fld,v=f.fill[n];try{fld=form.getField(n)}catch(e){return}
+    try{
+      if(fld instanceof PL.PDFTextField){var t=String(v||'').replace(/\r\n?/g,'\n');var c=t.replace(/[^\n\x20-\x7E\xA0-\xFF]/g,'?');if(c!==t)fixed++;if(c)fld.setText(c);else fld.setText(undefined)}
+      else if(fld instanceof PL.PDFCheckBox){if(v)fld.check();else fld.uncheck()}
+      else if(fld instanceof PL.PDFRadioGroup){if(v)fld.select(v);else fld.clear()}
+      else if(fld instanceof PL.PDFDropdown){if(v)fld.select(v);else fld.clear()}
+      else if(fld instanceof PL.PDFOptionList){if(v&&v.length)fld.select(v);else fld.clear()}
+    }catch(e){bad++}
+  });
+  try{form.updateFieldAppearances()}catch(e){bad++}
+  try{form.flatten()}catch(e){}
+  f.fbytes=await doc.save();f.pjR=await pdfjsLib.getDocument({data:f.fbytes.slice(0)}).promise;
+  return{bad:bad,fixed:fixed};
+}
+$('fillBtn').onclick=openFill;
+$('fmf').onchange=function(){keepFill();paintFill(+this.value)};
+$('fmClear').onclick=function(){if(fmFi<0)return;files[fmFi].fill=null;var fi=fmFi;paintFill(fi)};
+$('fmDone').onclick=async function(){
+  keepFill();var fi=fmFi;$('fm').hidden=true;document.body.style.overflow='';
+  var r;
+  try{msg('Applying your entries…');r=await applyFill(fi)}catch(e){msg('Could not apply the form entries: '+(e.message||e),1);return}
+  pages.forEach(function(p){if(p.f===fi){p.th=null;p.err=0}});grid();thumbs();
+  msg(files[fi].fill?'Your form entries are saved in the document. Download the PDF to keep them.'+(r&&r.fixed?' Characters outside the standard Latin set were replaced with ?.':'')+(r&&r.bad?' Some fields could not be filled.':''):'');
+};
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('fm').hidden)$('fmDone').click()});
+async function shrinkImages(doc,lv){
+  var PL=PDFLib,N=PL.PDFName.of,objs=doc.context.enumerateIndirectObjects(),n=0,saved=0;
+  function nm(o){return o&&o.constructor&&o instanceof PL.PDFName?o.decodeText():''}
+  function num(o){return o&&o.asNumber?o.asNumber():0}
+  for(var i=0;i<objs.length;i++){
+    var ref=objs[i][0],o=objs[i][1];if(!(o instanceof PL.PDFRawStream))continue;
+    var d=o.dict;if(nm(d.get(N('Subtype')))!=='Image')continue;
+    if(d.has(N('Mask'))||d.has(N('Decode'))||nm(d.get(N('ImageMask')))==='true'||(d.get(N('ImageMask'))&&d.get(N('ImageMask')).value===true))continue;
+    var flt=d.get(N('Filter')),fn=nm(flt);if(!fn||(fn!=='DCTDecode'&&fn!=='FlateDecode'))continue;
+    var w=num(d.get(N('Width'))),h=num(d.get(N('Height'))),bpc=num(d.get(N('BitsPerComponent')))||8,csr=d.lookup(N('ColorSpace')),cs=nm(csr),nc=0;
+    if(!w||!h||bpc!==8)continue;
+    if(cs==='DeviceRGB')nc=3;else if(cs==='DeviceGray')nc=1;
+    else if(csr instanceof PL.PDFArray&&nm(csr.get(0))==='ICCBased'){try{var ic=csr.lookup(1);nc=num(ic.dict.get(N('N')))}catch(e){nc=0}}
+    if(nc!==1&&nc!==3)continue;
+    var orig=o.contents.length;if(orig<30000)continue;
+    var m=Math.max(w,h),k=m>lv.max?lv.max/m:1,cw=Math.max(1,Math.round(w*k)),ch=Math.max(1,Math.round(h*k));
+    if(fn==='DCTDecode'&&k===1&&orig<w*h*.3)continue;
+    var c=document.createElement('canvas');c.width=cw;c.height=ch;var x=c.getContext('2d');
+    try{
+      if(fn==='DCTDecode'){
+        var bm=await createImageBitmap(new Blob([o.contents],{type:'image/jpeg'}));x.imageSmoothingQuality='high';x.drawImage(bm,0,0,cw,ch);bm.close&&bm.close();
+      }else{
+        if(d.has(N('DecodeParms'))&&!d.lookup(N('DecodeParms')).get)continue;
+        var raw=PL.decodePDFRawStream(o).decode();if(raw.length<w*h*nc)continue;
+        var id=new ImageData(w,h),px=id.data;
+        for(var q=0,t=0;q<w*h;q++){if(nc===3){px[t++]=raw[q*3];px[t++]=raw[q*3+1];px[t++]=raw[q*3+2]}else{px[t++]=raw[q];px[t++]=raw[q];px[t++]=raw[q]}px[t++]=255}
+        if(k===1)x.putImageData(id,0,0);else{var c0=document.createElement('canvas');c0.width=w;c0.height=h;c0.getContext('2d').putImageData(id,0,0);x.imageSmoothingQuality='high';x.drawImage(c0,0,0,cw,ch);c0.width=c0.height=0}
+      }
+      var blob=await new Promise(function(r){c.toBlob(r,'image/jpeg',lv.q)});
+      if(!blob)continue;var nb=new Uint8Array(await blob.arrayBuffer());
+      if(nb.length>orig*(fn==='DCTDecode'?.9:.8))continue;
+      var dict={Type:'XObject',Subtype:'Image',Width:cw,Height:ch,ColorSpace:'DeviceRGB',BitsPerComponent:8,Filter:'DCTDecode'};
+      if(d.has(N('SMask')))dict.SMask=d.get(N('SMask'));
+      doc.context.assign(ref,doc.context.stream(nb,dict));n++;saved+=orig-nb.length;
+    }catch(e){}
+    c.width=c.height=0;
+  }
+  return{n:n,saved:saved};
+}
 
 /* ---------- edit modal ---------- */
 var cur=null,mode='sig',tok=0,drag=null,sigMode='draw',pen=false,lastPt=null,hasInk=false,sel=null,mv=null,liveInk=null,imgSrc=null,imgCv=null;
@@ -497,7 +724,7 @@ function step(d){var i=byId(cur.id)+d;if(i>=0&&i<pages.length){cur=pages[i];sel=
 $('mPrev').onclick=function(){step(-1)};$('mNext').onclick=function(){step(1)};
 async function paintMk(){
   var my=++tok,p=cur,n=byId(p.id)+1;$('mkt').textContent='Page '+n+' of '+pages.length;$('mPrev').disabled=n<2;$('mNext').disabled=n>=pages.length;
-  var pg=await files[p.f].pj.getPage(p.i+1),eff=((pg.rotate||0)+p.rot)%360,v1=pg.getViewport({scale:1,rotation:eff});
+  var pg=await PJ(files[p.f]).getPage(p.i+1),eff=((pg.rotate||0)+p.rot)%360,v1=pg.getViewport({scale:1,rotation:eff});
   var cssW=Math.min(900,Math.max(280,$('mk').querySelector('.mbox').clientWidth-40)),sc=cssW/v1.width*1.25,vp=pg.getViewport({scale:sc,rotation:eff});
   var c=document.createElement('canvas');c.width=Math.ceil(vp.width);c.height=Math.ceil(vp.height);
   var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);
@@ -662,7 +889,7 @@ async function prep(f){
   var blob=f;
   if(/image\/hei[cf]/i.test(f.type)||/\.hei[cf]$/i.test(f.name)){
     it.heic=true;
-    if(!window.heic2any)await loadScript('https://cdnjs.cloudflare.com/ajax/libs/heic2any/0.0.4/heic2any.min.js');
+    if(!window.heic2any)await loadScript('../lib/heic2any.min.js');
     var r=await heic2any({blob:f,toType:'image/jpeg',quality:.92});blob=Array.isArray(r)?r[0]:r;
     it.type='image/jpeg';
   }else{
@@ -751,7 +978,7 @@ $('dl').onclick=async function(){
   var ok=items.filter(function(i){return i.out});if(!ok.length)return;
   if(ok.length===1){one1(items.indexOf(ok[0]));return}
   try{
-    if(!window.JSZip)await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js');
+    if(!window.JSZip)await loadScript('../lib/jszip.min.js');
     var z=new JSZip(),used={};
     ok.forEach(function(it){var n=it.name+'-edited',k=n,c=1;while(used[k+it.ext])k=n+'-'+(++c);used[k+it.ext]=1;z.file(k+'.'+it.ext,it.out)});
     save(await z.generateAsync({type:'blob'}),'images.zip');
@@ -785,5 +1012,6 @@ $('topdf').onclick=function(){
 };
 })();
 </script>
+<script>if('serviceWorker'in navigator&&/^https?:/.test(location.protocol))addEventListener('load',function(){navigator.serviceWorker.register('../sw.js').catch(function(){})})</script>
 </body>
 </html>

@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>TrulyFree: free tools you would normally pay for</title>
-<meta name="claude:search" content="TrulyFree is a modern landing page for four free in-browser tools: PDF and image toolkit with signing, OCR, invoice maker and resume builder. Gradient hero, colorful tool cards with icons, and a privacy-first message. Light and dark themes.">
+<meta name="claude:search" content="TrulyFree is a modern landing page for four free in-browser tools: PDF and image toolkit with form filling, signing and password protection, OCR, invoice maker and resume builder. Gradient hero, colorful tool cards with icons, and a privacy-first message. Light and dark themes.">
 <meta name="description" content="Free browser tools with no ads, no subscriptions and no watermarks: PDF and image toolkit, OCR, invoice maker and resume builder. Nothing is uploaded.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%234f46e5'/%3E%3Cpath d='M30 32h40M30 50h40M30 68h24' stroke='white' stroke-width='9' stroke-linecap='round'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="fonts/fonts.css">
 <style>
 :root{--bg:#f6f7fb;--panel:#fff;--ink:#0f172a;--mute:#64748b;--line:#e2e8f0;--acc:#4f46e5;--btn:#4f46e5;--btn2:#7c3aed;--shadow:0 1px 2px rgba(15,23,42,.05),0 12px 32px -14px rgba(15,23,42,.2);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root{--bg:#0b1020;--panel:#131a33;--ink:#e6eaf5;--mute:#93a0bd;--line:#263153;--acc:#a5b4fc;--btn:#6366f1;--btn2:#8b5cf6;--shadow:0 1px 2px rgba(0,0,0,.3),0 14px 34px -16px rgba(0,0,0,.7)}}
@@ -68,11 +68,12 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 @media(max-width:560px){.hero{padding:44px 0 24px}nav a.l{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
+<link rel="icon" href="icon-192.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#4f46e5"><link rel="apple-touch-icon" href="icon-192.png">
 </head>
 <body>
 <nav><div class="wrap"><div class="brand"><span class="logo"><svg viewBox="0 0 24 24"><path d="M6 7h12M6 12h12M6 17h8"/></svg></span>TrulyFree</div><span class="sp"></span><a class="l" href="#tools">Tools</a><a class="l" href="#why">Why TrulyFree</a></div></nav>
 <header class="hero"><div class="wrap">
-<span class="pill"><i></i>100% free &middot; No signup &middot; Runs in your browser</span>
+<span class="pill"><i></i>100% free &middot; No signup &middot; Works offline</span>
 <h1>Free tools you would normally <em>pay for.</em></h1>
 <p class="lede">Sign and edit PDFs, shrink photos, read scans, send invoices, build a resume. No ads, no subscriptions, no watermarks. Your files never leave your device.</p>
 <div class="cta"><a class="btn p" href="#tools">Browse the tools</a><a class="btn g" href="tools/pdf-toolkit.html">Sign a PDF</a></div>
@@ -83,7 +84,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 <h2>The tools</h2>
 <p class="sub">Everything you usually hit a paywall for, in one place.</p>
 <div class="cards">
-<a class="card" href="tools/pdf-toolkit.html" style="--g:linear-gradient(135deg,#6366f1,#8b5cf6);--c:#6366f1"><div class="ic"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></div><h3>PDF &amp; Image Toolkit</h3><p>Sign, edit, merge, split, reorder, compress and redact PDFs. Add text, shapes, highlights, page numbers and a watermark. Also compresses, resizes, crops and converts photos.</p><div class="tags"><b>Sign</b><b>Merge</b><b>Redact</b><b>Edit</b></div><div class="go">Open tool<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div></a>
+<a class="card" href="tools/pdf-toolkit.html" style="--g:linear-gradient(135deg,#6366f1,#8b5cf6);--c:#6366f1"><div class="ic"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></div><h3>PDF &amp; Image Toolkit</h3><p>Fill in and sign forms, edit, merge, split, compress, password-protect and redact PDFs. Also compresses, resizes, crops and converts photos.</p><div class="tags"><b>Sign</b><b>Merge</b><b>Redact</b><b>Edit</b></div><div class="go">Open tool<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div></a>
 <a class="card" href="tools/ocr-scan-to-text.html" style="--g:linear-gradient(135deg,#f59e0b,#ef4444);--c:#f59e0b"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M8 9h8M8 12h8M8 15h5"/></svg></div><h3>OCR: Scan to Text</h3><p>Turn scans and photos into editable text or a searchable PDF, with confidence scores for every page.</p><div class="tags"><b>14 languages</b><b>Searchable PDF</b></div><div class="go">Open tool<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div></a>
 <a class="card" href="tools/invoice-maker.html" style="--g:linear-gradient(135deg,#ec4899,#f43f5e);--c:#ec4899"><div class="ic"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></div><h3>Invoice Maker</h3><p>Create a clean PDF invoice with your logo, tax and totals. No signup and no invoice cap.</p><div class="tags"><b>20 currencies</b><b>Logo</b><b>PDF</b></div><div class="go">Open tool<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div></a>
 <a class="card" href="tools/resume-builder.html" style="--g:linear-gradient(135deg,#0ea5e9,#6366f1);--c:#0ea5e9"><div class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2.5"/><circle cx="12" cy="9.5" r="2.4"/><path d="M7.5 17c.8-2.2 2.5-3.2 4.5-3.2s3.7 1 4.5 3.2"/></svg></div><h3>Resume Builder</h3><p>Build an ATS-friendly resume with a live preview and save it as PDF. No paywall at the download step.</p><div class="tags"><b>3 layouts</b><b>ATS-friendly</b></div><div class="go">Open tool<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div></a>
@@ -94,12 +95,13 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 <h2>Why TrulyFree</h2>
 <p class="sub">Built for the day-to-day jobs that should not cost a subscription.</p>
 <div class="feat">
-<div class="f"><div class="ic" style="--g:linear-gradient(135deg,#22c55e,#14b8a6);--c:#22c55e"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div><h3>Private by design</h3><p>Your files are processed on your device. There is no server to send them to.</p></div>
+<div class="f"><div class="ic" style="--g:linear-gradient(135deg,#22c55e,#14b8a6);--c:#22c55e"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div><h3>Private by design</h3><p>Your files are processed on your device. There is no server to send them to, and after your first visit the tools keep working with no connection. You can check by turning off Wi-Fi.</p></div>
 <div class="f"><div class="ic" style="--g:linear-gradient(135deg,#6366f1,#8b5cf6);--c:#6366f1"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5c0-1 1.1-1.7 2.5-1.7s2.5.7 2.5 1.7-1 1.5-2.5 1.9-2.5.8-2.5 1.9 1.1 1.7 2.5 1.7 2.5-.7 2.5-1.7"/></svg></div><h3>Actually free</h3><p>No ads, no trials, no watermarks and no daily limits. Nothing is held back for a paid plan.</p></div>
 <div class="f"><div class="ic" style="--g:linear-gradient(135deg,#f59e0b,#ef4444);--c:#f59e0b"><svg viewBox="0 0 24 24"><path d="M13 3 5 14h6l-1 7 8-11h-6z"/></svg></div><h3>Instant</h3><p>No installs and no accounts. Open a page, drop a file in and get the result.</p></div>
 </div>
 </div></section>
 </main>
 <footer><div class="wrap"><span>TrulyFree &middot; free tools, no catch.</span><span>More tools on the way.</span></div></footer>
+<script>if('serviceWorker'in navigator&&/^https?:/.test(location.protocol))addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})</script>
 </body>
 </html>

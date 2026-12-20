@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>OCR: Scan to Text</title>
 <meta name="claude:search" content="OCR Scan to Text is a free browser tool that reads text from photos, screenshots and scanned PDFs. Choose a language (English, Spanish, French, German, Portuguese, Italian, Arabic, Urdu, Hindi, Russian, Chinese, Japanese, Korean, Turkish), get editable text with a confidence score, copy it, download a .txt file, or download a searchable PDF. Runs on your device, files are never uploaded, no page limits or signup.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"></script>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<script src="../lib/pdf.min.js"></script>
+<script src="../lib/tesseract/tesseract.min.js"></script>
 <style>:root{--bg:#f6f7fb;--panel:#fff;--ink:#0f172a;--mute:#64748b;--line:#e2e8f0;--acc:#4f46e5;--btn:#4f46e5;--btn2:#7c3aed;--r:14px;--shadow:0 1px 2px rgba(15,23,42,.05),0 10px 28px -12px rgba(15,23,42,.16);--delbg:#fdecea;--addbg:#e6f6ec;--delmk:#f6b8b2;--addmk:#a7e3bf;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root{--bg:#0b1020;--panel:#131a33;--ink:#e6eaf5;--mute:#93a0bd;--line:#263153;--acc:#a5b4fc;--btn:#6366f1;--btn2:#8b5cf6;--shadow:0 1px 2px rgba(0,0,0,.3),0 12px 32px -14px rgba(0,0,0,.6);--delbg:#3a1f22;--addbg:#173525;--delmk:#7a2f33;--addmk:#25704a}}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
@@ -109,6 +109,7 @@ select{font:13px "JetBrains Mono",monospace;background:var(--panel);color:var(--
 @media(prefers-color-scheme:dark){.lo{color:#ffc857}}
 .note{color:var(--mute);font-size:.9rem}
 </style>
+<link rel="icon" href="../icon-192.png"><link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#4f46e5"><link rel="apple-touch-icon" href="../icon-192.png">
 </head>
 <body>
 <main>
@@ -133,7 +134,7 @@ select{font:13px "JetBrains Mono",monospace;background:var(--panel);color:var(--
 <script>
 var $=function(i){return document.getElementById(i)};
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
-if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc='../lib/pdf.worker.min.js';
 var q=[],res=[],busy=false,MAXP=40,MAXSIDE=3000;
 function msg(t,bad){$('msg').textContent=t||'';$('msg').style.color=bad?'#b3261e':'var(--mute)'}
 function loadScript(u){return new Promise(function(ok,no){var s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=function(){no(new Error('Could not load a helper library. Check your connection.'))};document.head.appendChild(s)})}
@@ -200,7 +201,7 @@ async function* sources(f){
   }
   var blob=f;
   if(/hei[cf]/i.test(f.type)||/\.hei[cf]$/i.test(f.name)){
-    if(!window.heic2any)await loadScript('https://cdnjs.cloudflare.com/ajax/libs/heic2any/0.0.4/heic2any.min.js');
+    if(!window.heic2any)await loadScript('../lib/heic2any.min.js');
     var r=await heic2any({blob:f,toType:'image/jpeg',quality:.92});blob=Array.isArray(r)?r[0]:r;
   }
   var bmp;
@@ -219,8 +220,10 @@ async function run(){
   if(busy||!q.length)return;busy=true;chips();$('go').disabled=true;$('go').textContent='Working…';msg('Starting the reader…');bar(0);
   var lang=$('lang').value,worker=null,done=0,state={label:'',n:0,t:0};
   try{
+    var abs=function(p){return new URL(p,location.href).href};
     worker=await Tesseract.createWorker(lang,1,{
-      langPath:'https://cdn.jsdelivr.net/npm/@tesseract.js-data/'+lang+'/4.0.0_best_int',gzip:true,
+      workerPath:abs('../lib/tesseract/worker.min.js'),corePath:abs('../lib/tesseract'),
+      langPath:lang==='eng'?abs('../lib/tesseract/lang'):'https://cdn.jsdelivr.net/npm/@tesseract.js-data/'+lang+'/4.0.0_best_int',gzip:true,
       logger:function(m){
         if(m.status==='recognizing text'){bar((state.n-1+m.progress)/Math.max(1,state.t));msg('Reading '+state.label+' ('+Math.round(m.progress*100)+'%)')}
         else if(/loading|initializing/.test(m.status)){msg('Loading '+(/language/.test(m.status)?'language data':'reader')+'…')}
@@ -263,7 +266,7 @@ $('dp').onclick=async function(){
   try{
     var ps=res.filter(function(r){return r.pdf});if(!ps.length){msg('No PDF output is available for these pages.',1);return}
     b.disabled=true;b.textContent='Building…';
-    if(!window.PDFLib)await loadScript('https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js');
+    if(!window.PDFLib)await loadScript('../lib/pdf-lib.min.js');
     var out=await PDFLib.PDFDocument.create();
     for(var i=0;i<ps.length;i++){var d=await PDFLib.PDFDocument.load(ps[i].pdf),cp=await out.copyPages(d,d.getPageIndices());cp.forEach(function(p){out.addPage(p)})}
     save(new Blob([await out.save()],{type:'application/pdf'}),'scan-searchable.pdf');
@@ -271,5 +274,6 @@ $('dp').onclick=async function(){
   b.disabled=false;b.textContent=t;
 };
 </script>
+<script>if('serviceWorker'in navigator&&/^https?:/.test(location.protocol))addEventListener('load',function(){navigator.serviceWorker.register('../sw.js').catch(function(){})})</script>
 </body>
 </html>
