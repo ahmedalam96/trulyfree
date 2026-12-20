@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OCR: Scan to Text</title>
+<meta name="claude:search" content="OCR Scan to Text is a free browser tool that reads text from photos, screenshots and scanned PDFs. Choose a language (English, Spanish, French, German, Portuguese, Italian, Arabic, Urdu, Hindi, Russian, Chinese, Japanese, Korean, Turkish), get editable text with a confidence score, copy it, download a .txt file, or download a searchable PDF. Runs on your device, files are never uploaded, no page limits or signup.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"></script>
+<style>:root{--bg:#f6f7fb;--panel:#fff;--ink:#0f172a;--mute:#64748b;--line:#e2e8f0;--acc:#4f46e5;--btn:#4f46e5;--btn2:#7c3aed;--r:14px;--shadow:0 1px 2px rgba(15,23,42,.05),0 10px 28px -12px rgba(15,23,42,.16);--delbg:#fdecea;--addbg:#e6f6ec;--delmk:#f6b8b2;--addmk:#a7e3bf;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1020;--panel:#131a33;--ink:#e6eaf5;--mute:#93a0bd;--line:#263153;--acc:#a5b4fc;--btn:#6366f1;--btn2:#8b5cf6;--shadow:0 1px 2px rgba(0,0,0,.3),0 12px 32px -14px rgba(0,0,0,.6);--delbg:#3a1f22;--addbg:#173525;--delmk:#7a2f33;--addmk:#25704a}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*:before,*:after{box-sizing:inherit}
+body{margin:0;background-color:var(--bg);background-image:radial-gradient(900px 420px at 85% -8%,rgba(99,102,241,.14),transparent 70%),radial-gradient(700px 360px at -8% 2%,rgba(236,72,153,.08),transparent 70%);background-repeat:no-repeat;color:var(--ink);font:16px/1.55 Inter,"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:1200px;margin:0 auto;padding:20px 16px 48px}
+h1{font-family:"Bricolage Grotesque",Inter,system-ui,sans-serif;font-weight:800;font-size:clamp(1.9rem,6.5vw,3.2rem);line-height:1.05;margin:8px 0 10px;letter-spacing:-.02em}
+.lede{color:var(--mute);max-width:62ch;margin:0 0 16px}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;align-items:center}
+.opts label{display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--panel);padding:5px 10px;border-radius:999px;font-size:.9rem;cursor:pointer}
+.opts select{font:inherit;background:transparent;color:var(--ink);border:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);min-width:0}
+.bh{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 12px;border-bottom:1px solid var(--line);font-weight:600}
+.bh small{color:var(--mute);font-weight:400;margin-left:8px}
+textarea{font:13px/1.5 "JetBrains Mono",ui-monospace,monospace;display:block;margin:0;padding:12px;border:0;background:transparent;color:var(--ink);resize:vertical;width:100%;white-space:pre;overflow:auto}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+button{font:inherit;font-weight:600;font-size:.92rem;border:1px solid transparent;background:linear-gradient(135deg,var(--btn),var(--btn2));color:#fff;border-radius:10px;padding:7px 14px;cursor:pointer;transition:transform .12s,box-shadow .12s,filter .12s;box-shadow:0 1px 2px rgba(79,70,229,.25)}
+button:hover:not(:disabled){filter:brightness(1.06);box-shadow:0 6px 16px -6px rgba(79,70,229,.5)}button:active:not(:disabled){transform:translateY(1px)}
+button.g{background:var(--panel);color:var(--ink);border-color:var(--line);box-shadow:none}button.g:hover:not(:disabled){background:var(--bg);filter:none;box-shadow:none;border-color:var(--mute)}
+button[aria-pressed=true]{background:linear-gradient(135deg,var(--btn),var(--btn2));border-color:transparent;color:#fff}
+button:disabled{opacity:.45;cursor:not-allowed}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0;align-items:center}
+.sum{margin:8px 0 10px;color:var(--mute)}.sum b{color:var(--ink)}
+.msg{color:#b3261e;min-height:1.2em}
+.tw{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:var(--r)}
+table{border-collapse:collapse;width:100%;font:12.5px/1.45 "JetBrains Mono",ui-monospace,monospace}
+td,th{text-align:left}
+th{font-family:"Bricolage Grotesque",sans-serif;color:var(--mute);padding:6px 10px;border-bottom:1px solid var(--line)}
+td.ln{color:var(--mute);text-align:right;user-select:none}
+td.c{white-space:pre-wrap;word-break:break-word;width:50%}
+td.d{background:var(--delbg)}td.a{background:var(--addbg)}td.e{background:transparent}
+mark{border-radius:2px;color:inherit}
+td.d mark{background:var(--delmk)}td.a mark{background:var(--addmk)}
+
+
+.box,.tw,.sg,.ex{box-shadow:var(--shadow)}
+input[type=text],input[type=number],input[type=email],input[type=date],select,textarea.in{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 10px}
+input[type=text]:focus,input[type=number]:focus,select:focus,textarea:focus{outline:2px solid var(--acc);outline-offset:1px;border-color:transparent}
+input[type=range],input[type=checkbox],input[type=radio]{accent-color:var(--btn)}
+.drop{transition:border-color .15s,background .15s,transform .15s}.drop:hover,.drop.on{border-color:var(--btn)!important;background:rgba(99,102,241,.06)!important}
+.drop b{font-size:1.05rem}
+.chip,.ml span{border-radius:999px!important}
+.bt-back{margin:0 0 10px}
+.bt-back a{display:inline-flex;align-items:center;gap:8px;padding:5px 14px 5px 6px;border:1px solid var(--line);background:var(--panel);border-radius:999px;color:var(--ink)!important;font-weight:600;font-size:.88rem;text-decoration:none!important;box-shadow:var(--shadow)}
+.bt-back .lm{width:22px;height:22px;border-radius:7px;background:linear-gradient(135deg,var(--btn),var(--btn2));display:inline-block}
+.bt-back a:hover{border-color:var(--btn)}
+h1{background:linear-gradient(120deg,var(--ink) 40%,var(--btn));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+
+input,select,textarea{box-sizing:border-box!important;max-width:100%}
+select{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif!important;font-size:.92rem;appearance:none;-webkit-appearance:none;padding-right:30px!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 11px center;cursor:pointer}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 11px center!important}
+input[type=file]{width:100%;font-size:.82rem}
+input[type=color]{width:46px;height:34px;padding:2px!important;border-radius:10px;border:1px solid var(--line);background:var(--panel);cursor:pointer}
+input[type=color]::-webkit-color-swatch-wrapper{padding:2px}input[type=color]::-webkit-color-swatch{border:0;border-radius:7px}
+input[type=file]{font:inherit;font-size:.9rem;color:var(--mute);max-width:100%}
+input[type=file]::file-selector-button{font:inherit;font-weight:600;font-size:.88rem;margin-right:10px;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+input[type=file]::file-selector-button:hover{border-color:var(--btn)}
+input[type=range]{height:4px}
+label{color:var(--mute)}
+details>summary{cursor:pointer}
+::placeholder{color:color-mix(in srgb,var(--mute) 70%,transparent)}
+.chips .chip,.chip{background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow)}
+.ex,.sg,.box,.tw{border-radius:16px}
+.drop{color:var(--ink)}
+[hidden]{display:none!important}
+
+select{font:13px "JetBrains Mono",monospace;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:4px 6px;max-width:100%}
+.drop{display:block;border:2px dashed var(--line);border-radius:16px;padding:28px 16px;text-align:center;background:var(--panel);cursor:pointer}
+.drop.on{border-color:var(--acc)}
+.drop b{font-size:1.1rem}
+.qh{display:flex;align-items:baseline;justify-content:space-between;margin:18px 0 8px;font-weight:700}.qh span{font-weight:400;color:var(--mute);font-size:.9rem}
+.qg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.qc{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column}
+.qc .th{height:130px;display:flex;align-items:center;justify-content:center;background:repeating-conic-gradient(var(--line) 0 25%,transparent 0 50%) 0 0/14px 14px;overflow:hidden}
+.qc .th img{max-width:100%;max-height:130px;display:block;background:#fff}
+.qc .th b{color:var(--mute);font-size:.85rem}
+.qc .in{padding:8px 10px;font-size:.84rem;line-height:1.3;min-width:0}
+.qc .nm{font-weight:600;word-break:break-all;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.qc .mt{color:var(--mute);margin-top:2px}
+.qc .x{position:absolute;top:6px;right:6px;width:26px;height:26px;padding:0;border-radius:50%;line-height:1;font-size:1rem;background:var(--panel);box-shadow:var(--shadow)}
+.qc.rd{opacity:.55}
+.pb2{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:12px;padding:12px}
+.pb2 img.pv{width:100%;border:1px solid var(--line);border-radius:8px;background:#fff;align-self:start}
+@media(max-width:700px){.pb2{grid-template-columns:minmax(0,1fr)}.pb2 img.pv{max-width:260px}}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.chip{display:flex;gap:6px;align-items:center;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:3px 6px 3px 12px;font-size:.88rem}
+.chip button{padding:0 8px;border-radius:999px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:14px 0}.row[hidden]{display:none}
+.row.cfg{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow)}
+.row label{display:flex;gap:6px;align-items:center}
+.prog{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin:8px 0}
+.prog i{display:block;height:100%;width:0;background:var(--acc);transition:width .2s}
+.pg{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);margin:12px 0}
+.pg .bh span.cf{font-weight:400;font-size:.88rem}
+.pg textarea{height:100%;min-height:240px;border:1px solid var(--line);border-radius:10px;background:var(--bg);white-space:pre-wrap;font:14px/1.55 "JetBrains Mono",ui-monospace,monospace}
+.lo{color:#b35900}
+@media(prefers-color-scheme:dark){.lo{color:#ffc857}}
+.note{color:var(--mute);font-size:.9rem}
+</style>
+</head>
+<body>
+<main>
+<style>@media print{.bt-back{display:none!important}}</style><p class="bt-back"><a href="../index.html"><span class="lm"></span>Benchtop<span style="color:var(--mute);font-weight:500">&nbsp;&middot; all tools</span></a></p>
+<h1>OCR: Scan to Text</h1>
+<p class="lede">Read text out of photos, screenshots and scanned PDFs. Edit the result, copy it, save it as a text file, or make a searchable PDF. The reading happens on your device, so your documents are never uploaded.</p>
+<label class="drop" id="dz"><input type="file" id="fi" accept="image/*,application/pdf,.pdf,.heic,.heif" multiple hidden><b>Drop scans, photos or PDFs here</b><br><span style="color:var(--mute)">or tap to choose files</span></label>
+<div id="qwrap" hidden><div class="qh">Ready to read <span id="qcount"></span></div><div class="qg" id="chips"></div></div>
+<div class="row cfg">
+<label>Language of the text <select id="lang">
+<option value="eng">English</option><option value="spa">Spanish</option><option value="fra">French</option><option value="deu">German</option><option value="por">Portuguese</option><option value="ita">Italian</option><option value="tur">Turkish</option><option value="rus">Russian</option><option value="ara">Arabic</option><option value="urd">Urdu</option><option value="hin">Hindi</option><option value="chi_sim">Chinese (Simplified)</option><option value="jpn">Japanese</option><option value="kor">Korean</option></select></label>
+<label><input type="checkbox" id="cl" checked> Clean up the scan first (grayscale and contrast)</label>
+<button id="go" disabled>Extract text</button><button class="g" id="clr">Clear all</button>
+</div>
+<p class="note">The first run downloads the language data (a few MB), then it is cached by your browser. PDFs are read up to 40 pages at a time.</p>
+<div class="prog" id="pb" hidden><i id="pf"></i></div>
+<div class="msg" id="msg" role="status"></div>
+<div id="out"></div>
+<div class="row" id="act" hidden><button id="cp">Copy all text</button><button class="g" id="dt">Download .txt</button><button class="g" id="dp">Download searchable PDF</button></div>
+<p class="note" id="pn" hidden>The searchable PDF contains the page images with the recognized text placed invisibly behind them, so you can search and select text. It uses the recognized text as it was, before your edits.</p>
+</main>
+<script>
+var $=function(i){return document.getElementById(i)};
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+var q=[],res=[],busy=false,MAXP=40,MAXSIDE=3000;
+function msg(t,bad){$('msg').textContent=t||'';$('msg').style.color=bad?'#b3261e':'var(--mute)'}
+function loadScript(u){return new Promise(function(ok,no){var s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=function(){no(new Error('Could not load a helper library. Check your connection.'))};document.head.appendChild(s)})}
+function sz(n){return n>=1048576?(n/1048576).toFixed(1)+' MB':Math.max(1,Math.round(n/1024))+' KB'}
+function chips(){
+  $('qwrap').hidden=!q.length;$('qcount').textContent=q.length+' file'+(q.length===1?'':'s')+(busy?'':'. Press Extract text when ready.');
+  $('chips').innerHTML=q.map(function(it,i){
+    var f=it.f,th=it.th?'<img src="'+it.th+'" alt="Preview of '+esc(f.name)+'">':'<b>'+(it.heic?'HEIC photo':it.pdf?'Loading preview…':'No preview')+'</b>';
+    return'<div class="qc'+(it.done?' rd':'')+'"><div class="th">'+th+'</div><div class="in"><div class="nm">'+esc(f.name)+'</div><div class="mt">'+(it.pdf?'PDF'+(it.pages?', '+it.pages+' page'+(it.pages>1?'s':''):'')+' · ':'')+sz(f.size)+'</div></div><button class="g x" data-i="'+i+'" aria-label="Remove '+esc(f.name)+'">&times;</button></div>';
+  }).join('');
+  $('go').disabled=!q.length||busy;
+}
+async function preview(it){
+  var f=it.f;
+  try{
+    if(it.pdf){
+      var doc=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise;it.pages=doc.numPages;
+      var pg=await doc.getPage(1),v=pg.getViewport({scale:1}),vp=pg.getViewport({scale:240/v.width}),c=document.createElement('canvas');
+      c.width=Math.ceil(vp.width);c.height=Math.ceil(vp.height);var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);
+      await pg.render({canvasContext:x,viewport:vp}).promise;it.th=c.toDataURL('image/jpeg',.7);
+    }else if(!it.heic){
+      var bm=await createImageBitmap(f,{imageOrientation:'from-image'}),k=Math.min(1,320/bm.width),d=document.createElement('canvas');
+      d.width=Math.max(1,Math.round(bm.width*k));d.height=Math.max(1,Math.round(bm.height*k));d.getContext('2d').drawImage(bm,0,0,d.width,d.height);it.th=d.toDataURL('image/jpeg',.7);
+    }
+  }catch(e){it.pdf=false}
+  chips();
+}
+$('chips').onclick=function(e){var b=e.target.closest('button');if(!b||busy)return;q.splice(+b.getAttribute('data-i'),1);chips();if(!q.length)msg('')};
+function add(list){
+  list=[].slice.call(list).filter(function(f){return/^image\//.test(f.type)||/pdf/i.test(f.type)||/\.(pdf|jpe?g|png|webp|bmp|gif|hei[cf]|tiff?)$/i.test(f.name)});
+  if(!list.length){msg('Choose images or PDF files.',1);return}
+  list.forEach(function(f){var it={f:f,pdf:/pdf/i.test(f.type)||/\.pdf$/i.test(f.name),heic:/hei[cf]/i.test(f.type)||/\.hei[cf]$/i.test(f.name),th:null,pages:0};q.push(it);preview(it)});msg(list.length+' file'+(list.length>1?'s':'')+' added. Choose the language, then press Extract text.');chips();$('qwrap').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+$('fi').onchange=function(){add(this.files);this.value=''};
+var dz=$('dz');
+['dragenter','dragover'].forEach(function(e){dz.addEventListener(e,function(ev){ev.preventDefault();dz.classList.add('on')})});
+['dragleave','drop'].forEach(function(e){dz.addEventListener(e,function(ev){ev.preventDefault();dz.classList.remove('on')})});
+dz.addEventListener('drop',function(ev){add(ev.dataTransfer.files)});
+document.addEventListener('paste',function(e){var f=[].slice.call(e.clipboardData&&e.clipboardData.files||[]);if(f.length)add(f)});
+
+function fit(c){
+  var m=Math.max(c.width,c.height);if(m<=MAXSIDE)return c;
+  var s=MAXSIDE/m,d=document.createElement('canvas');d.width=Math.round(c.width*s);d.height=Math.round(c.height*s);
+  var x=d.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(c,0,0,d.width,d.height);c.width=c.height=0;return d;
+}
+function clean(c){
+  var x=c.getContext('2d'),d=x.getImageData(0,0,c.width,c.height),a=d.data,n=a.length/4,h=new Uint32Array(256),i,g;
+  for(i=0;i<a.length;i+=4){g=(a[i]*299+a[i+1]*587+a[i+2]*114)/1000|0;a[i]=a[i+1]=a[i+2]=g;h[g]++}
+  var lo=0,hi=255,s=0;while(lo<254&&(s+=h[lo])<n*.02)lo++;s=0;while(hi>1&&(s+=h[hi])<n*.02)hi--;
+  if(hi-lo>=40){var k=255/(hi-lo);for(i=0;i<a.length;i+=4){g=(a[i]-lo)*k;g=g<0?0:g>255?255:g;a[i]=a[i+1]=a[i+2]=g}}
+  x.putImageData(d,0,0);return c;
+}
+async function* sources(f){
+  var isPdf=/pdf/i.test(f.type)||/\.pdf$/i.test(f.name);
+  if(isPdf){
+    var doc=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise;
+    for(var i=1;i<=doc.numPages;i++){
+      var pg=await doc.getPage(i),v1=pg.getViewport({scale:1}),sc=Math.min(2.5,MAXSIDE/Math.max(v1.width,v1.height)),vp=pg.getViewport({scale:sc}),c=document.createElement('canvas');
+      c.width=Math.ceil(vp.width);c.height=Math.ceil(vp.height);var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);
+      await pg.render({canvasContext:x,viewport:vp}).promise;
+      yield{label:f.name+(doc.numPages>1?' (page '+i+' of '+doc.numPages+')':''),canvas:c,pages:doc.numPages};
+    }
+    return;
+  }
+  var blob=f;
+  if(/hei[cf]/i.test(f.type)||/\.hei[cf]$/i.test(f.name)){
+    if(!window.heic2any)await loadScript('https://cdnjs.cloudflare.com/ajax/libs/heic2any/0.0.4/heic2any.min.js');
+    var r=await heic2any({blob:f,toType:'image/jpeg',quality:.92});blob=Array.isArray(r)?r[0]:r;
+  }
+  var bmp;
+  try{bmp=await createImageBitmap(blob,{imageOrientation:'from-image'})}
+  catch(e){bmp=await new Promise(function(ok,no){var im=new Image();im.onload=function(){im.width=im.naturalWidth;im.height=im.naturalHeight;ok(im)};im.onerror=function(){no(new Error('This image format is not supported'))};im.src=URL.createObjectURL(blob)})}
+  var c2=document.createElement('canvas');c2.width=bmp.width;c2.height=bmp.height;var x2=c2.getContext('2d');x2.fillStyle='#fff';x2.fillRect(0,0,c2.width,c2.height);x2.drawImage(bmp,0,0);
+  yield{label:f.name,canvas:fit(c2),pages:1};
+}
+function thumb(c){var k=Math.min(1,520/c.width),d=document.createElement('canvas');d.width=Math.max(1,Math.round(c.width*k));d.height=Math.max(1,Math.round(c.height*k));d.getContext('2d').drawImage(c,0,0,d.width,d.height);return d.toDataURL('image/jpeg',.7)}
+function bar(p){$('pb').hidden=false;$('pf').style.width=Math.round(p*100)+'%'}
+function card(r,i){
+  var lo=r.conf<60?' <span class="lo">Low confidence. A sharper, straighter photo will read better.</span>':'';
+  return'<div class="pg"><div class="bh"><span>'+esc(r.label)+'</span><span class="cf">confidence '+Math.round(r.conf)+'%'+lo+'</span></div><div class="pb2"><img class="pv" src="'+r.th+'" alt="Scanned page"><textarea data-i="'+i+'" dir="auto" spellcheck="false">'+esc(r.text)+'</textarea></div></div>';
+}
+async function run(){
+  if(busy||!q.length)return;busy=true;chips();$('go').disabled=true;$('go').textContent='Working…';msg('Starting the reader…');bar(0);
+  var lang=$('lang').value,worker=null,done=0,state={label:'',n:0,t:0};
+  try{
+    worker=await Tesseract.createWorker(lang,1,{
+      langPath:'https://cdn.jsdelivr.net/npm/@tesseract.js-data/'+lang+'/4.0.0_best_int',gzip:true,
+      logger:function(m){
+        if(m.status==='recognizing text'){bar((state.n-1+m.progress)/Math.max(1,state.t));msg('Reading '+state.label+' ('+Math.round(m.progress*100)+'%)')}
+        else if(/loading|initializing/.test(m.status)){msg('Loading '+(/language/.test(m.status)?'language data':'reader')+'…')}
+      }
+    });
+    var jobs=q.map(function(x){return x.f});q.forEach(function(x){x.done=true});chips();
+    var total=0;
+    for(var j=0;j<jobs.length&&total<MAXP;j++){
+      try{
+        for await(var s of sources(jobs[j])){
+          if(total>=MAXP){s.canvas.width=s.canvas.height=0;msg('Stopped at '+MAXP+' pages.',1);break}
+          total++;state.label=s.label;state.n=total;state.t=Math.max(total,state.t);
+          var th=thumb(s.canvas);
+          if($('cl').checked)clean(s.canvas);
+          var o=await worker.recognize(s.canvas,{},{pdf:true}),d=o.data;
+          res.push({th:th,label:s.label,text:(d.text||'').replace(/\s+$/,''),conf:d.confidence||0,pdf:d.pdf?new Uint8Array(d.pdf):null});
+          s.canvas.width=s.canvas.height=0;done++;
+          $('out').innerHTML=res.map(card).join('');
+        }
+      }catch(e){msg('Could not read '+jobs[j].name+': '+(e.message||e),1)}
+    }
+    if(done){bar(1);msg('Done. '+done+' page'+(done>1?'s':'')+' read. You can edit the text below.');$('act').hidden=false;$('pn').hidden=false}
+    else if(!$('msg').textContent||$('msg').style.color!=='rgb(179, 38, 30)')msg('Nothing was read.',1);
+  }catch(e){
+    msg('Could not load the reader or the language data. Check your connection and try again. ('+(e.message||e)+')',1);
+    q.forEach(function(x){x.done=false});
+  }
+  if(worker)try{await worker.terminate()}catch(e){}
+  busy=false;$('go').textContent='Extract text';q=[];chips();setTimeout(function(){$('pb').hidden=true},800);
+}
+$('go').onclick=run;
+$('clr').onclick=function(){if(busy)return;q=[];res=[];$('out').innerHTML='';$('act').hidden=true;$('pn').hidden=true;msg('');chips()};
+$('out').oninput=function(e){var t=e.target;if(t.tagName==='TEXTAREA')res[+t.getAttribute('data-i')].text=t.value};
+function allText(){return res.map(function(r,i){return(res.length>1?'--- '+r.label+' ---\n':'')+r.text}).join('\n\n')}
+function save(blob,name){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove()}
+$('cp').onclick=function(){var b=this;if(navigator.clipboard)navigator.clipboard.writeText(allText()).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy all text'},1400)},function(){b.textContent='Copy failed'})};
+$('dt').onclick=function(){save(new Blob([allText()],{type:'text/plain;charset=utf-8'}),'scan-text.txt')};
+$('dp').onclick=async function(){
+  var b=this,t=b.textContent;
+  try{
+    var ps=res.filter(function(r){return r.pdf});if(!ps.length){msg('No PDF output is available for these pages.',1);return}
+    b.disabled=true;b.textContent='Building…';
+    if(!window.PDFLib)await loadScript('https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js');
+    var out=await PDFLib.PDFDocument.create();
+    for(var i=0;i<ps.length;i++){var d=await PDFLib.PDFDocument.load(ps[i].pdf),cp=await out.copyPages(d,d.getPageIndices());cp.forEach(function(p){out.addPage(p)})}
+    save(new Blob([await out.save()],{type:'application/pdf'}),'scan-searchable.pdf');
+  }catch(e){msg('Could not build the PDF: '+(e.message||e),1)}
+  b.disabled=false;b.textContent=t;
+};
+</script>
+</body>
+</html>

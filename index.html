@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Benchtop: free tools you would normally pay for</title>
+<meta name="claude:search" content="Benchtop is a modern landing page for four free in-browser tools: PDF and image toolkit with signing, OCR, invoice maker and resume builder. Gradient hero, colorful tool cards with icons, and a privacy-first message. Light and dark themes.">
+<meta name="description" content="Free browser tools with no ads, no subscriptions and no watermarks: PDF and image toolkit, OCR, invoice maker and resume builder. Nothing is uploaded.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%234f46e5'/%3E%3Cpath d='M30 32h40M30 50h40M30 68h24' stroke='white' stroke-width='9' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#f6f7fb;--panel:#fff;--ink:#0f172a;--mute:#64748b;--line:#e2e8f0;--acc:#4f46e5;--btn:#4f46e5;--btn2:#7c3aed;--shadow:0 1px 2px rgba(15,23,42,.05),0 12px 32px -14px rgba(15,23,42,.2);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1020;--panel:#131a33;--ink:#e6eaf5;--mute:#93a0bd;--line:#263153;--acc:#a5b4fc;--btn:#6366f1;--btn2:#8b5cf6;--shadow:0 1px 2px rgba(0,0,0,.3),0 14px 34px -16px rgba(0,0,0,.7)}}
+*,*:before,*:after{box-sizing:inherit}
+html{scroll-behavior:smooth}
+body{margin:0;background-color:var(--bg);background-image:radial-gradient(900px 480px at 85% -10%,rgba(99,102,241,.2),transparent 70%),radial-gradient(700px 400px at -10% 0,rgba(236,72,153,.12),transparent 70%);background-repeat:no-repeat;color:var(--ink);font:17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:5;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 78%,transparent);border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
+nav .wrap{display:flex;align-items:center;gap:20px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;font:800 1.15rem "Bricolage Grotesque",Inter,sans-serif;letter-spacing:-.01em}
+.logo{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--btn),var(--btn2));display:grid;place-items:center;box-shadow:0 6px 14px -6px rgba(79,70,229,.7)}
+.logo svg{width:16px;height:16px;stroke:#fff;fill:none;stroke-width:2.6;stroke-linecap:round}
+nav .sp{flex:1}
+nav a.l{color:var(--mute);text-decoration:none;font-weight:500;font-size:.95rem}
+nav a.l:hover{color:var(--ink)}
+.hero{padding:72px 0 40px}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border:1px solid var(--line);background:var(--panel);border-radius:999px;font-size:.85rem;font-weight:500;color:var(--mute);box-shadow:var(--shadow)}
+.pill i{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.2)}
+h1{font:800 clamp(2.5rem,8.5vw,4.8rem)/1.02 "Bricolage Grotesque",Inter,sans-serif;letter-spacing:-.035em;margin:22px 0 18px;max-width:14ch}
+h1 em{font-style:normal;background:linear-gradient(120deg,var(--btn),#ec4899);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.lede{color:var(--mute);max-width:54ch;margin:0 0 30px;font-size:1.15rem}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:12px;font-weight:600;text-decoration:none;font-size:1rem;transition:transform .15s,box-shadow .15s}
+.btn.p{background:linear-gradient(135deg,var(--btn),var(--btn2));color:#fff;box-shadow:0 10px 24px -10px rgba(79,70,229,.8)}
+.btn.p:hover{transform:translateY(-2px);box-shadow:0 14px 28px -10px rgba(79,70,229,.9)}
+.btn.g{background:var(--panel);color:var(--ink);border:1px solid var(--line)}
+.btn.g:hover{border-color:var(--btn)}
+.trust{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:34px;color:var(--mute);font-size:.95rem}
+.trust span{display:flex;align-items:center;gap:8px}
+.trust svg{width:18px;height:18px;stroke:#22c55e;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+h2{font:800 clamp(1.7rem,4.5vw,2.3rem)/1.1 "Bricolage Grotesque",Inter,sans-serif;letter-spacing:-.02em;margin:0 0 8px}
+.sub{color:var(--mute);margin:0 0 28px;max-width:56ch}
+section{padding:36px 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+a.card{position:relative;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:24px;color:inherit;text-decoration:none;box-shadow:var(--shadow);transition:transform .18s,border-color .18s,box-shadow .18s;overflow:hidden}
+a.card:before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--g);opacity:0;transition:opacity .18s}
+a.card:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--btn) 45%,var(--line))}
+a.card:hover:before{opacity:1}
+.ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:var(--g);box-shadow:0 10px 20px -10px var(--c);margin-bottom:18px}
+.ic svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+a.card h3{font:700 1.3rem "Bricolage Grotesque",Inter,sans-serif;margin:0 0 6px;letter-spacing:-.01em}
+a.card p{margin:0 0 16px;color:var(--mute);font-size:.98rem;flex:1}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.tags b{font-weight:500;font-size:.78rem;padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--btn) 9%,transparent);color:var(--acc)}
+.go{display:flex;align-items:center;gap:6px;font-weight:600;color:var(--acc);font-size:.95rem}
+.go svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .18s}
+a.card:hover .go svg{transform:translateX(4px)}
+.soon{border:2px dashed var(--line)!important;background:transparent!important;box-shadow:none!important;display:flex;flex-direction:column;border-radius:20px;padding:24px}.soon .ic{--g:var(--line);box-shadow:none}.soon .ic svg{stroke:var(--mute)}.soon h3{font:700 1.3rem "Bricolage Grotesque",Inter,sans-serif;margin:0 0 6px}.soon p{margin:0;color:var(--mute)}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.f{padding:24px;border-radius:20px;border:1px solid var(--line);background:color-mix(in srgb,var(--panel) 70%,transparent)}
+.f .ic{width:42px;height:42px;border-radius:12px;margin-bottom:14px}
+.f .ic svg{width:21px;height:21px}
+.f h3{font:700 1.15rem "Bricolage Grotesque",Inter,sans-serif;margin:0 0 6px}
+.f p{margin:0;color:var(--mute);font-size:.97rem}
+footer{margin-top:40px;border-top:1px solid var(--line);padding:26px 0 44px;color:var(--mute);font-size:.92rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:8px}
+@media(max-width:560px){.hero{padding:44px 0 24px}nav a.l{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><div class="brand"><span class="logo"><svg viewBox="0 0 24 24"><path d="M6 7h12M6 12h12M6 17h8"/></svg></span>Benchtop</div><span class="sp"></span><a class="l" href="#tools">Tools</a><a class="l" href="#why">Why Benchtop</a></div></nav>
+<header class="hero"><div class="wrap">
+<span class="pill"><i></i>100% free &middot; No signup &middot; Runs in your browser</span>
+<h1>Free tools you would normally <em>pay for.</em></h1>
+<p class="lede">Sign and edit PDFs, shrink photos, read scans, send invoices, build a resume. No ads, no subscriptions, no watermarks. Your files never leave your device.</p>
+<div class="cta"><a class="btn p" href="#tools">Browse the tools</a><a class="btn g" href="tools/pdf-toolkit.html">Sign a PDF</a></div>
+<div class="trust"><span><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>No watermarks</span><span><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>No daily limits</span><span><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>Nothing uploaded</span></div>
+</div></header>
+<main>
+<section id="tools"><div class="wrap">
+<h2>The tools</h2>
+<p class="sub">Everything you usually hit a paywall for, in one place.</p>
+<div class="cards">
+<a class="card" href="tools/pdf-toolkit.html" style="--g:linear-gradient(135deg,#6366f1,#8b5cf6);--c:#6366f1"><div class="ic"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></div><h3>PDF &amp; Image Toolkit</h3><p>Sign, edit, merge, split, reorder, compress and redact PDFs. Add text, shapes, highlights, page numbers and a watermark. Also compresses, resizes, crops and converts photos.</p><div class="tags"><b>Sign</b><b>Merge</b><b>Redact</b><b>Edit</b></div><div class="go">Open tool<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div></a>
+<a class="card" href="tools/ocr-scan-to-text.html" style="--g:linear-gradient(135deg,#f59e0b,#ef4444);--c:#f59e0b"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M8 9h8M8 12h8M8 15h5"/></svg></div><h3>OCR: Scan to Text</h3><p>Turn scans and photos into editable text or a searchable PDF, with confidence scores for every page.</p><div class="tags"><b>14 languages</b><b>Searchable PDF</b></div><div class="go">Open tool<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div></a>
+<a class="card" href="tools/invoice-maker.html" style="--g:linear-gradient(135deg,#ec4899,#f43f5e);--c:#ec4899"><div class="ic"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></div><h3>Invoice Maker</h3><p>Create a clean PDF invoice with your logo, tax and totals. No signup and no invoice cap.</p><div class="tags"><b>20 currencies</b><b>Logo</b><b>PDF</b></div><div class="go">Open tool<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div></a>
+<a class="card" href="tools/resume-builder.html" style="--g:linear-gradient(135deg,#0ea5e9,#6366f1);--c:#0ea5e9"><div class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2.5"/><circle cx="12" cy="9.5" r="2.4"/><path d="M7.5 17c.8-2.2 2.5-3.2 4.5-3.2s3.7 1 4.5 3.2"/></svg></div><h3>Resume Builder</h3><p>Build an ATS-friendly resume with a live preview and save it as PDF. No paywall at the download step.</p><div class="tags"><b>3 layouts</b><b>ATS-friendly</b></div><div class="go">Open tool<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div></a>
+<div class="card soon"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></div><h3>More coming</h3><p>Have a tool you keep paying for? It could be next.</p></div>
+</div>
+</div></section>
+<section id="why"><div class="wrap">
+<h2>Why Benchtop</h2>
+<p class="sub">Built for the day-to-day jobs that should not cost a subscription.</p>
+<div class="feat">
+<div class="f"><div class="ic" style="--g:linear-gradient(135deg,#22c55e,#14b8a6);--c:#22c55e"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div><h3>Private by design</h3><p>Your files are processed on your device. There is no server to send them to.</p></div>
+<div class="f"><div class="ic" style="--g:linear-gradient(135deg,#6366f1,#8b5cf6);--c:#6366f1"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5c0-1 1.1-1.7 2.5-1.7s2.5.7 2.5 1.7-1 1.5-2.5 1.9-2.5.8-2.5 1.9 1.1 1.7 2.5 1.7 2.5-.7 2.5-1.7"/></svg></div><h3>Actually free</h3><p>No ads, no trials, no watermarks and no daily limits. Nothing is held back for a paid plan.</p></div>
+<div class="f"><div class="ic" style="--g:linear-gradient(135deg,#f59e0b,#ef4444);--c:#f59e0b"><svg viewBox="0 0 24 24"><path d="M13 3 5 14h6l-1 7 8-11h-6z"/></svg></div><h3>Instant</h3><p>No installs and no accounts. Open a page, drop a file in and get the result.</p></div>
+</div>
+</div></section>
+</main>
+<footer><div class="wrap"><span>Benchtop &middot; free tools, no catch.</span><span>More tools on the way.</span></div></footer>
+</body>
+</html>

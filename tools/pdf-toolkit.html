@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PDF &amp; Image Toolkit</title>
+<meta name="claude:search" content="PDF and Image Toolkit. Also compresses, resizes, crops, converts (JPG, PNG, WebP, HEIC) and strips metadata from photos. PDF Toolkit is a free browser tool to merge, split, reorder, rotate, delete, compress, edit, sign and redact PDF pages. Drop in PDFs, drag page thumbnails into order, add text, images, highlights, drawings and a drawn or typed signature to a page, black out sensitive text permanently, then download one PDF or a ZIP of single pages. Files never leave your device. No watermark, no daily limit.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<style>:root{--bg:#f6f7fb;--panel:#fff;--ink:#0f172a;--mute:#64748b;--line:#e2e8f0;--acc:#4f46e5;--btn:#4f46e5;--btn2:#7c3aed;--r:14px;--shadow:0 1px 2px rgba(15,23,42,.05),0 10px 28px -12px rgba(15,23,42,.16);--delbg:#fdecea;--addbg:#e6f6ec;--delmk:#f6b8b2;--addmk:#a7e3bf;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1020;--panel:#131a33;--ink:#e6eaf5;--mute:#93a0bd;--line:#263153;--acc:#a5b4fc;--btn:#6366f1;--btn2:#8b5cf6;--shadow:0 1px 2px rgba(0,0,0,.3),0 12px 32px -14px rgba(0,0,0,.6);--delbg:#3a1f22;--addbg:#173525;--delmk:#7a2f33;--addmk:#25704a}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*:before,*:after{box-sizing:inherit}
+body{margin:0;background-color:var(--bg);background-image:radial-gradient(900px 420px at 85% -8%,rgba(99,102,241,.14),transparent 70%),radial-gradient(700px 360px at -8% 2%,rgba(236,72,153,.08),transparent 70%);background-repeat:no-repeat;color:var(--ink);font:16px/1.55 Inter,"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:1200px;margin:0 auto;padding:20px 16px 48px}
+h1{font-family:"Bricolage Grotesque",Inter,system-ui,sans-serif;font-weight:800;font-size:clamp(1.9rem,6.5vw,3.2rem);line-height:1.05;margin:8px 0 10px;letter-spacing:-.02em}
+.lede{color:var(--mute);max-width:62ch;margin:0 0 16px}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;align-items:center}
+.opts label{display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--panel);padding:5px 10px;border-radius:999px;font-size:.9rem;cursor:pointer}
+.opts select{font:inherit;background:transparent;color:var(--ink);border:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);min-width:0}
+.bh{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 12px;border-bottom:1px solid var(--line);font-weight:600}
+.bh small{color:var(--mute);font-weight:400;margin-left:8px}
+textarea{font:13px/1.5 "JetBrains Mono",ui-monospace,monospace;display:block;margin:0;padding:12px;border:0;background:transparent;color:var(--ink);resize:vertical;width:100%;white-space:pre;overflow:auto}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+button{font:inherit;font-weight:600;font-size:.92rem;border:1px solid transparent;background:linear-gradient(135deg,var(--btn),var(--btn2));color:#fff;border-radius:10px;padding:7px 14px;cursor:pointer;transition:transform .12s,box-shadow .12s,filter .12s;box-shadow:0 1px 2px rgba(79,70,229,.25)}
+button:hover:not(:disabled){filter:brightness(1.06);box-shadow:0 6px 16px -6px rgba(79,70,229,.5)}button:active:not(:disabled){transform:translateY(1px)}
+button.g{background:var(--panel);color:var(--ink);border-color:var(--line);box-shadow:none}button.g:hover:not(:disabled){background:var(--bg);filter:none;box-shadow:none;border-color:var(--mute)}
+button[aria-pressed=true]{background:linear-gradient(135deg,var(--btn),var(--btn2));border-color:transparent;color:#fff}
+button:disabled{opacity:.45;cursor:not-allowed}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0;align-items:center}
+.sum{margin:8px 0 10px;color:var(--mute)}.sum b{color:var(--ink)}
+.msg{color:#b3261e;min-height:1.2em}
+.tw{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:var(--r)}
+table{border-collapse:collapse;width:100%;font:12.5px/1.45 "JetBrains Mono",ui-monospace,monospace}
+td,th{text-align:left}
+th{font-family:"Bricolage Grotesque",sans-serif;color:var(--mute);padding:6px 10px;border-bottom:1px solid var(--line)}
+td.ln{color:var(--mute);text-align:right;user-select:none}
+td.c{white-space:pre-wrap;word-break:break-word;width:50%}
+td.d{background:var(--delbg)}td.a{background:var(--addbg)}td.e{background:transparent}
+mark{border-radius:2px;color:inherit}
+td.d mark{background:var(--delmk)}td.a mark{background:var(--addmk)}
+
+
+.box,.tw,.sg,.ex{box-shadow:var(--shadow)}
+input[type=text],input[type=number],input[type=email],input[type=date],select,textarea.in{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 10px}
+input[type=text]:focus,input[type=number]:focus,select:focus,textarea:focus{outline:2px solid var(--acc);outline-offset:1px;border-color:transparent}
+input[type=range],input[type=checkbox],input[type=radio]{accent-color:var(--btn)}
+.drop{transition:border-color .15s,background .15s,transform .15s}.drop:hover,.drop.on{border-color:var(--btn)!important;background:rgba(99,102,241,.06)!important}
+.drop b{font-size:1.05rem}
+.chip,.ml span{border-radius:999px!important}
+.bt-back{margin:0 0 10px}
+.bt-back a{display:inline-flex;align-items:center;gap:8px;padding:5px 14px 5px 6px;border:1px solid var(--line);background:var(--panel);border-radius:999px;color:var(--ink)!important;font-weight:600;font-size:.88rem;text-decoration:none!important;box-shadow:var(--shadow)}
+.bt-back .lm{width:22px;height:22px;border-radius:7px;background:linear-gradient(135deg,var(--btn),var(--btn2));display:inline-block}
+.bt-back a:hover{border-color:var(--btn)}
+h1{background:linear-gradient(120deg,var(--ink) 40%,var(--btn));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+
+input,select,textarea{box-sizing:border-box!important;max-width:100%}
+select{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif!important;font-size:.92rem;appearance:none;-webkit-appearance:none;padding-right:30px!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 11px center;cursor:pointer}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 11px center!important}
+input[type=file]{width:100%;font-size:.82rem}
+input[type=color]{width:46px;height:34px;padding:2px!important;border-radius:10px;border:1px solid var(--line);background:var(--panel);cursor:pointer}
+input[type=color]::-webkit-color-swatch-wrapper{padding:2px}input[type=color]::-webkit-color-swatch{border:0;border-radius:7px}
+input[type=file]{font:inherit;font-size:.9rem;color:var(--mute);max-width:100%}
+input[type=file]::file-selector-button{font:inherit;font-weight:600;font-size:.88rem;margin-right:10px;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+input[type=file]::file-selector-button:hover{border-color:var(--btn)}
+input[type=range]{height:4px}
+label{color:var(--mute)}
+details>summary{cursor:pointer}
+::placeholder{color:color-mix(in srgb,var(--mute) 70%,transparent)}
+.chips .chip,.chip{background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow)}
+.ex,.sg,.box,.tw{border-radius:16px}
+.drop{color:var(--ink)}
+[hidden]{display:none!important}
+
+select,input[type=text]{font:13px "JetBrains Mono",monospace;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:4px 6px;max-width:100%}
+.drop{display:block;border:2px dashed var(--line);border-radius:16px;padding:26px 16px;text-align:center;background:var(--panel);cursor:pointer}
+.drop.on{border-color:var(--acc)}
+.drop b{font-size:1.1rem}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.chip{display:flex;gap:6px;align-items:center;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:3px 6px 3px 12px;font-size:.88rem}
+.chip button{padding:0 8px;border-radius:999px}
+.tb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+.sp{flex:1}
+.pgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.pc{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:8px;display:flex;flex-direction:column;align-items:center;gap:6px;position:relative}
+.pc.sel{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+.pc.over{outline:2px dashed var(--acc)}
+.th{position:relative;width:120px;height:150px;background:repeating-conic-gradient(var(--line) 0 25%,transparent 0 50%) 0 0/14px 14px;border-radius:3px;overflow:hidden}
+.th img{position:absolute;box-shadow:0 1px 4px rgba(0,0,0,.25);background:#fff}
+.th i{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--mute);font-style:normal;font-size:.8rem}
+.lb{font-size:.78rem;color:var(--mute);text-align:center;word-break:break-all;line-height:1.25}
+.ac{display:flex;gap:3px}
+.ac button{padding:1px 7px;font-size:.9rem}
+.ed{width:100%;padding:4px 6px;font-size:.82rem}
+.ck{position:absolute;top:6px;left:6px;width:18px;height:18px;accent-color:var(--acc);z-index:2}
+.bdg{position:absolute;top:6px;right:6px;background:var(--acc);color:#fff;border-radius:999px;font-size:.72rem;padding:0 7px;z-index:2}
+.ex{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:12px;margin-top:16px}
+.note{color:var(--mute);font-size:.9rem;margin:6px 0 0}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:16px;z-index:10}
+.modal[hidden]{display:none}
+.modal{-webkit-user-select:none;user-select:none}.modal input,.modal textarea,.modal select{-webkit-user-select:text;user-select:text}
+.mbox{background:var(--bg);border-radius:10px;padding:14px;width:min(960px,100%)}
+.stage{position:relative;margin:10px auto;touch-action:none;width:fit-content;max-width:100%}
+.stage canvas{display:block;max-width:100%}
+.stage canvas#mo{position:absolute;left:0;top:0;cursor:crosshair}
+.pad{border:1px solid var(--line);background:#fff;border-radius:6px;max-width:100%;touch-action:none;cursor:crosshair}
+.sg{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:10px;margin-top:8px}
+.ml{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.ml span{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:2px 4px 2px 10px;font-size:.85rem}
+.ml button{padding:0 8px}
+#tab-img .set{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px 16px;margin:14px 0;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow);align-items:end}
+#tab-img .set label{display:flex;flex-direction:column;gap:6px;font-size:.82rem;font-weight:500;color:var(--mute)}.set select,.set input[type=number]{width:100%}
+#tab-img .pre{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+#tab-img .res{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:14px}
+#tab-img .it{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+#tab-img .it .im{height:160px;display:flex;align-items:center;justify-content:center;background:repeating-conic-gradient(var(--line) 0 25%,transparent 0 50%) 0 0/16px 16px}
+#tab-img .it img{max-width:100%;max-height:160px;display:block}
+#tab-img .it .in{padding:8px 10px;font-size:.88rem;display:flex;flex-direction:column;gap:3px}
+#tab-img .it .nm{font-weight:600;word-break:break-all}
+#tab-img .sv{font-family:"JetBrains Mono",monospace;font-size:.82rem}
+#tab-img .bd{display:flex;flex-wrap:wrap;gap:4px}
+#tab-img .bd span{border:1px solid var(--line);border-radius:999px;padding:0 8px;font-size:.78rem;color:var(--mute)}
+#tab-img .bd span.g{color:#0a7a3d;border-color:#0a7a3d}
+#tab-img .bd span.w{color:#b35900;border-color:#b35900}
+@media(prefers-color-scheme:dark){#tab-img .bd span.g{color:#5fd48f;border-color:#5fd48f}#tab-img .bd span.w{color:#ffc857;border-color:#ffc857}}
+#tab-img .it button{margin:0 10px 10px}
+#tab-img .tot{margin:12px 0;font-weight:600}
+#tab-img .set input[type=number]{width:100%}
+.tabs{display:inline-flex;gap:4px;padding:4px;margin:6px 0 16px;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.tabs button{background:transparent;color:var(--mute);border:0;box-shadow:none!important;padding:8px 18px;border-radius:10px;filter:none!important}
+.tabs button[aria-selected=true]{background:linear-gradient(135deg,var(--btn),var(--btn2));color:#fff}
+[hidden]{display:none!important}
+
+</style>
+</head>
+<body>
+<main>
+<style>@media print{.bt-back{display:none!important}}</style><p class="bt-back"><a href="../index.html"><span class="lm"></span>Benchtop<span style="color:var(--mute);font-weight:500">&nbsp;&middot; all tools</span></a></p>
+<h1>PDF &amp; Image Toolkit</h1>
+<p class="lede">Everything for PDFs and pictures in one place. Sign, edit, merge, split, reorder, rotate, compress and redact PDFs, or compress, resize, crop, convert and clean photos. Add text, signatures, images, shapes, highlights and drawings, number the pages and add a watermark. Drop files in, arrange the pages, then download. Everything runs in your browser, so documents are never uploaded. No watermark and no daily limit.</p>
+<div class="tabs" role="tablist"><button id="tb_pdf" role="tab" aria-selected="true">PDF tools</button><button id="tb_img" role="tab" aria-selected="false">Image tools</button></div>
+<div id="tab-pdf">
+<label class="drop" id="dz"><input type="file" id="fi" accept="application/pdf,.pdf,image/*" multiple hidden><b>Drop PDFs or images here</b><br><span style="color:var(--mute)">or tap to choose files. Add several to merge them. Images are turned into PDF pages.</span></label>
+<div class="chips" id="chips"></div>
+<div class="msg" id="msg" role="status"></div>
+<div id="work" hidden>
+<div class="tb">
+<button id="signTop">&#9997; Sign a page</button><button class="g" id="addBlank">Add blank page</button><button class="g" id="sa">Select all</button><button class="g" id="sn">Clear</button>
+<button class="g" id="rs">Rotate selected</button><button class="g" id="ds">Remove selected</button><button class="g" id="rv">Reverse order</button><button class="g" id="un" hidden>Undo remove</button>
+<span class="sp"></span><span id="cnt" style="color:var(--mute)"></span>
+</div>
+<div class="pgs" id="grid"></div>
+<p class="note">Drag pages to reorder, or use the arrows. Press <b>Edit &amp; sign</b> under any page to sign it, add text or images, draw, add shapes, highlight, white out or redact.</p>
+<div class="ex">
+<div class="tb" style="margin-top:0"><label>File size<select id="comp"><option value="none">Keep as is (text stays selectable)</option><option value="light">Compress: light (pages become images)</option><option value="strong">Compress: strong (smaller, lower quality)</option></select></label></div>
+<details style="margin-top:10px"><summary style="cursor:pointer;font-weight:600">Page numbers, header, footer, watermark and document info</summary>
+<div class="tb"><label><input type="checkbox" id="pn"> Page numbers</label><label>Position<select id="pnp"><option value="bc">Bottom center</option><option value="br">Bottom right</option><option value="bl">Bottom left</option><option value="tc">Top center</option><option value="tr">Top right</option><option value="tl">Top left</option></select></label><label>Format<select id="pnf"><option value="{n}">1</option><option value="Page {n}">Page 1</option><option value="Page {n} of {N}">Page 1 of N</option><option value="{n} / {N}">1 / N</option></select></label><label>Start at <input type="number" id="pns" value="1" min="0" style="width:64px"></label></div>
+<div class="tb"><label>Header <input type="text" id="ht" placeholder="Shown at the top of every page" size="28"></label><label>Footer <input type="text" id="ft" placeholder="Shown at the bottom, e.g. Confidential" size="28"></label></div>
+<div class="tb"><label>Watermark <input type="text" id="wm" placeholder="e.g. DRAFT" size="18"></label><label>Strength <input type="range" id="wmo" min="5" max="60" value="15"></label><label>Title <input type="text" id="mt" size="18"></label><label>Author <input type="text" id="ma" size="14"></label></div>
+<p class="note">Header, footer and watermark text can use {n} for the page number, {N} for the page count and {date} for today. Pages that were rotated are skipped. Letters outside the standard Latin set are replaced with ?.</p>
+</details>
+<div class="tb"><button id="dl">Download PDF</button><button class="g" id="dsel">Download selected pages only</button><button class="g" id="dz2">Split into single pages (ZIP)</button><button class="g" id="dimg">Export pages as images (ZIP)</button></div>
+<div class="sum" id="res"></div>
+</div>
+</div>
+
+<div class="modal" id="mk" hidden>
+<div class="mbox" role="dialog" aria-modal="true" aria-label="Edit page">
+<div class="tb" style="margin-top:0"><b id="mkt">Page</b><span class="sp"></span><button class="g" id="mPrev">Previous</button><button class="g" id="mNext">Next</button><button id="mDone">Done</button></div>
+<div class="tb" id="modes" style="margin-top:8px">
+<button data-m="sig" aria-pressed="true">Sign</button><button class="g" data-m="text" aria-pressed="false">Text</button><button class="g" data-m="img" aria-pressed="false">Image</button><button class="g" data-m="draw" aria-pressed="false">Draw</button><button class="g" data-m="shape" aria-pressed="false">Shapes</button><button class="g" data-m="hl" aria-pressed="false">Highlight</button><button class="g" data-m="ul" aria-pressed="false">Underline</button><button class="g" data-m="wh" aria-pressed="false">White out</button><button class="g" data-m="mark" aria-pressed="false">Tick / cross</button><button class="g" data-m="red" aria-pressed="false">Redact</button><button class="g" data-m="move" aria-pressed="false">Move</button>
+</div>
+<div class="sg" id="p_text">
+<textarea id="tt" rows="2" placeholder="Type text, then click the page where it should go" style="width:100%;box-sizing:border-box"></textarea>
+<div class="tb" style="margin-top:6px">
+<label>Font<select id="tfont"><option value="helv">Helvetica</option><option value="helvb">Helvetica bold</option><option value="times">Times</option><option value="timesb">Times bold</option><option value="cour">Courier</option></select></label>
+<label>Size <input type="range" id="tsz" min="7" max="72" value="14"></label>
+<label>Color <input type="color" id="tcol" value="#111827"></label>
+<button class="g" id="tdate">Insert today's date</button>
+</div>
+<p class="note">Click the page to place the text. Click text you already placed to edit it, and drag it to move it. Standard fonts keep the page as real, selectable PDF text.</p>
+</div>
+<div class="sg" id="p_sig" hidden>
+<div class="tb" style="margin-top:0"><button id="sD" aria-pressed="true">Draw</button><button class="g" id="sT" aria-pressed="false">Type</button>
+<label>Ink<select id="ink"><option value="#111827">Black</option><option value="#0b3aa8">Blue</option></select></label>
+<label>Width on page <input type="range" id="sw" min="8" max="50" value="22"></label><button class="g" id="sC">Clear</button><button class="g" id="sSave">Save for next time</button><button class="g" id="sUse" hidden>Use saved</button></div>
+<canvas class="pad" id="pad" width="560" height="170"></canvas>
+<div id="typ" hidden><div class="tb" style="margin-top:0"><input type="text" id="tx" placeholder="Type your name" size="24"><select id="tf"><option value="script">Script</option><option value="serif">Italic serif</option><option value="hand">Handwritten</option></select></div></div>
+<p class="note" id="hint">Draw your signature, then click the page where it should go.</p>
+</div>
+<div class="sg" id="p_img" hidden>
+<div class="tb" style="margin-top:0"><input type="file" id="imf" accept="image/*"><label><input type="checkbox" id="imw" checked> Make white background transparent</label><label>Width on page <input type="range" id="iw" min="5" max="80" value="25"></label></div>
+<p class="note" id="imhint">Choose a photo of your signature, a stamp or a logo, then click the page where it should go.</p>
+</div>
+<div class="sg" id="p_draw" hidden><div class="tb" style="margin-top:0"><label>Color <input type="color" id="dcol" value="#0b3aa8"></label><label>Thickness <input type="range" id="dw" min="1" max="12" value="2"></label></div><p class="note">Drag on the page to draw freehand.</p></div>
+<div class="sg" id="p_hl" hidden><div class="tb" style="margin-top:0"><label>Color<select id="hcol"><option value="#facc15">Yellow</option><option value="#4ade80">Green</option><option value="#f472b6">Pink</option><option value="#38bdf8">Blue</option></select></label></div><p class="note">Drag a box over the text to highlight.</p></div>
+<div class="sg" id="p_shape" hidden><div class="tb" style="margin-top:0"><label>Shape<select id="sh"><option value="rect">Rectangle</option><option value="ellipse">Ellipse</option><option value="line">Line</option><option value="arrow">Arrow</option></select></label><label>Color <input type="color" id="scol" value="#e11d48"></label><label>Thickness <input type="range" id="sw2" min="1" max="10" value="2"></label></div><p class="note">Drag on the page to draw the shape.</p></div>
+<div class="sg" id="p_ul" hidden><div class="tb" style="margin-top:0"><label>Style<select id="ult"><option value="Underline">Underline</option><option value="Strikethrough">Strikethrough</option></select></label><label>Color <input type="color" id="ulc" value="#e11d48"></label></div><p class="note">Drag a box over the text to underline or strike it out.</p></div>
+<div class="sg" id="p_wh" hidden><p class="note" style="margin:0">Drag a box to cover something with white, so you can type over it. The old text is still inside the file, hidden underneath. To remove it for good, use Redact.</p></div>
+<div class="sg" id="p_mark" hidden><div class="tb" style="margin-top:0"><label>Mark<select id="kk"><option value="tick">Tick</option><option value="cross">Cross</option></select></label><label>Size <input type="range" id="ksz" min="8" max="48" value="18"></label><label>Color <input type="color" id="kcol" value="#111827"></label></div><p class="note">Click the page to stamp the mark, for checkboxes and forms.</p></div>
+<div class="sg" id="p_red" hidden><p class="note" style="margin:0">Drag a box over anything to hide. On download, redacted pages are turned into images, so the covered text is removed for good, not just hidden.</p></div>
+<div class="sg" id="p_move" hidden><p class="note" style="margin:0">Drag any item you added to move it. Press Delete to remove the selected item, or use the &times; chips below.</p></div>
+<div class="msg" id="mm" role="status"></div>
+<div class="stage"><canvas id="mc"></canvas><canvas id="mo"></canvas></div>
+<div class="ml" id="ml"></div>
+</div>
+</div>
+</div>
+<div id="tab-img" hidden>
+<p class="lede" style="margin-top:0">Compress, resize, crop, convert and clean photos in bulk. JPG, PNG, WebP and iPhone HEIC. Press <b>Combine into one PDF</b> to turn the results into a PDF.</p>
+<label class="drop" id="im_dz"><input type="file" id="im_fi" accept="image/*,.heic,.heif" multiple hidden><b>Drop images here</b><br><span class="mut" style="color:var(--mute)">or tap to choose files (up to 40 at a time)</span></label>
+<div class="pre"><span style="color:var(--mute);font-size:.88rem;align-self:center;margin-right:4px">Quick presets</span><button class="g" data-p="web">Web (1600 px, 80%)</button><button class="g" data-p="email">Email (1200 px, 75%)</button><button class="g" data-p="form">Form upload (under 200 KB)</button><button class="g" data-p="square">Square (1080 px)</button></div>
+<div class="set">
+<label>Output format<select id="im_fmt"><option value="keep">Keep original type</option><option value="jpeg">JPG</option><option value="png">PNG</option><option value="webp">WebP</option></select></label>
+<label><span>Quality: <b id="im_qv" style="color:var(--ink)">82</b>%</span><input type="range" id="im_q" min="40" max="100" value="82"></label>
+<label>Resize by<select id="im_mode"><option value="none">Keep size</option><option value="long">Longest side (px)</option><option value="w">Width (px)</option><option value="h">Height (px)</option><option value="pct">Percent</option></select></label>
+<label>Resize value<input type="number" id="im_n" min="1" value="1600"></label>
+<label>Target file size (KB, optional)<input type="number" id="im_tg" min="10" placeholder="e.g. 200"></label>
+<label>Crop to ratio (centered)<select id="im_crop"><option value="0">No crop</option><option value="1">1:1 square</option><option value="1.3333">4:3</option><option value="1.5">3:2</option><option value="1.7778">16:9</option><option value="0.75">3:4 portrait</option><option value="0.8">4:5 portrait</option></select></label>
+<label>Rotate<select id="im_rot"><option value="0">None</option><option value="90">90° right</option><option value="180">180°</option><option value="270">90° left</option></select></label>
+<label>Flip<select id="im_flip"><option value="0">No</option><option value="1">Horizontal</option></select></label>
+</div>
+<div class="bar"><button id="im_dl">Download all as ZIP</button><button class="g" id="im_topdf">Combine into one PDF</button><span id="im_msg" class="msg"></span></div>
+<div class="tot" id="im_tot"></div>
+<div class="res" id="im_res"></div>
+</div>
+</main>
+<script>
+var $=function(i){return document.getElementById(i)};
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function kb(n){return n>=1048576?(n/1048576).toFixed(2)+' MB':Math.max(1,Math.round(n/1024))+' KB'}
+if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+var files=[],pages=[],uid=0,trash=null,busy=false,thumbRun=false,MAXP=400;
+function msg(t,bad){$('msg').textContent=t||'';$('msg').style.color=bad?'#b3261e':'var(--mute)'}
+function loadScript(u){return new Promise(function(ok,no){var s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=function(){no(new Error('Could not load a helper library. Check your connection.'))};document.head.appendChild(s)})}
+
+async function imgToPdf(f){
+  var PL=PDFLib,buf=await f.arrayBuffer(),doc=await PL.PDFDocument.create(),im,t=f.type||'';
+  if(/jpe?g/i.test(t)||/\.jpe?g$/i.test(f.name))im=await doc.embedJpg(buf);
+  else if(/png/i.test(t)||/\.png$/i.test(f.name))im=await doc.embedPng(buf);
+  else{var bm=await createImageBitmap(new Blob([buf],{type:t})),c=document.createElement('canvas');c.width=bm.width;c.height=bm.height;c.getContext('2d').drawImage(bm,0,0);var bl=await new Promise(function(r){c.toBlob(r,'image/png')});im=await doc.embedPng(await bl.arrayBuffer())}
+  var land=im.width>im.height,PW=land?842:595,PH=land?595:842,m=24,k=Math.min((PW-2*m)/im.width,(PH-2*m)/im.height),w=im.width*k,h=im.height*k,pg=doc.addPage([PW,PH]);
+  pg.drawImage(im,{x:(PW-w)/2,y:(PH-h)/2,width:w,height:h});
+  var bytes=await doc.save();return pseudo(f.name.replace(/\.[^.]+$/,'')+'.pdf',bytes);
+}
+function pseudo(name,bytes){return{name:name,type:'application/pdf',size:bytes.length,arrayBuffer:async function(){return bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength)}}}
+async function addFiles(list){
+  var raw=[].slice.call(list),conv=[];list=[];
+  for(var q=0;q<raw.length;q++){var g=raw[q];
+    if(/pdf/i.test(g.type)||/\.pdf$/i.test(g.name))conv.push(g);
+    else if(/^image\//i.test(g.type)||/\.(png|jpe?g|webp|gif|bmp)$/i.test(g.name)){try{conv.push(await imgToPdf(g))}catch(e){msg('Could not read the image '+g.name+'. Try a PNG or JPG.',1)}}
+  }
+  list=conv;if(!list.length){if(!$('msg').textContent)msg('Choose PDF files or images.',1);return}
+  msg('Reading files…');
+  for(var k=0;k<list.length;k++){
+    var f=list[k];
+    try{
+      var bytes=await f.arrayBuffer(),pj=await pdfjsLib.getDocument({data:bytes.slice(0)}).promise;
+      if(pages.length+pj.numPages>MAXP){msg('Limit is '+MAXP+' pages at a time. '+f.name+' was skipped.',1);continue}
+      var fi=files.length;files.push({name:f.name,bytes:bytes,pj:pj,size:f.size,gone:false,pc:pj.numPages});
+      for(var i=0;i<pj.numPages;i++)pages.push({id:++uid,f:fi,i:i,rot:0,sel:false,marks:[],th:null,tw:0,thh:0});
+    }catch(e){
+      msg(e&&e.name==='PasswordException'?f.name+' is password protected. Remove the password first, then add it again.':'Could not read '+f.name+': '+(e.message||'not a valid PDF'),1);
+    }
+  }
+  if(pages.length&&$('msg').style.color!=='rgb(179, 38, 30)')msg('');
+  grid();thumbs();
+}
+async function renderThumb(p){
+  var pg=await files[p.f].pj.getPage(p.i+1),v1=pg.getViewport({scale:1}),sc=220/Math.max(v1.width,v1.height),vp=pg.getViewport({scale:sc});
+  var c=document.createElement('canvas');c.width=Math.ceil(vp.width);c.height=Math.ceil(vp.height);
+  var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);
+  await pg.render({canvasContext:x,viewport:vp}).promise;
+  p.th=c.toDataURL('image/jpeg',.75);p.tw=c.width;p.thh=c.height;c.width=c.height=0;
+}
+async function thumbs(){
+  if(thumbRun)return;thumbRun=true;
+  try{
+    for(;;){
+      var p=pages.filter(function(q){return !q.th&&!q.err})[0];if(!p)break;
+      try{await renderThumb(p)}catch(e){p.err=1}
+      sched();
+    }
+  }finally{thumbRun=false}
+}
+var raf=0;function sched(){if(raf)return;raf=requestAnimationFrame(function(){raf=0;grid()})}
+function card(p,n){
+  var fw=120,fh=150,w0=p.tw||80,h0=p.thh||110,sw=p.rot%180!==0,dw=sw?h0:w0,dh=sw?w0:h0,s=Math.min(fw/dw,fh/dh),iw=w0*s,ih=h0*s;
+  var im=p.th?'<img alt="" src="'+p.th+'" style="left:'+((fw-iw)/2)+'px;top:'+((fh-ih)/2)+'px;width:'+iw+'px;height:'+ih+'px;transform:rotate('+p.rot+'deg)">':'<i>'+(p.err?'Preview failed':'Loading…')+'</i>';
+  return'<div class="pc'+(p.sel?' sel':'')+'" draggable="true" data-id="'+p.id+'"><input class="ck" type="checkbox" aria-label="Select page '+n+'" data-a="sel" data-id="'+p.id+'"'+(p.sel?' checked':'')+'>'
+  +(p.marks.length?'<span class="bdg" title="Edits on this page">'+p.marks.length+'</span>':'')
+  +'<div class="th">'+im+'</div><div class="lb">'+n+'. '+esc(files[p.f].name)+' p'+(p.i+1)+'</div>'
+  +'<div class="ac"><button class="g" data-a="l" data-id="'+p.id+'" title="Move earlier" aria-label="Move earlier">&larr;</button><button class="g" data-a="r" data-id="'+p.id+'" title="Move later" aria-label="Move later">&rarr;</button><button class="g" data-a="rot" data-id="'+p.id+'" title="Rotate" aria-label="Rotate">&#8635;</button><button class="g" data-a="x" data-id="'+p.id+'" title="Remove" aria-label="Remove page">&times;</button></div><button class="ed" data-a="mk" data-id="'+p.id+'">&#9997; Edit &amp; sign</button></div>';
+}
+function grid(){
+  $('work').hidden=!pages.length;
+  $('chips').innerHTML=files.map(function(f,i){return f.gone?'':'<span class="chip">'+esc(f.name)+' <span style="color:var(--mute)">'+f.pc+' p, '+kb(f.size)+'</span><button class="g" data-a="fx" data-id="'+i+'" aria-label="Remove file '+esc(f.name)+'">&times;</button></span>'}).join('');
+  $('grid').innerHTML=pages.map(function(p,i){return card(p,i+1)}).join('');
+  var s=pages.filter(function(p){return p.sel}).length;
+  $('cnt').textContent=pages.length+' pages'+(s?', '+s+' selected':'');
+  $('dsel').disabled=!s;$('un').hidden=!trash;
+}
+function byId(id){for(var i=0;i<pages.length;i++)if(pages[i].id==id)return i;return -1}
+$('grid').onclick=function(e){
+  var b=e.target.closest('[data-a]');if(!b)return;var a=b.getAttribute('data-a'),i=byId(b.getAttribute('data-id'));if(i<0)return;
+  var p=pages[i];
+  if(a==='sel'){p.sel=b.checked;grid();return}
+  if(a==='l'&&i>0){pages.splice(i-1,0,pages.splice(i,1)[0])}
+  else if(a==='r'&&i<pages.length-1){pages.splice(i+1,0,pages.splice(i,1)[0])}
+  else if(a==='rot'){p.rot=(p.rot+90)%360}
+  else if(a==='x'){trash=[{p:p,i:i}];pages.splice(i,1)}
+  else if(a==='mk'){openMk(p);return}
+  grid();
+};
+$('chips').onclick=function(e){
+  var b=e.target.closest('[data-a="fx"]');if(!b)return;var fi=+b.getAttribute('data-id');files[fi].gone=true;
+  pages=pages.filter(function(p){return p.f!==fi});trash=null;grid();
+};
+var dragId=null;
+$('grid').addEventListener('dragstart',function(e){var c=e.target.closest('.pc');if(!c)return;dragId=c.getAttribute('data-id');e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setData('text/plain',dragId)}catch(x){}});
+$('grid').addEventListener('dragover',function(e){if(dragId===null)return;e.preventDefault();var c=e.target.closest('.pc');[].forEach.call($('grid').querySelectorAll('.over'),function(x){x.classList.remove('over')});if(c)c.classList.add('over')});
+$('grid').addEventListener('drop',function(e){
+  if(dragId===null)return;e.preventDefault();var c=e.target.closest('.pc');if(!c){dragId=null;return}
+  var from=byId(dragId),to=byId(c.getAttribute('data-id'));dragId=null;
+  if(from>=0&&to>=0&&from!==to)pages.splice(to,0,pages.splice(from,1)[0]);grid();
+});
+$('grid').addEventListener('dragend',function(){dragId=null;[].forEach.call($('grid').querySelectorAll('.over'),function(x){x.classList.remove('over')})});
+$('signTop').onclick=function(){if(!pages.length)return;var p=pages.filter(function(x){return x.sel})[0]||pages[0];mode='sig';openMk(p)};
+$('addBlank').onclick=async function(){var d=await PDFLib.PDFDocument.create();d.addPage([595,842]);var b=await d.save();await addFiles([pseudo('Blank page.pdf',b)])};
+$('sa').onclick=function(){pages.forEach(function(p){p.sel=true});grid()};
+$('sn').onclick=function(){pages.forEach(function(p){p.sel=false});grid()};
+$('rs').onclick=function(){var any=pages.some(function(p){return p.sel});pages.forEach(function(p){if(p.sel||!any)p.rot=(p.rot+90)%360});grid()};
+$('ds').onclick=function(){
+  var rm=[];pages.forEach(function(p,i){if(p.sel)rm.push({p:p,i:i})});if(!rm.length){msg('Tick the pages you want to remove first.',1);return}
+  trash=rm;pages=pages.filter(function(p){return !p.sel});msg('');grid();
+};
+$('un').onclick=function(){if(!trash)return;trash.slice().sort(function(a,b){return a.i-b.i}).forEach(function(t){pages.splice(Math.min(t.i,pages.length),0,t.p)});trash=null;grid()};
+$('rv').onclick=function(){pages.reverse();grid()};
+$('fi').onchange=function(){addFiles(this.files);this.value=''};
+var dz=$('dz');
+['dragenter','dragover'].forEach(function(e){dz.addEventListener(e,function(ev){ev.preventDefault();dz.classList.add('on')})});
+['dragleave','drop'].forEach(function(e){dz.addEventListener(e,function(ev){ev.preventDefault();dz.classList.remove('on')})});
+dz.addEventListener('drop',function(ev){addFiles(ev.dataTransfer.files)});
+
+/* ---------- marks ---------- */
+var FM={helv:{fam:'Helvetica,Arial,sans-serif',b:'',pdf:'Helvetica'},helvb:{fam:'Helvetica,Arial,sans-serif',b:'bold ',pdf:'HelveticaBold'},times:{fam:'"Times New Roman",Times,serif',b:'',pdf:'TimesRoman'},timesb:{fam:'"Times New Roman",Times,serif',b:'bold ',pdf:'TimesRomanBold'},cour:{fam:'"Courier New",Courier,monospace',b:'',pdf:'Courier'}};
+var meas=document.createElement('canvas').getContext('2d');
+function fnt(m,W){return FM[m.font].b+(m.s*W)+'px '+FM[m.font].fam}
+function tlines(m){return String(m.str).replace(/\t/g,'  ').split('\n')}
+function winOk(t){return /^[\n\t\x20-\x7E\xA0-\xFF\u20AC\u2018\u2019\u201C\u201D\u2022\u2013\u2014\u2026]*$/.test(t)}
+function bbox(m,W,H){
+  if(m.type==='text'){meas.font=fnt(m,W);var w=0,L=tlines(m);L.forEach(function(l){w=Math.max(w,meas.measureText(l).width)});return{x:m.x,y:m.y,w:Math.max(w/W,.01),h:L.length*1.2*m.s*W/H}}
+  if(m.type==='ink'){var x0=9,y0=9,x1=-9,y1=-9;m.strokes.forEach(function(st){st.forEach(function(p){x0=Math.min(x0,p[0]);x1=Math.max(x1,p[0]);y0=Math.min(y0,p[1]);y1=Math.max(y1,p[1])})});var e=m.w/2;return{x:x0-e,y:y0-e*W/H,w:x1-x0+2*e,h:y1-y0+2*e*W/H}}
+  if(m.type==='sig')return{x:m.x,y:m.y,w:m.w,h:m.w*W/m.ar/H};
+  return{x:m.x,y:m.y,w:m.w,h:m.h};
+}
+function drawMarks(x,W,H,marks,preview,sel){
+  marks.forEach(function(m){
+    if(m.type==='red'){
+      if(preview){x.fillStyle='rgba(0,0,0,.62)';x.fillRect(m.x*W,m.y*H,m.w*W,m.h*H);x.strokeStyle='#e11d48';x.lineWidth=2;x.strokeRect(m.x*W,m.y*H,m.w*W,m.h*H)}
+      else{x.fillStyle='#000';x.fillRect(m.x*W,m.y*H,m.w*W,m.h*H)}
+    }else if(m.type==='hl'){x.save();x.globalAlpha=.4;x.fillStyle=m.color;x.fillRect(m.x*W,m.y*H,m.w*W,m.h*H);x.restore()}
+    else if(m.type==='wh'){x.fillStyle='#fff';x.fillRect(m.x*W,m.y*H,m.w*W,m.h*H);if(preview){x.save();x.setLineDash([5,4]);x.strokeStyle='#94a3b8';x.lineWidth=1;x.strokeRect(m.x*W,m.y*H,m.w*W,m.h*H);x.restore()}}
+    else if(m.type==='text'){x.fillStyle=m.color;x.font=fnt(m,W);x.textBaseline='alphabetic';tlines(m).forEach(function(l,i){x.fillText(l,m.x*W,m.y*H+(.8+1.2*i)*m.s*W)})}
+    else if(m.type==='ink'){x.strokeStyle=x.fillStyle=m.color;x.lineWidth=m.w*W;x.lineCap=x.lineJoin='round';m.strokes.forEach(function(st){if(st.length===1){x.beginPath();x.arc(st[0][0]*W,st[0][1]*H,m.w*W/2,0,7);x.fill();return}x.beginPath();st.forEach(function(p,i){if(i)x.lineTo(p[0]*W,p[1]*H);else x.moveTo(p[0]*W,p[1]*H)});x.stroke()})}
+    else{var sw=m.w*W,sh=sw/m.ar;x.drawImage(m.cv,m.x*W,m.y*H,sw,sh)}
+    if(preview&&m===sel){var b=bbox(m,W,H);x.save();x.setLineDash([6,4]);x.strokeStyle='#2563eb';x.lineWidth=1.5;x.strokeRect(b.x*W-3,b.y*H-3,b.w*W+6,b.h*H+6);x.restore()}
+  });
+}
+async function rasterPage(p,sc,q){
+  var pg=await files[p.f].pj.getPage(p.i+1),eff=((pg.rotate||0)+p.rot)%360,v1=pg.getViewport({scale:1,rotation:eff});
+  var cap=Math.sqrt(16e6/(v1.width*v1.height));if(sc>cap)sc=cap;
+  var vp=pg.getViewport({scale:sc,rotation:eff}),c=document.createElement('canvas');c.width=Math.ceil(vp.width);c.height=Math.ceil(vp.height);
+  var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);
+  await pg.render({canvasContext:x,viewport:vp}).promise;
+  drawMarks(x,c.width,c.height,p.marks,false);
+  var blob=await new Promise(function(r){c.toBlob(r,'image/jpeg',q)}),buf=new Uint8Array(await blob.arrayBuffer());
+  c.width=c.height=0;return{buf:buf,w:v1.width,h:v1.height};
+}
+function sameBox(pg){var a=pg.getMediaBox(),b=pg.getCropBox();return a.x===b.x&&a.y===b.y&&a.width===b.width&&a.height===b.height}
+var COMP={none:null,light:{s:1.5,q:.72},strong:{s:1.0,q:.55}};
+function rgbc(PL,h){return PL.rgb(parseInt(h.substr(1,2),16)/255,parseInt(h.substr(3,2),16)/255,parseInt(h.substr(5,2),16)/255)}
+function clean(t){return String(t).replace(/[^\x20-\x7E\xA0-\xFF]/g,'?')}
+function readOpts(){return{pn:$('pn').checked,pnp:$('pnp').value,pnf:$('pnf').value,start:parseInt($('pns').value,10)||0,ht:$('ht').value.trim(),ft:$('ft').value.trim(),wm:$('wm').value.trim(),wmo:+$('wmo').value/100,mt:$('mt').value.trim(),ma:$('ma').value.trim()}}
+async function stamps(out,PL,o){
+  if(o.mt)out.setTitle(o.mt);if(o.ma)out.setAuthor(o.ma);
+  if(!(o.pn||o.ht||o.ft||o.wm))return 0;
+  var f=await out.embedFont(PL.StandardFonts.Helvetica),pgs=out.getPages(),N=pgs.length,skip=0,today=new Date().toLocaleDateString(undefined,{year:'numeric',month:'long',day:'numeric'});
+  pgs.forEach(function(pg,i){
+    if(pg.getRotation().angle%360!==0){skip++;return}
+    var mb=pg.getMediaBox(),W=mb.width,H=mb.height,n=i+o.start,gray=PL.rgb(.25,.25,.25);
+    function fill(t){return clean(t.replace(/\{n\}/g,n).replace(/\{N\}/g,N).replace(/\{date\}/g,today))}
+    function put(t,pos,size,col,op){var w=f.widthOfTextAtSize(t,size),h2=pos.charAt(0),v=pos.charAt(1),x=v==='l'?mb.x+36:v==='r'?mb.x+W-36-w:mb.x+(W-w)/2,y=h2==='b'?mb.y+22:mb.y+H-22-size;pg.drawText(t,{x:x,y:y,size:size,font:f,color:col,opacity:op})}
+    if(o.pn)put(fill(o.pnf),o.pnp,10,gray,1);
+    if(o.ht)put(fill(o.ht),o.pn&&o.pnp==='tc'?'tl':'tc',10,gray,1);
+    if(o.ft)put(fill(o.ft),o.pn&&o.pnp==='bc'?'bl':'bc',10,gray,1);
+    if(o.wm){var t=fill(o.wm),w1=f.widthOfTextAtSize(t,1)||1,size=Math.min(160,Math.sqrt(W*W+H*H)*.7/w1),w=w1*size,th=Math.PI/4,cx=mb.x+W/2,cy=mb.y+H/2,hh=size*.35;
+      pg.drawText(t,{x:cx-w/2*Math.cos(th)+hh*Math.sin(th),y:cy-w/2*Math.sin(th)-hh*Math.cos(th),size:size,font:f,color:PL.rgb(.5,.5,.5),opacity:o.wmo,rotate:PL.degrees(45)})}
+  });
+  return skip;
+}
+async function build(list,comp,prog){
+  var PL=PDFLib,out=await PL.PDFDocument.create(),libs={},fonts={},flat=0,cfg=COMP[comp];
+  async function lib(fi){if(!libs[fi])libs[fi]=await PL.PDFDocument.load(files[fi].bytes.slice(0));return libs[fi]}
+  for(var k=0;k<list.length;k++){
+    var p=list[k];if(prog)prog(k+1,list.length);
+    var pj=await files[p.f].pj.getPage(p.i+1),eff=((pj.rotate||0)+p.rot)%360,red=p.marks.some(function(m){return m.type==='red'}),mk=p.marks,vec=false,L,src;
+    if(!cfg&&!red){L=await lib(p.f);src=L.getPage(p.i);vec=!mk.length||(eff===0&&sameBox(src)&&mk.every(function(m){return m.type!=='text'||winOk(m.str)}))}
+    if(vec){
+      var cp=(await out.copyPages(L,[p.i]))[0];if(p.rot)cp.setRotation(PL.degrees(eff));out.addPage(cp);
+      if(mk.length){
+        var mb=cp.getMediaBox(),W=mb.width,H=mb.height;
+        for(var j=0;j<mk.length;j++){
+          var m=mk[j];
+          if(m.type==='sig'){var img=await out.embedPng(m.png),sw=m.w*W,sh=sw/m.ar;cp.drawImage(img,{x:mb.x+m.x*W,y:mb.y+H-m.y*H-sh,width:sw,height:sh})}
+          else if(m.type==='hl'||m.type==='wh'){cp.drawRectangle({x:mb.x+m.x*W,y:mb.y+H-(m.y+m.h)*H,width:m.w*W,height:m.h*H,color:m.type==='wh'?PL.rgb(1,1,1):rgbc(PL,m.color),opacity:m.type==='wh'?1:.4,borderWidth:0})}
+          else if(m.type==='text'){
+            var fo=fonts[m.font];if(!fo)fo=fonts[m.font]=await out.embedFont(PL.StandardFonts[FM[m.font].pdf]);
+            tlines(m).forEach(function(l,i){if(l)cp.drawText(l,{x:mb.x+m.x*W,y:mb.y+H-(m.y*H+(.8+1.2*i)*m.s*W),size:m.s*W,font:fo,color:rgbc(PL,m.color)})});
+          }else if(m.type==='ink'){
+            m.strokes.forEach(function(st){
+              if(st.length===1){cp.drawCircle({x:mb.x+st[0][0]*W,y:mb.y+H-st[0][1]*H,size:m.w*W/2,color:rgbc(PL,m.color)});return}
+              for(var q=1;q<st.length;q++)cp.drawLine({start:{x:mb.x+st[q-1][0]*W,y:mb.y+H-st[q-1][1]*H},end:{x:mb.x+st[q][0]*W,y:mb.y+H-st[q][1]*H},thickness:m.w*W,color:rgbc(PL,m.color),lineCap:PL.LineCapStyle.Round});
+            });
+          }
+        }
+      }
+    }else{
+      var r=await rasterPage(p,cfg?cfg.s:2.2,cfg?cfg.q:.88),im=await out.embedJpg(r.buf),np=out.addPage([r.w,r.h]);
+      np.drawImage(im,{x:0,y:0,width:r.w,height:r.h});flat++;
+    }
+  }
+  var skipped=await stamps(out,PL,readOpts()),bytes=await out.save();return{bytes:bytes,flat:flat,skipped:skipped};
+}
+function save(blob,name){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove()}
+function baseName(){var f=files.filter(function(x){return !x.gone})[0];return f?f.name.replace(/\.pdf$/i,''):'document'}
+async function job(fn){
+  if(busy)return;busy=true;[].forEach.call(document.querySelectorAll('.ex button'),function(b){b.disabled=true});
+  try{await fn()}catch(e){msg('Something went wrong: '+(e.message||e),1)}
+  busy=false;[].forEach.call(document.querySelectorAll('.ex button'),function(b){b.disabled=false});grid();
+}
+function prog(n,t){$('res').textContent='Working: page '+n+' of '+t+'…'}
+function srcEst(list){var cnt={},t=0;list.forEach(function(p){cnt[p.f]=(cnt[p.f]||0)+1});Object.keys(cnt).forEach(function(k){var f=files[k];t+=f.size*cnt[k]/f.pc});return t}
+async function buildSmart(list,comp,prog){
+  var r=await build(list,comp,prog);
+  if(comp!=='none'&&r.bytes.length>srcEst(list)){
+    var r0=await build(list,'none',prog);
+    if(r0.bytes.length<r.bytes.length){r0.note='Compression would have made this file bigger (it is mostly text), so it was left uncompressed.';return r0}
+  }
+  return r;
+}
+function report(r,list,name){
+  $('res').innerHTML='<b>'+esc(name)+'</b> &middot; '+list.length+' pages &middot; '+kb(r.bytes.length)+' (sources: about '+kb(srcEst(list))+')'+(r.flat?' &middot; '+r.flat+' page'+(r.flat>1?'s':'')+' converted to images':'')+(r.skipped?'<br>Page numbers, header, footer and watermark were skipped on '+r.skipped+' rotated page'+(r.skipped>1?'s':'')+'.':'')+(r.note?'<br>'+esc(r.note):'');
+}
+$('dl').onclick=function(){job(async function(){
+  if(!pages.length)return;var r=await buildSmart(pages,$('comp').value,prog),n=baseName()+(files.filter(function(f){return !f.gone}).length>1?'-merged':'-edited')+'.pdf';
+  report(r,pages,n);save(new Blob([r.bytes],{type:'application/pdf'}),n);
+})};
+$('dsel').onclick=function(){job(async function(){
+  var l=pages.filter(function(p){return p.sel});if(!l.length)return;var r=await buildSmart(l,$('comp').value,prog),n=baseName()+'-selected.pdf';
+  report(r,l,n);save(new Blob([r.bytes],{type:'application/pdf'}),n);
+})};
+$('dimg').onclick=function(){job(async function(){
+  if(!pages.length)return;if(!window.JSZip)await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js');
+  var z=new JSZip(),pad=String(pages.length).length;
+  for(var i=0;i<pages.length;i++){prog(i+1,pages.length);var r=await rasterPage(pages[i],2,.92);z.file(baseName()+'-page-'+String(i+1).padStart(pad,'0')+'.jpg',r.buf)}
+  var b=await z.generateAsync({type:'blob'});$('res').innerHTML='<b>'+esc(baseName())+'-images.zip</b> &middot; '+pages.length+' images &middot; '+kb(b.size);save(b,baseName()+'-images.zip');
+})};
+$('dz2').onclick=function(){job(async function(){
+  if(!pages.length)return;if(!window.JSZip)await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js');
+  var z=new JSZip(),pad=String(pages.length).length,flat=0,tot=0;
+  for(var i=0;i<pages.length;i++){prog(i+1,pages.length);var r=await build([pages[i]],$('comp').value);flat+=r.flat;tot+=r.bytes.length;z.file(String(i+1).padStart(pad,'0')+'-'+files[pages[i].f].name.replace(/\.pdf$/i,'')+'-p'+(pages[i].i+1)+'.pdf',r.bytes)}
+  var b=await z.generateAsync({type:'blob'});$('res').innerHTML='<b>'+baseName()+'-pages.zip</b> &middot; '+pages.length+' files &middot; '+kb(b.size);save(b,baseName()+'-pages.zip');
+})};
+
+/* ---------- edit modal ---------- */
+var cur=null,mode='sig',tok=0,drag=null,sigMode='draw',pen=false,lastPt=null,hasInk=false,sel=null,mv=null,liveInk=null,imgSrc=null,imgCv=null;
+var mc=$('mc'),mo=$('mo'),pad=$('pad'),pcx=pad.getContext('2d');
+var MODES=['sig','text','img','draw','shape','hl','ul','wh','mark','red','move'],liveShape=null,savedCv=null;
+function setBtn(a,b,on){$(a).setAttribute('aria-pressed',on);$(a).className=on?'':'g';$(b).setAttribute('aria-pressed',!on);$(b).className=on?'g':''}
+function setMode(m){mode=m;sel=null;MODES.forEach(function(k){var b=document.querySelector('#modes [data-m="'+k+'"]'),on=k===m;b.setAttribute('aria-pressed',on);b.className=on?'':'g';$('p_'+k).hidden=!on});mo.style.cursor=m==='move'?'move':'crosshair';$('mm').textContent='';if(cur)ov()}
+$('modes').onclick=function(e){var b=e.target.closest('button');if(b)setMode(b.getAttribute('data-m'))};
+function openMk(p){cur=p;$('mk').hidden=false;document.body.style.overflow='hidden';setMode(mode);paintMk()}
+function closeMk(){$('mk').hidden=true;document.body.style.overflow='';cur=null;sel=null;grid()}
+$('mDone').onclick=closeMk;
+function delSel(){if(!sel||!cur)return;var i=cur.marks.indexOf(sel);if(i>=0)cur.marks.splice(i,1);sel=null;$('mm').textContent='';ov();list()}
+document.addEventListener('keydown',function(e){
+  if($('mk').hidden)return;
+  if(e.key==='Escape')closeMk();
+  else if((e.key==='Delete'||e.key==='Backspace')&&sel&&!/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||'')){e.preventDefault();delSel()}
+});
+function step(d){var i=byId(cur.id)+d;if(i>=0&&i<pages.length){cur=pages[i];sel=null;paintMk()}}
+$('mPrev').onclick=function(){step(-1)};$('mNext').onclick=function(){step(1)};
+async function paintMk(){
+  var my=++tok,p=cur,n=byId(p.id)+1;$('mkt').textContent='Page '+n+' of '+pages.length;$('mPrev').disabled=n<2;$('mNext').disabled=n>=pages.length;
+  var pg=await files[p.f].pj.getPage(p.i+1),eff=((pg.rotate||0)+p.rot)%360,v1=pg.getViewport({scale:1,rotation:eff});
+  var cssW=Math.min(900,Math.max(280,$('mk').querySelector('.mbox').clientWidth-40)),sc=cssW/v1.width*1.25,vp=pg.getViewport({scale:sc,rotation:eff});
+  var c=document.createElement('canvas');c.width=Math.ceil(vp.width);c.height=Math.ceil(vp.height);
+  var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);
+  await pg.render({canvasContext:x,viewport:vp}).promise;
+  if(my!==tok)return;
+  mc.width=mo.width=c.width;mc.height=mo.height=c.height;mc.getContext('2d').drawImage(c,0,0);
+  var cw=Math.round(c.width/1.25);mc.style.width=mo.style.width=cw+'px';mc.style.height=mo.style.height=Math.round(c.height/1.25)+'px';
+  ov();list();
+}
+function ov(){
+  var x=mo.getContext('2d');x.clearRect(0,0,mo.width,mo.height);
+  if(!cur)return;drawMarks(x,mo.width,mo.height,cur.marks,true,sel);
+  if(drag){var X=Math.min(drag.x0,drag.x1),Y=Math.min(drag.y0,drag.y1),w=Math.abs(drag.x1-drag.x0),h=Math.abs(drag.y1-drag.y0);x.fillStyle=mode==='hl'?$('hcol').value+'66':'rgba(225,29,72,.25)';x.strokeStyle=mode==='red'?'#e11d48':'#64748b';x.lineWidth=2;x.fillRect(X*mo.width,Y*mo.height,w*mo.width,h*mo.height);x.strokeRect(X*mo.width,Y*mo.height,w*mo.width,h*mo.height)}
+}
+var NAMES={text:'Text',sig:'Signature',hl:'Highlight',wh:'White box',red:'Black box',ink:'Drawing'};
+function label(m){if(m.type==='text')return'Text: '+m.str.replace(/\s+/g,' ').slice(0,16);if(m.type==='sig')return m.kind||'Signature';return m.kind||NAMES[m.type]}
+function list(){
+  $('ml').innerHTML=cur.marks.map(function(m,i){return'<span>'+esc(label(m))+' <button class="g" data-i="'+i+'" aria-label="Remove">&times;</button></span>'}).join('');
+}
+$('ml').onclick=function(e){var b=e.target.closest('button');if(!b)return;var m=cur.marks.splice(+b.getAttribute('data-i'),1)[0];if(m===sel)sel=null;ov();list()};
+function pos(e){var r=mo.getBoundingClientRect();return{x:Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),y:Math.min(1,Math.max(0,(e.clientY-r.top)/r.height))}}
+function hit(pt,only){
+  for(var i=cur.marks.length-1;i>=0;i--){var m=cur.marks[i];if(only&&m.type!==only)continue;var b=bbox(m,mo.width,mo.height),px=.006;
+    if(pt.x>=b.x-px&&pt.x<=b.x+b.w+px&&pt.y>=b.y-px&&pt.y<=b.y+b.h+px)return m}
+  return null;
+}
+function shift(m,dx,dy){if(m.type==='ink')m.strokes.forEach(function(st){st.forEach(function(p){p[0]+=dx;p[1]+=dy})});else{m.x+=dx;m.y+=dy}}
+function loadText(m){$('tt').value=m.str;$('tfont').value=m.font;$('tsz').value=Math.round(m.s*612);$('tcol').value=m.color;$('mm').textContent='Editing the selected text. Changes apply live, and you can drag it. Click empty space to deselect.'}
+['tt','tfont','tsz','tcol'].forEach(function(id){$(id).addEventListener('input',function(){
+  if(sel&&sel.type==='text'){sel.str=$('tt').value||' ';sel.font=$('tfont').value;sel.s=+$('tsz').value/612;sel.color=$('tcol').value;ov();list()}
+})});
+$('tdate').onclick=function(){$('tt').value=new Date().toLocaleDateString(undefined,{year:'numeric',month:'long',day:'numeric'});$('tt').dispatchEvent(new Event('input'))};
+mo.onpointerdown=async function(e){
+  var pt=pos(e),W=mo.width,H=mo.height;$('mm').textContent='';
+  if(mode==='move'||mode==='text'){
+    var h=hit(pt,mode==='text'?'text':null);
+    if(h){sel=h;mv={x:pt.x,y:pt.y};mo.setPointerCapture(e.pointerId);if(h.type==='text')loadText(h);ov();return}
+    if(mode==='move'){sel=null;ov();return}
+    if(sel){sel=null;ov();return}
+  }
+  if(mode==='text'){
+    var str=$('tt').value;if(!str.trim()){$('mm').textContent='Type your text first, then click the page.';return}
+    var s=+$('tsz').value/612;
+    cur.marks.push({type:'text',str:str,font:$('tfont').value,color:$('tcol').value,s:s,x:Math.min(.98,pt.x),y:Math.max(0,pt.y-.5*s*W/H)});
+    ov();list();return;
+  }
+  if(mode==='sig'||mode==='img'){
+    var cv=mode==='sig'?sigCanvas():imgCv;
+    if(!cv){$('mm').textContent=mode==='sig'?'Draw or type your signature first, then click the page.':'Choose an image first, then click the page.';return}
+    var png=new Uint8Array(await(await new Promise(function(r){cv.toBlob(r,'image/png')})).arrayBuffer()),w=+$(mode==='sig'?'sw':'iw').value/100,ar=cv.width/cv.height,h2=w*W/ar/H;
+    cur.marks.push({type:'sig',kind:mode==='sig'?'Signature':'Image',cv:cv,png:png,ar:ar,w:w,x:Math.min(1-w,Math.max(0,pt.x-w/2)),y:Math.min(1-h2,Math.max(0,pt.y-h2/2))});
+    ov();list();return;
+  }
+  if(mode==='draw'){
+    liveInk={type:'ink',color:$('dcol').value,w:+$('dw').value/612,strokes:[[[pt.x,pt.y]]]};cur.marks.push(liveInk);mo.setPointerCapture(e.pointerId);ov();return;
+  }
+  if(mode==='mark'){
+    var sz=+$('ksz').value/612,sy=sz*W/H,ox=pt.x-sz/2,oy=pt.y-sy/2,tick=$('kk').value==='tick';
+    function P(a,b){return[Math.min(1,Math.max(0,ox+a*sz)),Math.min(1,Math.max(0,oy+b*sy))]}
+    cur.marks.push({type:'ink',kind:tick?'Tick':'Cross',color:$('kcol').value,w:sz*.13,strokes:tick?[[P(0,.55),P(.35,.95),P(1,.02)]]:[[P(.05,.05),P(.95,.95)],[P(.95,.05),P(.05,.95)]]});
+    ov();list();return;
+  }
+  if(mode==='shape'){liveShape={x0:pt.x,y0:pt.y,m:{type:'ink',kind:({rect:'Rectangle',ellipse:'Ellipse',line:'Line',arrow:'Arrow'})[$('sh').value],color:$('scol').value,w:+$('sw2').value/612,strokes:[]}};cur.marks.push(liveShape.m);shapeStrokes(liveShape,pt);mo.setPointerCapture(e.pointerId);ov();return}
+  drag={x0:pt.x,y0:pt.y,x1:pt.x,y1:pt.y};mo.setPointerCapture(e.pointerId);
+};
+function shapeStrokes(ls,pt){
+  var W=mo.width,H=mo.height,a=ls.x0,b=ls.y0,c=pt.x,d=pt.y,k=$('sh').value,st;
+  if(k==='rect')st=[[[a,b],[c,b],[c,d],[a,d],[a,b]]];
+  else if(k==='ellipse'){var p=[],cx=(a+c)/2,cy=(b+d)/2,rx=Math.abs(c-a)/2,ry=Math.abs(d-b)/2;for(var i=0;i<=48;i++){var t=i/48*2*Math.PI;p.push([cx+rx*Math.cos(t),cy+ry*Math.sin(t)])}st=[p]}
+  else if(k==='line')st=[[[a,b],[c,d]]];
+  else{var ang=Math.atan2((d-b)*H,(c-a)*W),L=16/612*W,h1=[c-Math.cos(ang-.45)*L/W,d-Math.sin(ang-.45)*L/H],h2=[c-Math.cos(ang+.45)*L/W,d-Math.sin(ang+.45)*L/H];st=[[[a,b],[c,d]],[h1,[c,d],h2]]}
+  ls.m.strokes=st;
+}
+mo.onpointermove=function(e){
+  var pt=pos(e);
+  if(mv&&sel){shift(sel,pt.x-mv.x,pt.y-mv.y);mv={x:pt.x,y:pt.y};ov();return}
+  if(liveShape){shapeStrokes(liveShape,pt);ov();return}
+  if(liveInk){var st=liveInk.strokes[0],l=st[st.length-1];if(Math.abs(pt.x-l[0])+Math.abs(pt.y-l[1])>.002){st.push([pt.x,pt.y]);ov()}return}
+  if(!drag)return;drag.x1=pt.x;drag.y1=pt.y;ov();
+};
+mo.onpointerup=mo.onpointercancel=function(e){
+  if(mv){mv=null;return}
+  if(liveShape){var ls=liveShape;liveShape=null;var bb=bbox(ls.m,mo.width,mo.height);if(bb.w<.01&&bb.h<.01)cur.marks.splice(cur.marks.indexOf(ls.m),1);list();ov();return}
+  if(liveInk){liveInk=null;list();ov();return}
+  if(!drag)return;var d=drag;drag=null;var X=Math.min(d.x0,d.x1),Y=Math.min(d.y0,d.y1),w=Math.abs(d.x1-d.x0),h=Math.abs(d.y1-d.y0);
+  if(mode==='ul'&&w>.005){var uy=$('ult').value==='Underline'?Y+h:Y+h/2;cur.marks.push({type:'ink',kind:$('ult').value,color:$('ulc').value,w:1.4/612,strokes:[[[X,uy],[X+w,uy]]]});ov();list();return}
+  if(w>.005&&h>.003){var t={x:X,y:Y,w:w,h:h};t.type=mode==='hl'?'hl':mode==='wh'?'wh':'red';if(mode==='hl')t.color=$('hcol').value;cur.marks.push(t)}ov();list();
+};
+/* image upload */
+function buildImg(){
+  if(!imgSrc)return;var mw=Math.min(800,imgSrc.naturalWidth||imgSrc.width),k=mw/(imgSrc.naturalWidth||imgSrc.width),c=document.createElement('canvas');
+  c.width=Math.max(1,Math.round((imgSrc.naturalWidth||imgSrc.width)*k));c.height=Math.max(1,Math.round((imgSrc.naturalHeight||imgSrc.height)*k));
+  var x=c.getContext('2d');x.drawImage(imgSrc,0,0,c.width,c.height);
+  if($('imw').checked){var id=x.getImageData(0,0,c.width,c.height),d=id.data;for(var i=0;i<d.length;i+=4){var v=(d[i]+d[i+1]+d[i+2])/3;if(v>=235)d[i+3]=0;else if(v>185)d[i+3]=Math.min(d[i+3],Math.round((235-v)/50*255))}x.putImageData(id,0,0)}
+  imgCv=trim(c)||c;$('imhint').textContent='Image ready. Click the page where it should go.';
+}
+$('imf').onchange=function(){
+  var f=this.files[0];if(!f)return;var im=new Image();
+  im.onload=function(){imgSrc=im;buildImg()};im.onerror=function(){$('imhint').textContent='That file could not be read as an image. Try a PNG or JPG.'};im.src=URL.createObjectURL(f);
+};
+$('imw').onchange=buildImg;
+/* signature pad */
+function padPt(e){var r=pad.getBoundingClientRect();return{x:(e.clientX-r.left)*pad.width/r.width,y:(e.clientY-r.top)*pad.height/r.height}}
+pad.onpointerdown=function(e){if(sigMode!=='draw')return;pen=true;lastPt=padPt(e);pad.setPointerCapture(e.pointerId);pcx.fillStyle=pcx.strokeStyle=$('ink').value;pcx.beginPath();pcx.arc(lastPt.x,lastPt.y,1.4,0,7);pcx.fill();hasInk=true};
+pad.onpointermove=function(e){if(!pen)return;var q=padPt(e);pcx.strokeStyle=$('ink').value;pcx.lineWidth=2.8;pcx.lineCap=pcx.lineJoin='round';pcx.beginPath();pcx.moveTo(lastPt.x,lastPt.y);pcx.lineTo(q.x,q.y);pcx.stroke();lastPt=q};
+pad.onpointerup=pad.onpointercancel=function(){pen=false};
+function clearPad(){pcx.clearRect(0,0,pad.width,pad.height);hasInk=false}
+$('sC').onclick=function(){clearPad();$('tx').value=''};
+function setSig(m){sigMode=m;[['sD','draw'],['sT','type'],['sUse','saved']].forEach(function(x){$(x[0]).setAttribute('aria-pressed',m===x[1]);$(x[0]).className=m===x[1]?'':'g'});$('typ').hidden=m!=='type';pad.hidden=m!=='draw';$('hint').textContent=m==='draw'?'Draw your signature, then click the page where it should go.':m==='type'?'Type your name, then click the page where it should go.':'Your saved signature is ready. Click the page where it should go.'}
+$('sD').onclick=function(){setSig('draw')};$('sT').onclick=function(){setSig('type')};$('sUse').onclick=function(){setSig('saved')};
+function loadSaved(){try{var d=localStorage.getItem('bt_sig');if(!d)return;var im=new Image();im.onload=function(){var c=document.createElement('canvas');c.width=im.width;c.height=im.height;c.getContext('2d').drawImage(im,0,0);savedCv=c;$('sUse').hidden=false;setSig('saved')};im.src=d}catch(e){}}
+$('sSave').onclick=function(){var m=sigMode==='saved'?'draw':sigMode,keep=sigMode;sigMode=m;var cv=sigCanvas();sigMode=keep;if(!cv){$('hint').textContent='Draw or type your signature first, then press Save.';return}
+  try{localStorage.setItem('bt_sig',cv.toDataURL('image/png'));savedCv=cv;$('sUse').hidden=false;$('hint').textContent='Saved on this device only. Next time it opens ready to place.'}catch(e){$('hint').textContent='Could not save here. Your browser may block storage.'}};
+loadSaved();
+var FONTS={script:'"Brush Script MT","Segoe Script","Snell Roundhand","Apple Chancery",cursive',serif:'italic Georgia,"Times New Roman",serif',hand:'"Bradley Hand","Segoe Print","Comic Sans MS",cursive'};
+function trim(src){
+  var w=src.width,h=src.height,d=src.getContext('2d').getImageData(0,0,w,h).data,x0=w,y0=h,x1=-1,y1=-1;
+  for(var y=0;y<h;y++)for(var x=0;x<w;x++)if(d[(y*w+x)*4+3]>12){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
+  if(x1<0)return null;var pd=6,c=document.createElement('canvas');c.width=x1-x0+1+pd*2;c.height=y1-y0+1+pd*2;
+  c.getContext('2d').drawImage(src,x0,y0,x1-x0+1,y1-y0+1,pd,pd,x1-x0+1,y1-y0+1);return c;
+}
+function sigCanvas(){
+  if(sigMode==='saved')return savedCv;
+  if(sigMode==='draw')return hasInk?trim(pad):null;
+  var t=$('tx').value.trim();if(!t)return null;
+  var c=document.createElement('canvas');c.width=1400;c.height=260;var x=c.getContext('2d');x.fillStyle=$('ink').value;x.textBaseline='middle';
+  var f=FONTS[$('tf').value];x.font=(/^italic/.test(f)?'':'')+'110px '+f;if(/^italic/.test(f))x.font='italic 110px '+f.replace(/^italic\s*/,'');
+  x.fillText(t,20,130,1360);return trim(c);
+}
+</script>
+<script>
+function showTab(t){['pdf','img'].forEach(function(k){document.getElementById('tab-'+k).hidden=k!==t;document.getElementById('tb_'+k).setAttribute('aria-selected',k===t)});try{history.replaceState(null,'','#'+t)}catch(e){}}
+window.showTab=showTab;
+document.getElementById('tb_pdf').onclick=function(){showTab('pdf')};document.getElementById('tb_img').onclick=function(){showTab('img')};
+if(location.hash==='#img')showTab('img');
+(function(){
+var $=function(i){return document.getElementById('im_'+i)};
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+var items=[],run=0,timer=null;
+function kb(n){return n>=1048576?(n/1048576).toFixed(2)+' MB':Math.max(1,Math.round(n/1024))+' KB'}
+function loadScript(u){return new Promise(function(ok,no){var s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=function(){no(new Error('Could not load '+u))};document.head.appendChild(s)})}
+function exif(buf){
+  try{
+    var v=new DataView(buf);if(v.getUint16(0)!==0xFFD8)return{exif:false,gps:false};
+    var off=2;
+    while(off<v.byteLength-4){
+      var m=v.getUint16(off),len=v.getUint16(off+2);
+      if(m===0xFFE1&&v.getUint32(off+4)===0x45786966){
+        var t=off+10,le=v.getUint16(t)===0x4949,g16=function(o){return v.getUint16(o,le)},g32=function(o){return v.getUint32(o,le)};
+        var ifd=t+g32(t+4),n=g16(ifd),gps=false;
+        for(var i=0;i<n;i++)if(g16(ifd+2+i*12)===0x8825)gps=true;
+        return{exif:true,gps:gps};
+      }
+      if((m&0xFF00)!==0xFF00)break;
+      off+=2+len;
+    }
+  }catch(e){}
+  return{exif:false,gps:false};
+}
+async function prep(f){
+  var it={file:f,name:f.name.replace(/\.[^.]+$/,''),orig:f.size,info:{exif:false,gps:false},heic:false};
+  var blob=f;
+  if(/image\/hei[cf]/i.test(f.type)||/\.hei[cf]$/i.test(f.name)){
+    it.heic=true;
+    if(!window.heic2any)await loadScript('https://cdnjs.cloudflare.com/ajax/libs/heic2any/0.0.4/heic2any.min.js');
+    var r=await heic2any({blob:f,toType:'image/jpeg',quality:.92});blob=Array.isArray(r)?r[0]:r;
+    it.type='image/jpeg';
+  }else{
+    it.type=f.type;
+    if(/jpeg/.test(f.type))it.info=exif(await f.arrayBuffer());
+  }
+  try{it.bmp=await createImageBitmap(blob,{imageOrientation:'from-image'})}
+  catch(e){it.bmp=await new Promise(function(ok,no){var im=new Image();im.onload=function(){ok(im)};im.onerror=no;im.src=URL.createObjectURL(blob)});it.bmp.width=it.bmp.naturalWidth;it.bmp.height=it.bmp.naturalHeight}
+  return it;
+}
+function S(){return{fmt:$('fmt').value,q:+$('q').value/100,mode:$('mode').value,n:+$('n').value,tg:(+$('tg').value||0)*1024,crop:+$('crop').value,rot:+$('rot').value,flip:$('flip').value==='1'}}
+function enc(c,mime,q){return new Promise(function(ok){c.toBlob(ok,mime,q)})}
+function draw(it,s,scale,jpg){
+  var b=it.bmp,cx=0,cy=0,cw=b.width,ch=b.height;
+  if(s.crop){if(cw/ch>s.crop){var nw=ch*s.crop;cx=(cw-nw)/2;cw=nw}else{var nh=cw/s.crop;cy=(ch-nh)/2;ch=nh}}
+  var sw=s.rot===90||s.rot===270,ow=sw?ch:cw,oh=sw?cw:ch;
+  var c=document.createElement('canvas');c.width=Math.max(1,Math.round(ow*scale));c.height=Math.max(1,Math.round(oh*scale));
+  var x=c.getContext('2d');
+  if(jpg){x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height)}
+  x.imageSmoothingQuality='high';
+  x.translate(c.width/2,c.height/2);x.rotate(s.rot*Math.PI/180);if(s.flip)x.scale(-1,1);
+  x.drawImage(b,cx,cy,cw,ch,-cw*scale/2,-ch*scale/2,cw*scale,ch*scale);
+  return c;
+}
+async function one(it,s){
+  var b=it.bmp,cw=b.width,ch=b.height;
+  if(s.crop){if(cw/ch>s.crop)cw=ch*s.crop;else ch=cw/s.crop}
+  var sw=s.rot===90||s.rot===270,ow=sw?ch:cw,oh=sw?cw:ch,scale=1;
+  if(s.n>0){
+    if(s.mode==='long')scale=s.n/Math.max(ow,oh);
+    else if(s.mode==='w')scale=s.n/ow;
+    else if(s.mode==='h')scale=s.n/oh;
+    else if(s.mode==='pct')scale=s.n/100;
+  }
+  var fmt=s.fmt==='keep'?(/png/.test(it.type)?'png':/webp/.test(it.type)?'webp':'jpeg'):s.fmt,note=[];
+  if(s.tg&&fmt==='png'){fmt='webp';note.push('PNG switched to WebP to hit the size target')}
+  var mime='image/'+fmt,blob,c;
+  if(fmt==='png'){c=draw(it,s,scale,false);blob=await enc(c,mime)}
+  else if(!s.tg){c=draw(it,s,scale,fmt==='jpeg');blob=await enc(c,mime,s.q)}
+  else{
+    var sc=1;
+    for(var k=0;k<12&&!blob;k++){
+      c=draw(it,s,scale*sc,fmt==='jpeg');
+      var lo=.3,hi=.95,b1=await enc(c,mime,hi);
+      if(b1.size<=s.tg){blob=b1;break}
+      var b0=await enc(c,mime,lo);
+      if(b0.size<=s.tg){
+        blob=b0;
+        for(var i=0;i<7;i++){var mid=(lo+hi)/2,bm=await enc(c,mime,mid);if(bm.size<=s.tg){blob=bm;lo=mid}else hi=mid}
+        break;
+      }
+      sc*=.85;if(k===11)blob=b0;
+    }
+    if(blob.size>s.tg)note.push('Could not reach the target size');else if(sc<1)note.push('Scaled down to fit the size target');
+  }
+  var ext=blob.type==='image/png'?'png':blob.type==='image/webp'?'webp':'jpg';
+  if(it.url)URL.revokeObjectURL(it.url);
+  it.out=blob;it.url=URL.createObjectURL(blob);it.w=c.width;it.h=c.height;it.ext=ext;it.note=note;
+}
+async function go(){
+  var id=++run,s=S();$('msg').textContent='';
+  for(var i=0;i<items.length;i++){
+    if(id!==run)return;
+    try{await one(items[i],s)}catch(e){items[i].err=e.message||'Failed'}
+    show();
+  }
+  show();
+}
+function show(){
+  var to=0,tn=0;
+  $('res').innerHTML=items.map(function(it,i){
+    if(!it.out)return'<div class="it"><div class="in">'+esc(it.name)+'<span class="sv">'+(it.err?esc(it.err):'Working…')+'</span></div></div>';
+    to+=it.orig;tn+=it.out.size;
+    var pct=Math.round(100*(1-it.out.size/it.orig)),b='';
+    if(it.heic)b+='<span>HEIC converted</span>';
+    if(it.info.gps)b+='<span class="g">GPS location removed</span>';else if(it.info.exif)b+='<span class="g">Photo details removed</span>';
+    it.note.forEach(function(n){b+='<span class="w">'+esc(n)+'</span>'});
+    if(it.out.size>it.orig)b+='<span class="w">Larger than the original</span>';
+    return'<div class="it"><div class="im"><img src="'+it.url+'" alt=""></div><div class="in"><div class="nm">'+esc(it.name+'.'+it.ext)+'</div><div class="sv">'+it.w+' × '+it.h+' px</div><div class="sv">'+kb(it.orig)+' → '+kb(it.out.size)+' ('+(pct>0?'−'+pct+'%':'+'+(-pct)+'%')+')</div><div class="bd">'+b+'</div></div><button class="g" onclick="im_one1('+i+')">Download</button></div>';
+  }).join('');
+  $('tot').textContent=items.length&&to?'Total: '+kb(to)+' → '+kb(tn)+' ('+Math.round(100*(1-tn/to))+'% smaller)':'';
+}
+function save(blob,name){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove()}
+function one1(i){var it=items[i];if(it&&it.out)save(it.out,it.name+'-edited.'+it.ext)}
+$('dl').onclick=async function(){
+  var ok=items.filter(function(i){return i.out});if(!ok.length)return;
+  if(ok.length===1){one1(items.indexOf(ok[0]));return}
+  try{
+    if(!window.JSZip)await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js');
+    var z=new JSZip(),used={};
+    ok.forEach(function(it){var n=it.name+'-edited',k=n,c=1;while(used[k+it.ext])k=n+'-'+(++c);used[k+it.ext]=1;z.file(k+'.'+it.ext,it.out)});
+    save(await z.generateAsync({type:'blob'}),'images.zip');
+  }catch(e){$('msg').textContent='Could not build the ZIP: '+e.message}
+};
+async function add(files){
+  files=[].slice.call(files).filter(function(f){return/^image\//.test(f.type)||/\.(hei[cf]|jpe?g|png|webp|gif|bmp|avif)$/i.test(f.name)});
+  if(!files.length)return;
+  if(items.length+files.length>40){files=files.slice(0,40-items.length);$('msg').textContent='Limit is 40 images at a time. Extra files were skipped.'}
+  $('msg').textContent=$('msg').textContent||'Reading files…';
+  for(var i=0;i<files.length;i++){
+    try{items.push(await prep(files[i]))}catch(e){$('msg').textContent='Could not read '+files[i].name+': '+(e.message||'unsupported format')}
+  }
+  if($('msg').textContent==='Reading files…')$('msg').textContent='';
+  go();
+}
+$('fi').onchange=function(){add(this.files);this.value=''};
+var dz=$('dz');
+['dragenter','dragover'].forEach(function(e){dz.addEventListener(e,function(ev){ev.preventDefault();dz.classList.add('on')})});
+['dragleave','drop'].forEach(function(e){dz.addEventListener(e,function(ev){ev.preventDefault();dz.classList.remove('on')})});
+dz.addEventListener('drop',function(ev){add(ev.dataTransfer.files)});
+function later(){$('qv').textContent=$('q').value;clearTimeout(timer);timer=setTimeout(go,300)}
+['fmt','q','mode','n','tg','crop','rot','flip'].forEach(function(i){$(i).oninput=$(i).onchange=later});
+var P={web:{fmt:'keep',q:80,mode:'long',n:1600,tg:'',crop:'0'},email:{fmt:'keep',q:75,mode:'long',n:1200,tg:'',crop:'0'},form:{fmt:'jpeg',q:85,mode:'long',n:1600,tg:200,crop:'0'},square:{fmt:'jpeg',q:85,mode:'long',n:1080,tg:'',crop:'1'}};
+[].forEach.call(document.querySelectorAll('#tab-img [data-p]'),function(b){b.onclick=function(){var p=P[b.getAttribute('data-p')];Object.keys(p).forEach(function(k){$(k).value=p[k]});later()}});
+window.im_one1=one1;
+$('topdf').onclick=function(){
+  var ok=items.filter(function(i){return i.out});if(!ok.length){$('msg').textContent='Add some images first.';return}
+  var fl=ok.map(function(it){return new File([it.out],it.name+'-edited.'+it.ext,{type:it.out.type})});
+  window.showTab('pdf');window.addFiles(fl);
+};
+})();
+</script>
+</body>
+</html>
