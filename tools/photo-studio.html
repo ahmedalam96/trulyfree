@@ -101,6 +101,7 @@ input[type=number],select{font:14px "Bricolage Grotesque",system-ui,sans-serif;b
 .dz{border:2px dashed var(--line);border-radius:var(--r);padding:34px 16px;text-align:center;background:var(--panel);cursor:pointer}
 .sheet{max-width:100%;height:auto;border:1px solid var(--line);border-radius:6px;background:#fff}
 </style>
+<meta name="description" content="Free background remover and passport photo maker. AI runs on your device, so photos are never uploaded. Country size presets and print sheets."><link rel="canonical" href="https://ahmedalam96.github.io/trulyfree/tools/photo-studio.html"><meta property="og:title" content="Photo Studio | TrulyFree"><meta property="og:description" content="Free background remover and passport photo maker. AI runs on your device, so photos are never uploaded. Country size presets and print sheets."><meta property="og:type" content="website"><meta property="og:url" content="https://ahmedalam96.github.io/trulyfree/tools/photo-studio.html"><meta name="twitter:card" content="summary">
 <link rel="icon" href="../icon-192.png"><link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#4f46e5"><link rel="apple-touch-icon" href="../icon-192.png">
 </head>
 <body>
@@ -128,6 +129,8 @@ input[type=number],select{font:14px "Bricolage Grotesque",system-ui,sans-serif;b
 <div id="p1">
  <div class="fs"><h2>Background</h2>
   <div class="sw" id="sw1"></div>
+  <label>Cutout quality<select id="qual"><option value="fast">Fast (20 MB, good for most photos)</option><option value="best">Better edges (44 MB download, slower)</option></select></label>
+  <label class="row"><input type="checkbox" id="specks" checked> Remove stray specks</label>
   <label>Edge cutoff (lower keeps more)<input type="range" id="cut" min="20" max="80" value="50"></label>
   <label>Edge softness<input type="range" id="soft" min="0" max="8" step=".5" value="1"></label>
  </div>
@@ -172,24 +175,42 @@ input[type=number],select{font:14px "Bricolage Grotesque",system-ui,sans-serif;b
 var $=function(i){return document.getElementById(i)};
 var MAXD=2400;
 var bmp=null,W=0,H=0,srcCv=null,rawA=null,rawS=null,maskCv=null,strokes=[],bg1=null,bg2='#ffffff',tab=1,hasMask=false;
-var sessionP=null;
+var sessionP={};
 function stat(t,p){$('st').textContent=t;var pr=$('prog');if(p==null){pr.hidden=true}else{pr.hidden=false;$('pbar').style.width=Math.round(p*100)+'%'}}
-
-/* ---------- model ---------- */
-function getSession(){
- if(sessionP)return sessionP;
- sessionP=(async function(){
+function getSession(q){
+ q=q||'fast';if(sessionP[q])return sessionP[q];
+ sessionP[q]=(async function(){
   ort.env.wasm.wasmPaths=new URL('../lib/ort/',location.href).href;ort.env.wasm.numThreads=1;ort.env.wasm.proxy=false;
-  stat('Loading the AI model (one time, about 20 MB)…',.1);
-  var r=await fetch('../lib/models/u2netp.onnx');if(!r.ok)throw new Error('Could not load the model file.');
-  var buf=await r.arrayBuffer();stat('Starting the AI model…',.45);
+  var buf;
+  if(q==='best'){
+   stat('Downloading the better AI model (44 MB, one time only)…',.1);
+   var parts=[],tot=0;
+   for(var i=1;i<=5;i++){var r=await fetch('../lib/models/silueta.'+i+'.bin');if(!r.ok)throw new Error('The "Better edges" model files are not on this site yet. Upload the lib/models/silueta files, or switch back to Fast.');var u=new Uint8Array(await r.arrayBuffer());parts.push(u);tot+=u.length;stat('Downloading the better AI model (44 MB, one time only)…',.1+i*.06)}
+   buf=new Uint8Array(tot);var o=0;parts.forEach(function(u){buf.set(u,o);o+=u.length});
+  }else{
+   stat('Loading the AI model (one time, about 20 MB)…',.1);
+   var r=await fetch('../lib/models/u2netp.onnx');if(!r.ok)throw new Error('Could not load the model file.');buf=await r.arrayBuffer();
+  }
+  stat('Starting the AI model…',.45);
   return await ort.InferenceSession.create(buf,{executionProviders:['wasm'],graphOptimizationLevel:'all'});
  })();
- sessionP.catch(function(){sessionP=null});
- return sessionP;
+ sessionP[q].catch(function(){delete sessionP[q]});
+ return sessionP[q];
 }
+function dropSpecks(m,N,id){
+ var lab=new Int32Array(N*N),sizes=[0],n=0,st=[];
+ for(var i=0;i<N*N;i++){if(m[i]>128&&!lab[i]){n++;var c=0;st.length=0;st.push(i);lab[i]=n;while(st.length){var p=st.pop();c++;var x=p%N,y=(p/N)|0;
+  if(x>0&&m[p-1]>128&&!lab[p-1]){lab[p-1]=n;st.push(p-1)}if(x<N-1&&m[p+1]>128&&!lab[p+1]){lab[p+1]=n;st.push(p+1)}
+  if(y>0&&m[p-N]>128&&!lab[p-N]){lab[p-N]=n;st.push(p-N)}if(y<N-1&&m[p+N]>128&&!lab[p+N]){lab[p+N]=n;st.push(p+N)}}sizes.push(c)}}
+ var mxs=Math.max.apply(null,sizes),keep=sizes.map(function(z){return z>=mxs*.12});
+ if(n<2)return;
+ for(var j=0;j<N*N;j++){if(lab[j]&&keep[lab[j]])continue;
+  /* soft pixels near a kept region stay, everything else is cleared */
+  var near=false,x=j%N,y=(j/N)|0;
+  for(var dy=-3;dy<=3&&!near;dy++)for(var dx=-3;dx<=3;dx++){var xx=x+dx,yy=y+dy;if(xx<0||yy<0||xx>=N||yy>=N)continue;var l=lab[yy*N+xx];if(l&&keep[l]){near=true;break}}
+  if(!near||lab[j]){if(!near||(lab[j]&&!keep[lab[j]])){m[j]=0;id.data[j*4+3]=0}}}}
 async function segment(){
- var s=await getSession();stat('Finding the subject…',.7);
+ var s=await getSession($('qual').value);stat('Finding the subject…',.7);
  var N=320,c=document.createElement('canvas');c.width=c.height=N;var x=c.getContext('2d',{willReadFrequently:true});
  x.imageSmoothingQuality='high';x.drawImage(srcCv,0,0,N,N);
  var d=x.getImageData(0,0,N,N).data,mx=1;for(var i=0;i<d.length;i+=4){if(d[i]>mx)mx=d[i];if(d[i+1]>mx)mx=d[i+1];if(d[i+2]>mx)mx=d[i+2]}
@@ -202,6 +223,7 @@ async function segment(){
  var mc=document.createElement('canvas');mc.width=mc.height=N;var mx2=mc.getContext('2d'),id=mx2.createImageData(N,N),rg=(mm-mn)||1;
  rawS=new Uint8Array(P);
  for(var q=0;q<P;q++){var v=Math.round((o[q]-mn)/rg*255);rawS[q]=v;id.data[q*4]=id.data[q*4+1]=id.data[q*4+2]=255;id.data[q*4+3]=v}
+ if($('specks').checked)dropSpecks(rawS,N,id);
  mx2.putImageData(id,0,0);
  var big=document.createElement('canvas');big.width=W;big.height=H;var bx=big.getContext('2d',{willReadFrequently:true});
  bx.imageSmoothingEnabled=true;bx.imageSmoothingQuality='high';bx.drawImage(mc,0,0,W,H);
@@ -351,6 +373,8 @@ async function load(file){
   await segment();buildMask();recut();hasMask=true;stat('Done. Your photo stayed on this device.');$('prog').hidden=true;
   setTab(tab);
  }catch(e){console.error(e);stat('Something went wrong: '+(e&&e.message?e.message:e)+'. Try a different photo or reload the page.');$('prog').hidden=true}}
+async function rerun(){var wantQ=$('qual').value;if(!srcCv)return;hasMask=false;strokes=[];faceInfo=null;try{await segment();buildMask();recut();hasMask=true;stat('Done. Your photo stayed on this device.');$('prog').hidden=true;setTab(tab)}catch(e){console.error(e);stat((e&&e.message?e.message:'Something went wrong.'));$('prog').hidden=true;if(wantQ==='best'){$('qual').value='fast';hasMask=false}}}
+$('qual').onchange=rerun;$('specks').onchange=rerun;
 $('drop').onclick=function(){$('fi').value='';$('fi').click()};
 $('drop').onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();$('fi').click()}};
 $('newp').onclick=function(){$('work').hidden=true;$('drop').hidden=false;hasMask=false;$('fi').value=''};
