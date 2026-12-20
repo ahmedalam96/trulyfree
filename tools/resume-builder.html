@@ -6,6 +6,7 @@
 <title>Resume Builder</title>
 <meta name="claude:search" content="Resume Builder is a free browser tool for creating a modern resume. Describe your experience in plain words and get a draft resume, or fill in contact details, summary, experience, education, skills, projects and extra sections. Pick a Modern, Sidebar, Classic or Compact design, accent color, text size and A4 or Letter, preview it live and save a text-based PDF. No account, no watermark. Data stays on your device.">
 <link rel="stylesheet" href="../fonts/fonts.css">
+<script src="../lib/jspdf.umd.min.js"></script>
 <style>:root{--bg:#f6f7fb;--panel:#fff;--ink:#0f172a;--mute:#64748b;--line:#e2e8f0;--acc:#4f46e5;--btn:#4f46e5;--btn2:#7c3aed;--r:14px;--shadow:0 1px 2px rgba(15,23,42,.05),0 10px 28px -12px rgba(15,23,42,.16);--delbg:#fdecea;--addbg:#e6f6ec;--delmk:#f6b8b2;--addmk:#a7e3bf;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root{--bg:#0b1020;--panel:#131a33;--ink:#e6eaf5;--mute:#93a0bd;--line:#263153;--acc:#a5b4fc;--btn:#6366f1;--btn2:#8b5cf6;--shadow:0 1px 2px rgba(0,0,0,.3),0 12px 32px -14px rgba(0,0,0,.6);--delbg:#3a1f22;--addbg:#173525;--delmk:#7a2f33;--addmk:#25704a}}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
@@ -96,6 +97,16 @@ details.fs>summary{cursor:pointer;font-weight:700}
 .story>summary{cursor:pointer;font-weight:700;font-size:1.05rem}
 .story textarea{width:100%;min-height:150px;font:14px/1.55 Inter,system-ui,sans-serif;white-space:pre-wrap;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--bg);margin-top:10px;resize:vertical}
 .story .hint{color:var(--mute);font-size:.9rem;margin:8px 0 0}
+.story+.story{margin-top:12px}
+.story input[type=text]{font:14px Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:7px 9px;width:100%}
+#jobtxt{min-height:170px}.jscore{display:flex;gap:14px;align-items:center;margin-top:12px}
+.ring{--p:0;width:74px;height:74px;border-radius:50%;background:conic-gradient(var(--rc,#4f46e5) calc(var(--p)*1%),var(--line) 0);display:grid;place-items:center;position:relative;flex:none}
+.ring:before{content:"";position:absolute;inset:8px;background:var(--panel);border-radius:50%}.ring b,.ring small{position:relative;grid-area:1/1}.ring b{font-size:1.35rem;transform:translateX(-5px)}.ring small{transform:translate(13px,3px);color:var(--mute)}
+.kw{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.kw span{border-radius:999px;padding:3px 10px;font-size:.84rem;border:1px solid var(--line)}
+.kw .ok{background:#e7f6ec;border-color:#a8dbb8;color:#14532d}.kw .no{background:#fdecea;border-color:#f3b4ad;color:#7a1d14;cursor:pointer}.kw .no:hover{filter:brightness(.97)}
+@media(prefers-color-scheme:dark){.kw .ok{background:#12301f;color:#a8e8c0;border-color:#2f6a46}.kw .no{background:#3a1a17;color:#f5b8b0;border-color:#7a3a33}}
+.chk{list-style:none;padding:0;margin:6px 0;display:grid;gap:5px;font-size:.9rem}.chk li:before{content:"\2713";color:#16a34a;font-weight:800;margin-right:8px}.chk li.bad:before{content:"!";color:#d97706}
 .story .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 @media(max-width:760px){.story .two{grid-template-columns:minmax(0,1fr)}}
 .sw{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
@@ -209,6 +220,25 @@ details.fs>summary{cursor:pointer;font-weight:700}
 <div><p class="hint" style="margin-top:0"><b>Step 2.</b> Paste the chatbot's answer here to fill in your resume.</p><textarea id="aia" style="min-height:120px;font-size:12px" placeholder="Paste the answer here"></textarea><div class="bar"><button id="aii">Import answer</button></div></div>
 </div>
 <p class="hint">The builder runs on your device and uses simple rules, not AI, so check every line it writes. The chatbot route gives more polished wording, and it sends your text to that chatbot.</p>
+</details>
+<details class="story" id="jd">
+<summary>&#127919; Match to a job and write a cover letter</summary>
+<p class="hint">Paste a job posting. See which of its keywords your resume already has, which it is missing, and get an ATS check. Then draft a cover letter from your resume. Everything runs on your device.</p>
+<textarea id="jobtxt" placeholder="Paste the full job posting here"></textarea>
+<div class="bar"><button id="jchk">Check my match</button><button class="g" id="jclr">Clear</button><span class="stat" id="jst"></span></div>
+<div id="jres" hidden>
+<div class="jscore"><div class="ring" id="jring"><b id="jnum">0</b><small>%</small></div><div><b id="jtitle"></b><div class="hint" id="jsub" style="margin:2px 0 0"></div></div></div>
+<p class="hint" style="margin-top:12px"><b>Found in your resume</b></p><div class="kw" id="kfound"></div>
+<p class="hint"><b>Missing</b>. Click a keyword to add it to your Skills, but only if it is true for you.</p><div class="kw" id="kmiss"></div>
+<p class="hint"><b>ATS checks</b></p><ul class="chk" id="jchecks"></ul>
+</div>
+<hr style="border:0;border-top:1px solid var(--line);margin:16px 0">
+<b>Cover letter</b>
+<div class="two" style="margin-top:8px"><label class="fs-l">Job title<input type="text" id="clrole" placeholder="e.g. Operations Analyst"></label><label class="fs-l">Company<input type="text" id="clco" placeholder="e.g. Northwind Utilities"></label></div>
+<label class="fs-l" style="margin-top:8px">Hiring manager (optional)<input type="text" id="clhm" placeholder="e.g. Sam Rivera"></label>
+<div class="bar"><button id="clgen">Write a draft</button><button class="g" id="clcopy">Copy</button><button class="g" id="clpdf">Download PDF</button><button class="g" id="cltxt">Download .txt</button><span class="stat" id="clst"></span></div>
+<textarea id="cltext" style="min-height:300px" placeholder="Your cover letter will appear here. Edit it freely."></textarea>
+<p class="hint">The draft uses your resume and the keywords you matched. It is built from simple rules, not AI, so rewrite it in your own voice before you send it.</p>
 </details>
 </div>
 <div class="lay">
@@ -480,6 +510,90 @@ $('aii').onclick=function(){
     load(o);$('sst').textContent='Imported. Check every line before you use it.';$('form').scrollIntoView({behavior:'smooth',block:'start'});
   }catch(e){$('sst').textContent='That did not look like the JSON answer. Ask the chatbot to return only the JSON.'}
 };
+
+/* ---- job match + cover letter (rules, no AI) ---- */
+var STOP=new Set('a about above after again all also am an and any are as at be because been before being below between both but by can could did do does doing down during each few for from further had has have having he her here hers him his how i if in into is it its just me more most my no nor not of off on once only or other our out over own same she should so some such than that the their them then there these they this those through to too under until up us very was we were what when where which while who whom why will with would you your yours able etc via per within including include includes plus well new strong ability across using use used work works working role team teams company position candidate candidates looking join job apply applicants applicant responsibilities requirements required qualifications preferred experience years year skills skill must will want need needs ideal opportunity benefits salary insurance equal employer employment based related relevant like get make help day days time part full part-time full-time etc good great high highly excellent knowledge understanding familiarity proven demonstrated successful success'.split(' '));
+var FLUFF=new Set('responsible duties environment fast-paced dynamic passion passionate motivated self-starter results-driven detail-oriented'.split(' '));
+function stem(w){return w.replace(/(ing|ed|es|s)$/,function(m,x,off){return w.length-m.length>=4?'':m})}
+function norm(t){return String(t||'').toLowerCase().replace(/[^a-z0-9+#./\s-]/g,' ')}
+function toks(t){return norm(t).split(/\s+/).map(function(w){return w.replace(/^[^a-z0-9+#]+|[^a-z0-9+#]+$/g,'')}).filter(Boolean)}
+function resumeText(){var P=[R.title,R.summary,R.skills];R.exp.forEach(function(e){P.push(e.role,e.company,e.bullets)});R.edu.forEach(function(e){P.push(e.school,e.degree,e.details)});R.proj.forEach(function(e){P.push(e.name,e.bullets)});R.extra.forEach(function(e){P.push(e.title,e.body)});return P.join(' \n ')}
+var DICT='sql,python,java,javascript,typescript,c#,c++,r,go,rust,php,ruby,swift,kotlin,scala,matlab,vba,bash,powershell,html,css,react,angular,vue,node.js,django,flask,spring,.net,api,rest,graphql,json,xml,aws,azure,gcp,google cloud,docker,kubernetes,terraform,ansible,jenkins,ci/cd,git,github,gitlab,linux,unix,windows,macos,devops,agile,scrum,kanban,jira,confluence,sap,oracle,postgresql,mysql,sql server,mongodb,redis,snowflake,databricks,spark,hadoop,kafka,airflow,etl,data warehouse,data modeling,data analysis,data analytics,data visualization,data validation,data quality,data governance,power bi,tableau,looker,excel,power query,pivot tables,google sheets,machine learning,deep learning,nlp,statistics,forecasting,a/b testing,regression,scada,gis,arcgis,autocad,revit,solidworks,plc,iot,wims,lims,erp,crm,salesforce,hubspot,servicenow,zendesk,sharepoint,power automate,power apps,tableau,sas,spss,stata,project management,program management,product management,stakeholder management,change management,risk management,process improvement,lean,six sigma,root cause analysis,budgeting,financial analysis,financial reporting,accounting,accounts payable,accounts receivable,payroll,audit,compliance,regulatory reporting,regulatory compliance,quality assurance,qa,testing,unit testing,test automation,selenium,cybersecurity,information security,network security,networking,tcp/ip,vpn,firewall,active directory,office 365,microsoft 365,help desk,it support,troubleshooting,onboarding,customer service,customer success,account management,sales,business development,lead generation,negotiation,marketing,seo,sem,google analytics,content marketing,social media,email marketing,copywriting,editing,public speaking,presentation,communication,leadership,mentoring,coaching,training,collaboration,problem solving,critical thinking,time management,analytical,reporting,dashboards,automation,documentation,requirements gathering,user stories,ux,ui,figma,photoshop,illustrator,supply chain,logistics,inventory,procurement,operations,scheduling,healthcare,hipaa,clinical,nursing,teaching,curriculum,research,grant writing,fundraising,volunteer'.split(',');
+function extractKw(text){
+ var low=' '+norm(text).replace(/\s+/g,' ')+' ';
+ var dk={};DICT.forEach(function(d){if(d.length<2)return;var re=new RegExp('(^|[^a-z0-9+#])'+d.replace(/[.+#\/]/g,'\\$&').replace(/ /g,'\\s+')+'([^a-z0-9+#]|$)','g'),m=low.match(re);if(m)dk[d]=m.length});
+
+ var raw=text.split(/\n+/),freq={},first={},idx=0,caps={};
+ var words=toks(text);
+ /* acronyms and tech-looking tokens from the original case */
+ (text.match(/\b[A-Z][A-Za-z0-9+#.]*[A-Z0-9+#][A-Za-z0-9+#.]*\b/g)||[]).forEach(function(w){caps[w.toLowerCase().replace(/\.$/,'')]=1});
+ function add(k,wt){if(!freq[k]){freq[k]=0;first[k]=idx++}freq[k]+=wt}
+ for(var i=0;i<words.length;i++){var w=words[i];if(w.length<2||STOP.has(w)||FLUFF.has(w)||/^\d+$/.test(w))continue;add(w,caps[w]?2:1);
+  var n=words[i+1];if(n&&!STOP.has(n)&&!FLUFF.has(n)&&n.length>2&&!/^\d+$/.test(n)&&w.length>2)add(w+' '+n,1)}
+ var out=[];Object.keys(freq).forEach(function(k){var two=k.indexOf(' ')>0,f=freq[k];
+  if(two){if(f<2)return}else{if(f<2&&!caps[k]&&k.length<4)return;if(f<2&&!caps[k])return}
+  out.push([k,f*(two?1.4:1)+(caps[k]?1.5:0),first[k]])});
+ Object.keys(dk).forEach(function(d){var f=dk[d]+4,hit=false;out.forEach(function(o){if(o[0]===d){o[1]+=4;hit=true}});if(!hit)out.push([d,f,first[d]==null?999:first[d]])});
+ out.sort(function(a,b){return b[1]-a[1]||a[2]-b[2]});
+ /* drop single words fully covered by a chosen two-word phrase with similar count */
+ var keep=[],used={};out.forEach(function(o){if(keep.length>=28)return;var k=o[0];var inD=false;Object.keys(dk).forEach(function(d){if(d!==k&&d.indexOf(' ')>0&&(' '+d+' ').indexOf(' '+k+' ')>=0)inD=true;if(d!==k&&k.indexOf(' ')<0&&d.indexOf(k)===0&&d.length>k.length&&/\s/.test(d)===false)inD=inD});if(inD&&!dk[k])return;if(k.indexOf(' ')<0){for(var j=0;j<keep.length;j++)if(keep[j].indexOf(' ')>0&&keep[j].split(' ').indexOf(k)>=0&&freq[keep[j]]>=freq[k]*.7)return}keep.push(k)});
+ return keep.slice(0,26)}
+function has(hay,kw){var parts=kw.split(' ').map(function(p){return stem(p).replace(/[.+#]/g,'\\$&')});return new RegExp('(^|[^a-z0-9+#])'+parts.join('[a-z]*[^a-z0-9+#]+')+'[a-z]*([^a-z0-9+#]|$)').test(hay)}
+var jtLast='';function capK(k){var m=new RegExp('(^|[^A-Za-z0-9])('+k.replace(/[.+#\/]/g,'\\$&').replace(/ /g,'\\s+')+')(?![A-Za-z0-9])','i').exec(jtLast);return m?m[2].replace(/\s+/g,' '):k}
+function addSkill(k){var t=capK(k);var lines=(R.skills||'').split('\n');var i=-1;lines.forEach(function(l,ix){if(/^Keywords:/i.test(l))i=ix});
+ if(i>=0)lines[i]+=', '+t;else lines.push('Keywords: '+t);R.skills=lines.filter(function(l,ix){return l.trim()||ix===0&&false}).join('\n');form();changed()}
+var caps0={};
+function jobCheck(){
+ var jt=$('jobtxt').value;if(jt.trim().length<60){$('jst').textContent='Paste the full posting (a few lines at least).';return}
+ $('jst').textContent='';jtLast=jt;caps0={};(jt.match(/\b[A-Z][A-Za-z0-9+#.]*[A-Z0-9+#][A-Za-z0-9+#.]*\b/g)||[]).forEach(function(w){caps0[w.toLowerCase()]=1});
+ var kws=extractKw(jt),hay=' '+norm(resumeText()).replace(/\s+/g,' ')+' ',found=[],miss=[];
+ kws.forEach(function(k){(has(hay,k)?found:miss).push(k)});
+ var sc=kws.length?Math.round(found.length/kws.length*100):0;
+ $('jres').hidden=false;$('jnum').textContent=sc;$('jring').style.setProperty('--p',sc);$('jring').style.setProperty('--rc',sc>=70?'#16a34a':sc>=45?'#d97706':'#dc2626');
+ $('jtitle').textContent=sc>=70?'Strong match':sc>=45?'Partial match':'Weak match';$('jsub').textContent=found.length+' of '+kws.length+' top keywords from the posting appear in your resume.';
+ var cap=capK;
+ $('kfound').innerHTML='';found.forEach(function(k){var s=document.createElement('span');s.className='ok';s.textContent=cap(k);$('kfound').appendChild(s)});if(!found.length)$('kfound').textContent='None yet.';
+ $('kmiss').innerHTML='';miss.forEach(function(k){var s=document.createElement('span');s.className='no';s.textContent=cap(k)+' +';s.title='Add to Skills';s.onclick=function(){addSkill(k);s.className='ok';s.textContent=cap(k);s.onclick=null;found.push(k);jobCheck.last=1};$('kmiss').appendChild(s)});if(!miss.length)$('kmiss').textContent='Nothing missing.';
+ /* ATS checks */
+ var chk=[],bul=0;R.exp.forEach(function(e){bul+=String(e.bullets||'').split('\n').filter(function(x){return x.trim()}).length});
+ var num=0;R.exp.forEach(function(e){String(e.bullets||'').split('\n').forEach(function(l){if(/\d/.test(l))num++})});
+ function c(ok,t){chk.push([ok,t])}
+ c(!!(R.email&&R.phone),R.email&&R.phone?'Email and phone are present.':'Add both an email and a phone number.');
+ c(!!R.name,R.name?'Name is present.':'Add your name.');
+ c(String(R.summary||'').trim().length>=60,String(R.summary||'').trim().length>=60?'You have a summary.':'Add a 2 to 3 line summary that names the role you want.');
+ var title=(R.title||'').toLowerCase(),jh=norm(jt.split('\n').slice(0,6).join(' '));var tw=title.split(/\s+/).filter(function(w){return w.length>3});
+ c(tw.length>0&&tw.some(function(w){return jh.indexOf(w)>=0}),tw.length&&tw.some(function(w){return jh.indexOf(w)>=0})?'Your headline matches the job title.':'Your headline does not echo the job title. Consider using it if it is accurate.');
+ c(R.exp.some(function(e){return e.role&&e.company&&e.start}),'Each job should have a title, company and dates.');
+ c(bul>=4,bul>=4?'You have enough bullet points ('+bul+').':'Add more bullet points to your experience.');
+ c(bul?num/bul>=.3:false,bul&&num/bul>=.3?'Many bullets include numbers, which helps.':'Add numbers to more bullets (amounts, percentages, time saved).');
+ c(String(R.skills||'').trim().length>10,String(R.skills||'').trim().length>10?'A skills section is present.':'Add a skills section with the tools named in the posting.');
+ var ul=$('jchecks');ul.innerHTML='';chk.forEach(function(x){var li=document.createElement('li');if(!x[0])li.className='bad';li.textContent=x[1];ul.appendChild(li)});
+ jobCheck.kws=found;
+ if(!$('clrole').value){var m=jt.match(/^\s*(?:job title|position|role)\s*[:\-]\s*(.+)$/im);if(m)$('clrole').value=m[1].trim().slice(0,70)}}
+$('jchk').onclick=jobCheck;
+$('jclr').onclick=function(){$('jobtxt').value='';$('jres').hidden=true;$('jst').textContent=''};
+function lc1(t){return t.charAt(0).toLowerCase()+t.slice(1)}
+function firstSent(t){t=String(t||'').trim().replace(/\s+/g,' ');var m=t.match(/^.+?[.!?](\s|$)/);return m?m[0].trim():t}
+function genLetter(){
+ var role=$('clrole').value.trim()||'[job title]',co=$('clco').value.trim()||'[company name]',hm=$('clhm').value.trim(),e0=R.exp[0]||{};
+ var bl=String(e0.bullets||'').split('\n').map(function(x){return x.trim()}).filter(Boolean).slice(0,2);
+ var matched=(jobCheck.kws||[]).filter(function(k){return k.indexOf(' ')<0||true}).slice(0,4).map(function(k){return capK(k)});
+ var P=[];
+ P.push('Dear '+(hm||'Hiring Manager')+',');
+ var p1='I am writing to apply for the '+role+' position at '+co+'.';var fs=firstSent(R.summary);if(fs)p1+=' '+fs;P.push(p1);
+ if(e0.role&&e0.company){var p2='In my role as '+e0.role+' at '+e0.company+', ';p2+=bl.length?'I focus on results. Some highlights: '+bl.map(function(b){return lc1(b.replace(/[.;]+$/,''))}).join('; ')+'.':'I have built experience that applies directly to this position.';P.push(p2)}
+ if(matched.length)P.push('I noticed that your posting highlights '+(matched.length>1?matched.slice(0,-1).join(', ')+' and '+matched[matched.length-1]:matched[0])+'. These are central to my background, and I would be glad to bring that experience to '+co+'.');
+ P.push('I would welcome the chance to talk about how I can contribute to your team. Thank you for your time and consideration.');
+ P.push('Sincerely,\n'+(R.name||'[your name]')+'\n'+[R.email,R.phone].filter(Boolean).join(' | '));
+ $('cltext').value=P.join('\n\n');$('clst').textContent='Draft ready. Edit it before you send it.'}
+$('clgen').onclick=function(){if(!jobCheck.kws&&$('jobtxt').value.trim().length>=60)jobCheck();genLetter()};
+$('clcopy').onclick=function(){var t=$('cltext').value;if(!t)return;try{navigator.clipboard.writeText(t);$('clst').textContent='Copied.'}catch(e){$('cltext').select();document.execCommand('copy');$('clst').textContent='Copied.'}};
+$('cltxt').onclick=function(){var t=$('cltext').value;if(!t)return;var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/plain'}));a.download='cover-letter.txt';document.body.appendChild(a);a.click();a.remove()};
+$('clpdf').onclick=function(){var t=$('cltext').value.replace(/[\u2018\u2019]/g,"'").replace(/[\u201c\u201d]/g,'"').replace(/[\u2013\u2014]/g,'-').replace(/[^\x09\x0a\x0d\x20-\x7e\u00a0-\u00ff]/g,'?');if(!t.trim())return;
+ var J=window.jspdf.jsPDF,d=new J({unit:'pt',format:R.pp==='letter'?'letter':'a4'}),w=d.internal.pageSize.getWidth(),h=d.internal.pageSize.getHeight(),m=64,y=m+8;
+ d.setFont('helvetica','normal');d.setFontSize(11.5);
+ t.split('\n').forEach(function(line){if(!line.trim()){y+=8;return}d.splitTextToSize(line,w-2*m).forEach(function(l){if(y>h-m){d.addPage();y=m+8}d.text(l,m,y);y+=16.5})});
+ d.save('cover-letter.pdf')};
 if(!R.exp.length&&!R.name){R.exp.push(NEW.exp());R.edu.push(NEW.edu())}
 form();render();
 if(R.name)$('sd').open=false;
