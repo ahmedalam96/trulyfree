@@ -75,7 +75,7 @@ details>summary{cursor:pointer}
 .drop{color:var(--ink)}
 [hidden]{display:none!important}
 
-input[type=text],input[type=number],input[type=date],input[type=email],select,textarea.f{font:14px "Bricolage Grotesque",system-ui,sans-serif;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:6px 8px;width:100%;max-width:100%}
+input[type=text],input[type=number],input[type=date],input[type=email],select,textarea.f{font:14px Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:6px 8px;width:100%;max-width:100%}
 textarea.f{height:64px;white-space:pre-wrap;resize:vertical}
 .lay{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:18px;align-items:start}
 @media(max-width:900px){.lay{grid-template-columns:minmax(0,1fr)}}
@@ -86,12 +86,15 @@ textarea.f{height:64px;white-space:pre-wrap;resize:vertical}
 .fr>*{min-width:0}
 @media(max-width:560px){.fr{grid-template-columns:minmax(0,1fr)}}
 .fs label{display:flex;flex-direction:column;gap:3px;font-size:.82rem;color:var(--mute)}
-.it{display:grid;grid-template-columns:minmax(0,1fr) 60px 78px auto;gap:6px;align-items:start;margin-bottom:8px}
+.it{display:grid;grid-template-columns:minmax(0,1fr) 62px 100px auto;gap:6px;align-items:start;margin-bottom:8px}
 .it textarea.f{height:42px}
 .it button{padding:4px 9px}
 .pvw{position:sticky;top:8px;min-width:0}
 @media(max-width:900px){.pvw{position:static}}
 .paper{background:#fff;color:#14181f;border:1px solid var(--line);border-radius:4px;padding:28px 26px;box-shadow:0 2px 14px rgba(0,0,0,.12);font-size:13px;line-height:1.45;overflow:hidden}
+.paper,.paper *{font-family:Helvetica,Arial,"Liberation Sans",sans-serif!important;font-variant-numeric:tabular-nums;letter-spacing:normal}
+.paper h3{font-weight:700;text-transform:uppercase}
+.paper th{font-size:12px;font-weight:700}
 .paper .hd{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .paper .logo{max-width:150px;max-height:66px;display:block;margin-bottom:6px}
 .paper h3{margin:0;font-size:26px;letter-spacing:.01em;text-align:right;color:var(--ac)}

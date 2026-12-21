@@ -185,7 +185,7 @@ function getSession(q){
   if(q==='best'){
    stat('Downloading the better AI model (44 MB, one time only)…',.1);
    var parts=[],tot=0;
-   for(var i=1;i<=5;i++){var r=await fetch('../lib/models/silueta.'+i+'.bin');if(!r.ok)throw new Error('The "Better edges" model files are not on this site yet. Upload the lib/models/silueta files, or switch back to Fast.');var u=new Uint8Array(await r.arrayBuffer());parts.push(u);tot+=u.length;stat('Downloading the better AI model (44 MB, one time only)…',.1+i*.06)}
+   for(var i=1;i<=11;i++){var r=await fetch('../lib/models/silueta.'+i+'.bin');if(!r.ok)throw new Error('The "Better edges" model files are not on this site yet. Upload the lib/models/silueta files, or switch back to Fast.');var u=new Uint8Array(await r.arrayBuffer());parts.push(u);tot+=u.length;stat('Downloading the better AI model (44 MB, one time only)…',.1+i*.06)}
    buf=new Uint8Array(tot);var o=0;parts.forEach(function(u){buf.set(u,o);o+=u.length});
   }else{
    stat('Loading the AI model (one time, about 20 MB)…',.1);

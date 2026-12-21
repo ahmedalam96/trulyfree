@@ -1,6 +1,6 @@
 /* TrulyFree service worker: makes the tools open and work without a connection. */
-const V='tf-v3';
-const CORE=['./','index.html','tools/pdf-toolkit.html','tools/ocr-scan-to-text.html','tools/invoice-maker.html','tools/resume-builder.html','tools/photo-studio.html','tools/qr-code-maker.html','lib/qr/qrcode.js',
+const V='tf-v4';
+const CORE=['./','index.html','tools/pdf-toolkit.html','tools/ocr-scan-to-text.html','tools/invoice-maker.html','tools/resume-builder.html','tools/photo-studio.html','tools/data-compare.html','tools/qr-code-maker.html','lib/qr/qrcode.js',
  'manifest.webmanifest','icon-192.png','fonts/fonts.css','fonts/inter-latin-wght-normal.woff2','fonts/inter-latin-ext-wght-normal.woff2',
  'fonts/bricolage-grotesque-latin-wght-normal.woff2','fonts/bricolage-grotesque-latin-ext-wght-normal.woff2','fonts/jetbrains-mono-latin-wght-normal.woff2',
  'lib/pdf-lib.min.js','lib/pdf.min.js','lib/pdf.worker.min.js','lib/jszip.min.js','lib/jspdf.umd.min.js'];
