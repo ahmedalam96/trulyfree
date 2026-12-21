@@ -131,8 +131,9 @@ input[type=number],select{font:14px "Bricolage Grotesque",system-ui,sans-serif;b
   <div class="sw" id="sw1"></div>
   <label>Cutout quality<select id="qual"><option value="fast">Fast (20 MB, good for most photos)</option><option value="best">Better edges (44 MB download, slower)</option></select></label>
   <label class="row"><input type="checkbox" id="specks" checked> Remove stray specks</label>
+  <label class="row"><input type="checkbox" id="sharp" checked> Sharpen edges using the photo</label>
   <label>Edge cutoff (lower keeps more)<input type="range" id="cut" min="20" max="80" value="50"></label>
-  <label>Edge softness<input type="range" id="soft" min="0" max="8" step=".5" value="1"></label>
+  <label>Edge softness<input type="range" id="soft" min="0" max="8" step=".5" value="0.5"></label>
  </div>
  <div class="fs"><h2>Touch up</h2>
   <div class="sw" style="gap:6px"><button class="g" data-m="" aria-pressed="true" style="width:auto;height:auto;border-radius:10px;padding:6px 12px">Off</button><button class="g" data-m="e" aria-pressed="false" style="width:auto;height:auto;border-radius:10px;padding:6px 12px">Erase</button><button class="g" data-m="r" aria-pressed="false" style="width:auto;height:auto;border-radius:10px;padding:6px 12px">Restore</button><button class="g" id="undo" style="width:auto;height:auto;border-radius:10px;padding:6px 12px">Undo</button></div>
@@ -175,7 +176,7 @@ input[type=number],select{font:14px "Bricolage Grotesque",system-ui,sans-serif;b
 var $=function(i){return document.getElementById(i)};
 var MAXD=2400;
 var bmp=null,W=0,H=0,srcCv=null,rawA=null,rawS=null,maskCv=null,strokes=[],bg1=null,bg2='#ffffff',tab=1,hasMask=false;
-var sessionP={};
+var sessionP={},baseMc=null;
 function stat(t,p){$('st').textContent=t;var pr=$('prog');if(p==null){pr.hidden=true}else{pr.hidden=false;$('pbar').style.width=Math.round(p*100)+'%'}}
 function getSession(q){
  q=q||'fast';if(sessionP[q])return sessionP[q];
@@ -209,6 +210,40 @@ function dropSpecks(m,N,id){
   var near=false,x=j%N,y=(j/N)|0;
   for(var dy=-3;dy<=3&&!near;dy++)for(var dx=-3;dx<=3;dx++){var xx=x+dx,yy=y+dy;if(xx<0||yy<0||xx>=N||yy>=N)continue;var l=lab[yy*N+xx];if(l&&keep[l]){near=true;break}}
   if(!near||lab[j]){if(!near||(lab[j]&&!keep[lab[j]])){m[j]=0;id.data[j*4+3]=0}}}}
+
+/* Guided filter (He et al.): snaps the coarse AI mask to the real edges of the photo */
+function boxF(a,w,h,r,out){
+ var tmp=new Float32Array(w*h),y,x,acc,k;
+ for(y=0;y<h;y++){var o=y*w;acc=0;for(x=-r;x<=r;x++)acc+=a[o+Math.min(w-1,Math.max(0,x))];
+  for(x=0;x<w;x++){tmp[o+x]=acc;acc+=a[o+Math.min(w-1,x+r+1)]-a[o+Math.max(0,x-r)]}}
+ var inv=1/((2*r+1)*(2*r+1));
+ for(x=0;x<w;x++){acc=0;for(y=-r;y<=r;y++)acc+=tmp[Math.min(h-1,Math.max(0,y))*w+x];
+  for(y=0;y<h;y++){out[y*w+x]=acc*inv;acc+=tmp[Math.min(h-1,y+r+1)*w+x]-tmp[Math.max(0,y-r)*w+x]}}}
+function guided(I,P,w,h,r,eps){
+ var n=w*h,mI=new Float32Array(n),mP=new Float32Array(n),t=new Float32Array(n),mIP=new Float32Array(n),mII=new Float32Array(n),i;
+ boxF(I,w,h,r,mI);boxF(P,w,h,r,mP);
+ for(i=0;i<n;i++)t[i]=I[i]*P[i];boxF(t,w,h,r,mIP);
+ for(i=0;i<n;i++)t[i]=I[i]*I[i];boxF(t,w,h,r,mII);
+ var A=new Float32Array(n),B=new Float32Array(n);
+ for(i=0;i<n;i++){var vI=mII[i]-mI[i]*mI[i],cv=mIP[i]-mI[i]*mP[i];A[i]=cv/(vI+eps);B[i]=mP[i]-A[i]*mI[i]}
+ boxF(A,w,h,r,mI);boxF(B,w,h,r,mP);
+ var q=new Float32Array(n);for(i=0;i<n;i++){var v=mI[i]*I[i]+mP[i];q[i]=v<0?0:v>1?1:v}
+ return q}
+function makeRaw(){
+ var mc=baseMc,big=document.createElement('canvas');big.width=W;big.height=H;var bx=big.getContext('2d',{willReadFrequently:true});
+ bx.imageSmoothingEnabled=true;bx.imageSmoothingQuality='high';
+ if(!$('sharp').checked){bx.drawImage(mc,0,0,W,H);var bd0=bx.getImageData(0,0,W,H).data;rawA=new Uint8Array(W*H);for(var m0=0;m0<rawA.length;m0++)rawA[m0]=bd0[m0*4+3];return}
+ var sc=Math.min(1,1800/Math.max(W,H)),w=Math.max(8,Math.round(W*sc)),h=Math.max(8,Math.round(H*sc));
+ var g=document.createElement('canvas');g.width=w;g.height=h;var gx=g.getContext('2d',{willReadFrequently:true});gx.imageSmoothingQuality='high';gx.drawImage(srcCv,0,0,w,h);
+ var gd=gx.getImageData(0,0,w,h).data,I=new Float32Array(w*h);
+ for(var i=0;i<I.length;i++)I[i]=(gd[i*4]*.299+gd[i*4+1]*.587+gd[i*4+2]*.114)/255;
+ gx.clearRect(0,0,w,h);gx.drawImage(mc,0,0,w,h);var md=gx.getImageData(0,0,w,h).data,P=new Float32Array(w*h);
+ for(var j=0;j<P.length;j++)P[j]=md[j*4+3]/255;
+ var r=Math.max(4,Math.round(Math.max(w,h)/160)),Q=guided(I,P,w,h,r,2e-4);
+ var o=document.createElement('canvas');o.width=w;o.height=h;var ox=o.getContext('2d'),od=ox.createImageData(w,h);
+ for(var k=0;k<Q.length;k++){od.data[k*4]=od.data[k*4+1]=od.data[k*4+2]=255;od.data[k*4+3]=Math.round(Q[k]*255)}
+ ox.putImageData(od,0,0);bx.drawImage(o,0,0,W,H);
+ var bd=bx.getImageData(0,0,W,H).data;rawA=new Uint8Array(W*H);for(var m=0;m<rawA.length;m++)rawA[m]=bd[m*4+3]}
 async function segment(){
  var s=await getSession($('qual').value);stat('Finding the subject…',.7);
  var N=320,c=document.createElement('canvas');c.width=c.height=N;var x=c.getContext('2d',{willReadFrequently:true});
@@ -225,14 +260,12 @@ async function segment(){
  for(var q=0;q<P;q++){var v=Math.round((o[q]-mn)/rg*255);rawS[q]=v;id.data[q*4]=id.data[q*4+1]=id.data[q*4+2]=255;id.data[q*4+3]=v}
  if($('specks').checked)dropSpecks(rawS,N,id);
  mx2.putImageData(id,0,0);
- var big=document.createElement('canvas');big.width=W;big.height=H;var bx=big.getContext('2d',{willReadFrequently:true});
- bx.imageSmoothingEnabled=true;bx.imageSmoothingQuality='high';bx.drawImage(mc,0,0,W,H);
- var bd=bx.getImageData(0,0,W,H).data;rawA=new Uint8Array(W*H);for(var m=0;m<rawA.length;m++)rawA[m]=bd[m*4+3];
+ baseMc=mc;stat('Sharpening the edges…',.9);await new Promise(function(r){setTimeout(r,20)});makeRaw();
 }
 
 /* ---------- mask + compose ---------- */
 function buildMask(){
- var c=+$('cut').value/100,lo=Math.max(0,c-.22),hi=Math.min(1,c+.22),lut=new Uint8Array(256);
+ var c=+$('cut').value/100,lo=Math.max(0,c-.14),hi=Math.min(1,c+.14),lut=new Uint8Array(256);
  for(var i=0;i<256;i++){var t=Math.min(1,Math.max(0,(i/255-lo)/(hi-lo)));lut[i]=Math.round(t*t*(3-2*t)*255)}
  var cv=maskCv||(maskCv=document.createElement('canvas'));cv.width=W;cv.height=H;
  var x=cv.getContext('2d'),id=x.createImageData(W,H),d=id.data;
@@ -248,7 +281,7 @@ function paint(x,s,from){
 function cutout(){
  var c=document.createElement('canvas');c.width=W;c.height=H;var x=c.getContext('2d');x.drawImage(srcCv,0,0);
  x.globalCompositeOperation='destination-in';var f=+$('soft').value;
- if(f>0&&'filter'in x){x.filter='blur('+(f*W/1000)+'px)'}
+ if(f>0&&'filter'in x){x.filter='blur('+(f*Math.max(W,H)/2600)+'px)'}
  x.drawImage(maskCv,0,0);return c}
 var cutCache=null;
 function recut(){cutCache=cutout()}
@@ -374,7 +407,7 @@ async function load(file){
   setTab(tab);
  }catch(e){console.error(e);stat('Something went wrong: '+(e&&e.message?e.message:e)+'. Try a different photo or reload the page.');$('prog').hidden=true}}
 async function rerun(){var wantQ=$('qual').value;if(!srcCv)return;hasMask=false;strokes=[];faceInfo=null;try{await segment();buildMask();recut();hasMask=true;stat('Done. Your photo stayed on this device.');$('prog').hidden=true;setTab(tab)}catch(e){console.error(e);stat((e&&e.message?e.message:'Something went wrong.'));$('prog').hidden=true;if(wantQ==='best'){$('qual').value='fast';hasMask=false}}}
-$('qual').onchange=rerun;$('specks').onchange=rerun;
+$('qual').onchange=rerun;$('specks').onchange=rerun;$('sharp').onchange=rerun;
 $('drop').onclick=function(){$('fi').value='';$('fi').click()};
 $('drop').onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();$('fi').click()}};
 $('newp').onclick=function(){$('work').hidden=true;$('drop').hidden=false;hasMask=false;$('fi').value=''};
