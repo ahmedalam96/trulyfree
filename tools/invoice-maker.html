@@ -7,16 +7,17 @@
 <meta name="claude:search" content="Invoice Maker is a free browser tool that creates a clean PDF invoice. Add your logo and business details, client, line items, tax, discount, shipping and payment notes, see a live preview, and download the PDF with no watermark and no signup. Works with 20 currencies, A4 or Letter, and remembers your business details on your device. Nothing is uploaded.">
 <link rel="stylesheet" href="../fonts/fonts.css">
 <script src="../lib/jspdf.umd.min.js"></script>
-<style>:root{--bg:#f6f7fb;--panel:#fff;--ink:#0f172a;--mute:#64748b;--line:#e2e8f0;--acc:#4f46e5;--btn:#4f46e5;--btn2:#7c3aed;--r:14px;--shadow:0 1px 2px rgba(15,23,42,.05),0 10px 28px -12px rgba(15,23,42,.16);--delbg:#fdecea;--addbg:#e6f6ec;--delmk:#f6b8b2;--addmk:#a7e3bf;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root{--bg:#0b1020;--panel:#131a33;--ink:#e6eaf5;--mute:#93a0bd;--line:#263153;--acc:#a5b4fc;--btn:#6366f1;--btn2:#8b5cf6;--shadow:0 1px 2px rgba(0,0,0,.3),0 12px 32px -14px rgba(0,0,0,.6);--delbg:#3a1f22;--addbg:#173525;--delmk:#7a2f33;--addmk:#25704a}}
+<style>/*tokens*/
+:root{--bg:#f3f4f5;--panel:#fff;--ink:#14171a;--mute:#5b6470;--line:#d4d8dd;--acc:#0e6b4e;--btn:#14171a;--btn2:#14171a;--btnink:#fff;--r:4px;--shadow:none;--delbg:#fbe9e7;--addbg:#e1f2e8;--delmk:#f2b3ab;--addmk:#a3d9b8;color-scheme:light dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root{--bg:#101214;--panel:#181b1f;--ink:#eceef0;--mute:#9ba3ad;--line:#2c3238;--acc:#5fd3a6;--btn:#eceef0;--btn2:#eceef0;--btnink:#101214;--delbg:#3a1f1c;--addbg:#14301f;--delmk:#7a2f2a;--addmk:#25704a}}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *,*:before,*:after{box-sizing:inherit}
-body{margin:0;background-color:var(--bg);background-image:radial-gradient(900px 420px at 85% -8%,rgba(99,102,241,.14),transparent 70%),radial-gradient(700px 360px at -8% 2%,rgba(236,72,153,.08),transparent 70%);background-repeat:no-repeat;color:var(--ink);font:16px/1.55 Inter,"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+body{margin:0;background-color:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
 main{max-width:1200px;margin:0 auto;padding:20px 16px 48px}
-h1{font-family:"Bricolage Grotesque",Inter,system-ui,sans-serif;font-weight:800;font-size:clamp(1.9rem,6.5vw,3.2rem);line-height:1.05;margin:8px 0 10px;letter-spacing:-.02em}
+h1{font-family:Archivo,system-ui,sans-serif;font-weight:800;font-stretch:72%;font-size:clamp(2.4rem,7vw,3.8rem);line-height:.98;margin:10px 0 12px;letter-spacing:-.012em}
 .lede{color:var(--mute);max-width:62ch;margin:0 0 16px}
 .opts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;align-items:center}
-.opts label{display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--panel);padding:5px 10px;border-radius:999px;font-size:.9rem;cursor:pointer}
+.opts label{display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--panel);padding:5px 10px;border-radius:var(--r);font-size:.9rem;cursor:pointer}
 .opts select{font:inherit;background:transparent;color:var(--ink);border:0}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media(max-width:760px){.grid{grid-template-columns:1fr}}
@@ -25,10 +26,10 @@ h1{font-family:"Bricolage Grotesque",Inter,system-ui,sans-serif;font-weight:800;
 .bh small{color:var(--mute);font-weight:400;margin-left:8px}
 textarea{font:13px/1.5 "JetBrains Mono",ui-monospace,monospace;display:block;margin:0;padding:12px;border:0;background:transparent;color:var(--ink);resize:vertical;width:100%;white-space:pre;overflow:auto}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-button{font:inherit;font-weight:600;font-size:.92rem;border:1px solid transparent;background:linear-gradient(135deg,var(--btn),var(--btn2));color:#fff;border-radius:10px;padding:7px 14px;cursor:pointer;transition:transform .12s,box-shadow .12s,filter .12s;box-shadow:0 1px 2px rgba(79,70,229,.25)}
-button:hover:not(:disabled){filter:brightness(1.06);box-shadow:0 6px 16px -6px rgba(79,70,229,.5)}button:active:not(:disabled){transform:translateY(1px)}
-button.g{background:var(--panel);color:var(--ink);border-color:var(--line);box-shadow:none}button.g:hover:not(:disabled){background:var(--bg);filter:none;box-shadow:none;border-color:var(--mute)}
-button[aria-pressed=true]{background:linear-gradient(135deg,var(--btn),var(--btn2));border-color:transparent;color:#fff}
+button{font:inherit;font-weight:600;font-size:.92rem;border:1px solid var(--btn);background:var(--btn);color:var(--btnink);border-radius:var(--r);padding:7px 14px;cursor:pointer}
+button:hover:not(:disabled){background:var(--acc);border-color:var(--acc);color:#fff}
+button.g{background:var(--panel);color:var(--ink);border-color:var(--line);box-shadow:none}button.g:hover:not(:disabled){background:var(--bg);color:var(--ink);border-color:var(--ink)}
+button[aria-pressed=true]{background:var(--btn);border-color:var(--btn);color:var(--btnink)}
 button:disabled{opacity:.45;cursor:not-allowed}
 .bar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0;align-items:center}
 .sum{margin:8px 0 10px;color:var(--mute)}.sum b{color:var(--ink)}
@@ -36,7 +37,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .tw{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:var(--r)}
 table{border-collapse:collapse;width:100%;font:12.5px/1.45 "JetBrains Mono",ui-monospace,monospace}
 td,th{text-align:left}
-th{font-family:"Bricolage Grotesque",sans-serif;color:var(--mute);padding:6px 10px;border-bottom:1px solid var(--line)}
+th{font-family:Archivo,sans-serif;color:var(--mute);padding:6px 10px;border-bottom:1px solid var(--line)}
 td.ln{color:var(--mute);text-align:right;user-select:none}
 td.c{white-space:pre-wrap;word-break:break-word;width:50%}
 td.d{background:var(--delbg)}td.a{background:var(--addbg)}td.e{background:transparent}
@@ -44,38 +45,36 @@ mark{border-radius:2px;color:inherit}
 td.d mark{background:var(--delmk)}td.a mark{background:var(--addmk)}
 
 
-.box,.tw,.sg,.ex{box-shadow:var(--shadow)}
-input[type=text],input[type=number],input[type=email],input[type=date],select,textarea.in{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 10px}
+input[type=text],input[type=number],input[type=email],input[type=date],select,textarea.in{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:6px 10px}
 input[type=text]:focus,input[type=number]:focus,select:focus,textarea:focus{outline:2px solid var(--acc);outline-offset:1px;border-color:transparent}
 input[type=range],input[type=checkbox],input[type=radio]{accent-color:var(--btn)}
-.drop{transition:border-color .15s,background .15s,transform .15s}.drop:hover,.drop.on{border-color:var(--btn)!important;background:rgba(99,102,241,.06)!important}
+.drop{transition:border-color .15s,background .15s,transform .15s}.drop:hover,.drop.on{border-color:var(--acc)!important;background:color-mix(in srgb,var(--acc) 6%,transparent)!important}
 .drop b{font-size:1.05rem}
-.chip,.ml span{border-radius:999px!important}
+.chip,.ml span{border-radius:var(--r)!important}
 .bt-back{margin:0 0 10px}
-.bt-back a{display:inline-flex;align-items:center;gap:10px;padding:7px 18px 7px 8px;border:1px solid var(--line);background:var(--panel);border-radius:999px;color:var(--ink)!important;font-weight:700;font-size:1.1rem;text-decoration:none!important;box-shadow:var(--shadow)}
-.bt-back .lm{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--btn),var(--btn2));display:inline-block}
-.bt-back a:hover{border-color:var(--btn)}
-h1{background:linear-gradient(120deg,var(--ink) 40%,var(--btn));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.bt-back a{display:inline-flex;align-items:center;gap:10px;padding:0;border:0;background:none;color:var(--ink)!important;font-weight:800;font-stretch:75%;font-size:1.35rem;text-decoration:none!important}
+.bt-back .lm{display:none}
+.bt-back a:hover{text-decoration:underline!important;text-underline-offset:4px}
 
 input,select,textarea{box-sizing:border-box!important;max-width:100%}
-select{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif!important;font-size:.92rem;appearance:none;-webkit-appearance:none;padding-right:30px!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 11px center;cursor:pointer}
+select{font-family:Archivo,system-ui,-apple-system,"Segoe UI",sans-serif!important;font-size:.92rem;appearance:none;-webkit-appearance:none;padding-right:30px!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 11px center;cursor:pointer}
 select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 11px center!important}
 input[type=file]{width:100%;font-size:.82rem}
-input[type=color]{width:46px;height:34px;padding:2px!important;border-radius:10px;border:1px solid var(--line);background:var(--panel);cursor:pointer}
-input[type=color]::-webkit-color-swatch-wrapper{padding:2px}input[type=color]::-webkit-color-swatch{border:0;border-radius:7px}
+input[type=color]{width:46px;height:34px;padding:2px!important;border-radius:var(--r);border:1px solid var(--line);background:var(--panel);cursor:pointer}
+input[type=color]::-webkit-color-swatch-wrapper{padding:2px}input[type=color]::-webkit-color-swatch{border:0;border-radius:2px}
 input[type=file]{font:inherit;font-size:.9rem;color:var(--mute);max-width:100%}
-input[type=file]::file-selector-button{font:inherit;font-weight:600;font-size:.88rem;margin-right:10px;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
-input[type=file]::file-selector-button:hover{border-color:var(--btn)}
+input[type=file]::file-selector-button{font:inherit;font-weight:600;font-size:.88rem;margin-right:10px;padding:6px 12px;border-radius:var(--r);border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+input[type=file]::file-selector-button:hover{border-color:var(--ink)}
 input[type=range]{height:4px}
 label{color:var(--mute)}
 details>summary{cursor:pointer}
 ::placeholder{color:color-mix(in srgb,var(--mute) 70%,transparent)}
-.chips .chip,.chip{background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow)}
-.ex,.sg,.box,.tw{border-radius:16px}
+.chips .chip,.chip{background:var(--panel);border:1px solid var(--line)}
+.ex,.sg,.box,.tw{border-radius:var(--r)}
 .drop{color:var(--ink)}
 [hidden]{display:none!important}
 
-input[type=text],input[type=number],input[type=date],input[type=email],select,textarea.f{font:14px Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:6px 8px;width:100%;max-width:100%}
+input[type=text],input[type=number],input[type=date],input[type=email],select,textarea.f{font:14px Archivo,system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:6px 8px;width:100%;max-width:100%}
 textarea.f{height:64px;white-space:pre-wrap;resize:vertical}
 .lay{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:18px;align-items:start}
 @media(max-width:900px){.lay{grid-template-columns:minmax(0,1fr)}}
@@ -131,7 +130,7 @@ textarea.f{height:64px;white-space:pre-wrap;resize:vertical}
 </head>
 <body>
 <main>
-<style>@media print{.bt-back{display:none!important}}</style><p class="bt-back"><a href="../index.html"><span class="lm"></span>TrulyFree<span style="color:var(--mute);font-weight:500">&nbsp;&middot; all tools</span></a></p>
+<style>@media print{.bt-back{display:none!important}}</style><p class="bt-back"><a href="../index.html"><span class="lm"></span>TrulyFree<span style="color:var(--mute);font-weight:500">&nbsp;/ all tools</span></a></p>
 <div class="noprint">
 <h1>Invoice Maker</h1>
 <p class="lede">Fill in the form and download a clean PDF invoice. No watermark, no signup, no invoice limit. Your details are saved only on this device, and nothing is uploaded.</p>
