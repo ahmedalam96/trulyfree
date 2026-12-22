@@ -10,7 +10,7 @@
 <style>/*tokens*/
 :root{--bg:#000;--panel:#0a0a0a;--ink:#fff;--mute:#9b9b9b;--line:#242424;--acc:#ffb224;--brand:#ffb224;--btn:#fff;--btn2:#fff;--btnink:#000;--r:10px;--shadow:none;--delbg:#2a1412;--addbg:#10261a;--delmk:#7a2f2a;--addmk:#25704a;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
+html{scroll-padding-top:72px}
 *,*:before,*:after{box-sizing:inherit}
 body{margin:0;background-color:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
 main{max-width:1200px;margin:0 auto;padding:20px 16px 48px}
@@ -75,7 +75,7 @@ details>summary{cursor:pointer}
 [hidden]{display:none!important}
 
 /*toolbar*/
-.tbar{margin:0!important;width:100%;border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:20}
+.tbar{margin:0!important;width:100%;border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:5}
 .tbar .in{width:100%;box-sizing:border-box;max-width:1200px;margin:0 auto;padding:0 16px;height:56px;display:flex;align-items:center;gap:12px}
 .tbar .brand{display:flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none;font-weight:700;letter-spacing:-.025em;font-size:.98rem}
 .tbar .lm{width:24px;height:24px;border-radius:7px;background:#ffb224;display:inline-block;position:relative}
@@ -118,15 +118,39 @@ input[type=number],select{font:14px Inter,system-ui,sans-serif;background:var(--
 .note{font-size:.84rem;color:var(--mute);margin:8px 0 0}
 .dz{border:2px dashed var(--line);border-radius:var(--r);padding:34px 16px;text-align:center;background:var(--panel);cursor:pointer}
 .sheet{max-width:100%;height:auto;border:1px solid var(--line);border-radius:var(--r);background:#fff}
+.modes{display:inline-flex;gap:4px;padding:4px;margin:6px 0 16px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r)}
+.modes button{background:transparent;color:var(--mute);border:0;box-shadow:none!important;padding:8px 18px;border-radius:8px}
+.modes button:hover:not(:disabled){background:transparent;color:var(--ink)}
+.modes button[aria-selected=true]{background:var(--btn);color:var(--btnink)}
+#tab-img .set{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px 16px;margin:14px 0;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--shadow);align-items:end}
+#tab-img .set label{display:flex;flex-direction:column;gap:6px;font-size:.82rem;font-weight:500;color:var(--mute)}.set select,.set input[type=number]{width:100%}
+#tab-img .pre{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+#tab-img .res{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:14px}
+#tab-img .it{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+#tab-img .it .im{height:160px;display:flex;align-items:center;justify-content:center;background:repeating-conic-gradient(var(--line) 0 25%,transparent 0 50%) 0 0/16px 16px}
+#tab-img .it img{max-width:100%;max-height:160px;display:block}
+#tab-img .it .in{padding:8px 10px;font-size:.88rem;display:flex;flex-direction:column;gap:3px}
+#tab-img .it .nm{font-weight:600;word-break:break-all}
+#tab-img .sv{font-family:"JetBrains Mono",monospace;font-size:.82rem}
+#tab-img .bd{display:flex;flex-wrap:wrap;gap:4px}
+#tab-img .bd span{border:1px solid var(--line);border-radius:var(--r);padding:0 8px;font-size:.78rem;color:var(--mute)}
+#tab-img .bd span.g{color:#0a7a3d;border-color:#0a7a3d}
+#tab-img .bd span.w{color:#b35900;border-color:#b35900}
+@media all{#tab-img .bd span.g{color:#5fd48f;border-color:#5fd48f}#tab-img .bd span.w{color:#ffc857;border-color:#ffc857}}
+#tab-img .it button{margin:0 10px 10px}
+#tab-img .tot{margin:12px 0;font-weight:600}
+#tab-img .set input[type=number]{width:100%}
 </style>
-<meta name="description" content="Free background remover and passport photo maker. AI runs on your device, so photos are never uploaded. Country size presets and print sheets."><link rel="canonical" href="https://ahmedalam96.github.io/trulyfree/tools/photo-studio.html"><meta property="og:title" content="Photo Studio | TrulyFree"><meta property="og:description" content="Free background remover and passport photo maker. AI runs on your device, so photos are never uploaded. Country size presets and print sheets."><meta property="og:type" content="website"><meta property="og:url" content="https://ahmedalam96.github.io/trulyfree/tools/photo-studio.html"><meta name="twitter:card" content="summary">
+<meta name="description" content="Free background remover, passport photo maker and bulk photo compressor and converter. Runs on your device, so photos are never uploaded."><link rel="canonical" href="https://ahmedalam96.github.io/trulyfree/tools/photo-studio.html"><meta property="og:title" content="Photo Studio | TrulyFree"><meta property="og:description" content="Free background remover, passport photo maker and bulk photo compressor and converter. Runs on your device, so photos are never uploaded."><meta property="og:type" content="website"><meta property="og:url" content="https://ahmedalam96.github.io/trulyfree/tools/photo-studio.html"><meta name="twitter:card" content="summary">
 <link rel="icon" href="../icon-192.png"><link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#000000"><link rel="apple-touch-icon" href="../icon-192.png">
 </head>
 <body>
 <header class="tbar" style="--h:#2dd4bf"><div class="in"><a class="brand" href="../index.html"><span class="lm"></span>TrulyFree</a><span class="sl">/</span><h1><span class="ti"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="12" cy="10" r="2.6"/><path d="M6.5 18c1-2.6 3-3.8 5.5-3.8s4.5 1.2 5.5 3.8"/></svg></span>Photo Studio</h1><span class="sp"></span><a class="al" href="../index.html">All tools</a><span class="priv">Runs on your device</span></div></header>
 <style>:root{--h:#2dd4bf;--brand:#2dd4bf;--acc:#2dd4bf}</style><main>
-<p class="sub">Remove a photo background, or make a passport or ID photo at the right size. A small AI model runs on your device.</p>
+<p class="sub">Remove a background, make a passport or ID photo, or compress, resize and convert photos in bulk. All on your device.</p>
 
+<div class="modes" role="tablist"><button id="tb_studio" role="tab" aria-selected="true">Background and ID photo</button><button id="tb_img" role="tab" aria-selected="false">Resize and convert</button></div>
+<div id="tab-studio">
 
 <div id="drop" class="drop dz" tabindex="0" role="button" aria-label="Choose a photo"><b>Drop a photo here or click to choose</b><div class="stat" style="margin:6px 0 0">JPG, PNG or WebP. Best with one clear person or object.</div></div>
 <input type="file" id="fi" accept="image/*" hidden>
@@ -186,6 +210,24 @@ input[type=number],select{font:14px Inter,system-ui,sans-serif;background:var(--
 </div>
 </div>
 </div>
+</div>
+</div>
+<div id="tab-img" hidden>
+<label class="drop" id="im_dz"><input type="file" id="im_fi" accept="image/*,.heic,.heif" multiple hidden><b>Drop images here</b><br><span class="mut" style="color:var(--mute)">or tap to choose files (up to 40 at a time)</span></label>
+<div class="pre"><span style="color:var(--mute);font-size:.88rem;align-self:center;margin-right:4px">Quick presets</span><button class="g" data-p="web">Web (1600 px, 80%)</button><button class="g" data-p="email">Email (1200 px, 75%)</button><button class="g" data-p="form">Form upload (under 200 KB)</button><button class="g" data-p="square">Square (1080 px)</button></div>
+<div class="set">
+<label>Output format<select id="im_fmt"><option value="keep">Keep original type</option><option value="jpeg">JPG</option><option value="png">PNG</option><option value="webp">WebP</option></select></label>
+<label><span>Quality: <b id="im_qv" style="color:var(--ink)">82</b>%</span><input type="range" id="im_q" min="40" max="100" value="82"></label>
+<label>Resize by<select id="im_mode"><option value="none">Keep size</option><option value="long">Longest side (px)</option><option value="w">Width (px)</option><option value="h">Height (px)</option><option value="pct">Percent</option></select></label>
+<label>Resize value<input type="number" id="im_n" min="1" value="1600"></label>
+<label>Target file size (KB, optional)<input type="number" id="im_tg" min="10" placeholder="e.g. 200"></label>
+<label>Crop to ratio (centered)<select id="im_crop"><option value="0">No crop</option><option value="1">1:1 square</option><option value="1.3333">4:3</option><option value="1.5">3:2</option><option value="1.7778">16:9</option><option value="0.75">3:4 portrait</option><option value="0.8">4:5 portrait</option></select></label>
+<label>Rotate<select id="im_rot"><option value="0">None</option><option value="90">90° right</option><option value="180">180°</option><option value="270">90° left</option></select></label>
+<label>Flip<select id="im_flip"><option value="0">No</option><option value="1">Horizontal</option></select></label>
+</div>
+<div class="bar"><button id="im_dl">Download all as ZIP</button><button class="g" id="im_topdf">Combine into one PDF</button><span id="im_msg" class="msg"></span></div>
+<div class="tot" id="im_tot"></div>
+<div class="res" id="im_res"></div>
 </div>
 </main>
 <script src="../lib/ort/ort.wasm.min.js"></script>
@@ -436,8 +478,172 @@ document.addEventListener('drop',function(e){if(e.dataTransfer&&e.dataTransfer.f
 window.__ps={W:function(){return W},H:function(){return H},rawS:function(){return rawS}};
 })();
 </script>
+<script>
+(function(){function show(t){['studio','img'].forEach(function(k){document.getElementById('tab-'+k).hidden=k!==t;document.getElementById('tb_'+k).setAttribute('aria-selected',k===t)});try{history.replaceState(null,'',t==='img'?'#resize':location.pathname+location.search)}catch(e){}}
+document.getElementById('tb_studio').onclick=function(){show('studio')};document.getElementById('tb_img').onclick=function(){show('img')};
+if(location.hash==='#resize')show('img')}());
+(function(){
+var $=function(i){return document.getElementById('im_'+i)};
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+var items=[],run=0,timer=null;
+function kb(n){return n>=1048576?(n/1048576).toFixed(2)+' MB':Math.max(1,Math.round(n/1024))+' KB'}
+function loadScript(u){return new Promise(function(ok,no){var s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=function(){no(new Error('Could not load '+u))};document.head.appendChild(s)})}
+function exif(buf){
+  try{
+    var v=new DataView(buf);if(v.getUint16(0)!==0xFFD8)return{exif:false,gps:false};
+    var off=2;
+    while(off<v.byteLength-4){
+      var m=v.getUint16(off),len=v.getUint16(off+2);
+      if(m===0xFFE1&&v.getUint32(off+4)===0x45786966){
+        var t=off+10,le=v.getUint16(t)===0x4949,g16=function(o){return v.getUint16(o,le)},g32=function(o){return v.getUint32(o,le)};
+        var ifd=t+g32(t+4),n=g16(ifd),gps=false;
+        for(var i=0;i<n;i++)if(g16(ifd+2+i*12)===0x8825)gps=true;
+        return{exif:true,gps:gps};
+      }
+      if((m&0xFF00)!==0xFF00)break;
+      off+=2+len;
+    }
+  }catch(e){}
+  return{exif:false,gps:false};
+}
+async function prep(f){
+  var it={file:f,name:f.name.replace(/\.[^.]+$/,''),orig:f.size,info:{exif:false,gps:false},heic:false};
+  var blob=f;
+  if(/image\/hei[cf]/i.test(f.type)||/\.hei[cf]$/i.test(f.name)){
+    it.heic=true;
+    if(!window.heic2any)await loadScript('../lib/heic2any.min.js');
+    var r=await heic2any({blob:f,toType:'image/jpeg',quality:.92});blob=Array.isArray(r)?r[0]:r;
+    it.type='image/jpeg';
+  }else{
+    it.type=f.type;
+    if(/jpeg/.test(f.type))it.info=exif(await f.arrayBuffer());
+  }
+  try{it.bmp=await createImageBitmap(blob,{imageOrientation:'from-image'})}
+  catch(e){it.bmp=await new Promise(function(ok,no){var im=new Image();im.onload=function(){ok(im)};im.onerror=no;im.src=URL.createObjectURL(blob)});it.bmp.width=it.bmp.naturalWidth;it.bmp.height=it.bmp.naturalHeight}
+  return it;
+}
+function S(){return{fmt:$('fmt').value,q:+$('q').value/100,mode:$('mode').value,n:+$('n').value,tg:(+$('tg').value||0)*1024,crop:+$('crop').value,rot:+$('rot').value,flip:$('flip').value==='1'}}
+function enc(c,mime,q){return new Promise(function(ok){c.toBlob(ok,mime,q)})}
+function draw(it,s,scale,jpg){
+  var b=it.bmp,cx=0,cy=0,cw=b.width,ch=b.height;
+  if(s.crop){if(cw/ch>s.crop){var nw=ch*s.crop;cx=(cw-nw)/2;cw=nw}else{var nh=cw/s.crop;cy=(ch-nh)/2;ch=nh}}
+  var sw=s.rot===90||s.rot===270,ow=sw?ch:cw,oh=sw?cw:ch;
+  var c=document.createElement('canvas');c.width=Math.max(1,Math.round(ow*scale));c.height=Math.max(1,Math.round(oh*scale));
+  var x=c.getContext('2d');
+  if(jpg){x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height)}
+  x.imageSmoothingQuality='high';
+  x.translate(c.width/2,c.height/2);x.rotate(s.rot*Math.PI/180);if(s.flip)x.scale(-1,1);
+  x.drawImage(b,cx,cy,cw,ch,-cw*scale/2,-ch*scale/2,cw*scale,ch*scale);
+  return c;
+}
+async function one(it,s){
+  var b=it.bmp,cw=b.width,ch=b.height;
+  if(s.crop){if(cw/ch>s.crop)cw=ch*s.crop;else ch=cw/s.crop}
+  var sw=s.rot===90||s.rot===270,ow=sw?ch:cw,oh=sw?cw:ch,scale=1;
+  if(s.n>0){
+    if(s.mode==='long')scale=s.n/Math.max(ow,oh);
+    else if(s.mode==='w')scale=s.n/ow;
+    else if(s.mode==='h')scale=s.n/oh;
+    else if(s.mode==='pct')scale=s.n/100;
+  }
+  var fmt=s.fmt==='keep'?(/png/.test(it.type)?'png':/webp/.test(it.type)?'webp':'jpeg'):s.fmt,note=[];
+  if(s.tg&&fmt==='png'){fmt='webp';note.push('PNG switched to WebP to hit the size target')}
+  var mime='image/'+fmt,blob,c;
+  if(fmt==='png'){c=draw(it,s,scale,false);blob=await enc(c,mime)}
+  else if(!s.tg){c=draw(it,s,scale,fmt==='jpeg');blob=await enc(c,mime,s.q)}
+  else{
+    var sc=1;
+    for(var k=0;k<12&&!blob;k++){
+      c=draw(it,s,scale*sc,fmt==='jpeg');
+      var lo=.3,hi=.95,b1=await enc(c,mime,hi);
+      if(b1.size<=s.tg){blob=b1;break}
+      var b0=await enc(c,mime,lo);
+      if(b0.size<=s.tg){
+        blob=b0;
+        for(var i=0;i<7;i++){var mid=(lo+hi)/2,bm=await enc(c,mime,mid);if(bm.size<=s.tg){blob=bm;lo=mid}else hi=mid}
+        break;
+      }
+      sc*=.85;if(k===11)blob=b0;
+    }
+    if(blob.size>s.tg)note.push('Could not reach the target size');else if(sc<1)note.push('Scaled down to fit the size target');
+  }
+  var ext=blob.type==='image/png'?'png':blob.type==='image/webp'?'webp':'jpg';
+  if(it.url)URL.revokeObjectURL(it.url);
+  it.out=blob;it.url=URL.createObjectURL(blob);it.w=c.width;it.h=c.height;it.ext=ext;it.note=note;
+}
+async function go(){
+  var id=++run,s=S();$('msg').textContent='';
+  for(var i=0;i<items.length;i++){
+    if(id!==run)return;
+    try{await one(items[i],s)}catch(e){items[i].err=e.message||'Failed'}
+    show();
+  }
+  show();
+}
+function show(){
+  var to=0,tn=0;
+  $('res').innerHTML=items.map(function(it,i){
+    if(!it.out)return'<div class="it"><div class="in">'+esc(it.name)+'<span class="sv">'+(it.err?esc(it.err):'Working…')+'</span></div></div>';
+    to+=it.orig;tn+=it.out.size;
+    var pct=Math.round(100*(1-it.out.size/it.orig)),b='';
+    if(it.heic)b+='<span>HEIC converted</span>';
+    if(it.info.gps)b+='<span class="g">GPS location removed</span>';else if(it.info.exif)b+='<span class="g">Photo details removed</span>';
+    it.note.forEach(function(n){b+='<span class="w">'+esc(n)+'</span>'});
+    if(it.out.size>it.orig)b+='<span class="w">Larger than the original</span>';
+    return'<div class="it"><div class="im"><img src="'+it.url+'" alt=""></div><div class="in"><div class="nm">'+esc(it.name+'.'+it.ext)+'</div><div class="sv">'+it.w+' × '+it.h+' px</div><div class="sv">'+kb(it.orig)+' → '+kb(it.out.size)+' ('+(pct>0?'−'+pct+'%':'+'+(-pct)+'%')+')</div><div class="bd">'+b+'</div></div><button class="g" onclick="im_one1('+i+')">Download</button></div>';
+  }).join('');
+  $('tot').textContent=items.length&&to?'Total: '+kb(to)+' → '+kb(tn)+' ('+Math.round(100*(1-tn/to))+'% smaller)':'';
+}
+function save(blob,name){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove()}
+function one1(i){var it=items[i];if(it&&it.out)save(it.out,it.name+'-edited.'+it.ext)}
+$('dl').onclick=async function(){
+  var ok=items.filter(function(i){return i.out});if(!ok.length)return;
+  if(ok.length===1){one1(items.indexOf(ok[0]));return}
+  try{
+    if(!window.JSZip)await loadScript('../lib/jszip.min.js');
+    var z=new JSZip(),used={};
+    ok.forEach(function(it){var n=it.name+'-edited',k=n,c=1;while(used[k+it.ext])k=n+'-'+(++c);used[k+it.ext]=1;z.file(k+'.'+it.ext,it.out)});
+    save(await z.generateAsync({type:'blob'}),'images.zip');
+  }catch(e){$('msg').textContent='Could not build the ZIP: '+e.message}
+};
+async function add(files){
+  files=[].slice.call(files).filter(function(f){return/^image\//.test(f.type)||/\.(hei[cf]|jpe?g|png|webp|gif|bmp|avif)$/i.test(f.name)});
+  if(!files.length)return;
+  if(items.length+files.length>40){files=files.slice(0,40-items.length);$('msg').textContent='Limit is 40 images at a time. Extra files were skipped.'}
+  $('msg').textContent=$('msg').textContent||'Reading files…';
+  for(var i=0;i<files.length;i++){
+    try{items.push(await prep(files[i]))}catch(e){$('msg').textContent='Could not read '+files[i].name+': '+(e.message||'unsupported format')}
+  }
+  if($('msg').textContent==='Reading files…')$('msg').textContent='';
+  go();
+}
+$('fi').onchange=function(){add(this.files);this.value=''};
+var dz=$('dz');
+['dragenter','dragover'].forEach(function(e){dz.addEventListener(e,function(ev){ev.preventDefault();dz.classList.add('on')})});
+['dragleave','drop'].forEach(function(e){dz.addEventListener(e,function(ev){ev.preventDefault();dz.classList.remove('on')})});
+dz.addEventListener('drop',function(ev){add(ev.dataTransfer.files)});
+function later(){$('qv').textContent=$('q').value;clearTimeout(timer);timer=setTimeout(go,300)}
+['fmt','q','mode','n','tg','crop','rot','flip'].forEach(function(i){$(i).oninput=$(i).onchange=later});
+var P={web:{fmt:'keep',q:80,mode:'long',n:1600,tg:'',crop:'0'},email:{fmt:'keep',q:75,mode:'long',n:1200,tg:'',crop:'0'},form:{fmt:'jpeg',q:85,mode:'long',n:1600,tg:200,crop:'0'},square:{fmt:'jpeg',q:85,mode:'long',n:1080,tg:'',crop:'1'}};
+[].forEach.call(document.querySelectorAll('#tab-img [data-p]'),function(b){b.onclick=function(){var p=P[b.getAttribute('data-p')];Object.keys(p).forEach(function(k){$(k).value=p[k]});later()}});
+window.im_one1=one1;
+$('topdf').onclick=function(){
+  var ok=items.filter(function(i){return i.out});if(!ok.length){$('msg').textContent='Add some images first.';return}
+  var J=window.jspdf&&window.jspdf.jsPDF;if(!J){$('msg').textContent='The PDF library did not load. Reload the page and try again.';return}
+  $('msg').textContent='Building the PDF…';var doc=null;
+  function load(it){return new Promise(function(res,rej){var u=URL.createObjectURL(it.out),im=new Image();im.onload=function(){res({im:im,u:u})};im.onerror=function(){rej(new Error('Could not read '+it.name))};im.src=u})}
+  ok.reduce(function(p,it){return p.then(function(){return load(it)}).then(function(r){
+    var w=r.im.naturalWidth,h=r.im.naturalHeight,land=w>h,PW=land?842:595,PH=land?595:842,m=24,k=Math.min((PW-2*m)/w,(PH-2*m)/h),dw=w*k,dh=h*k;
+    var c=document.createElement('canvas');c.width=w;c.height=h;var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(r.im,0,0);URL.revokeObjectURL(r.u);
+    var png=/png/i.test(it.out.type),data=c.toDataURL(png?'image/png':'image/jpeg',.92);
+    if(!doc)doc=new J({unit:'pt',format:[PW,PH],orientation:land?'l':'p'});else doc.addPage([PW,PH],land?'l':'p');
+    doc.addImage(data,png?'PNG':'JPEG',(PW-dw)/2,(PH-dh)/2,dw,dh)})},Promise.resolve())
+  .then(function(){doc.save('images.pdf');$('msg').textContent='Saved images.pdf ('+ok.length+' page'+(ok.length>1?'s':'')+').'}).catch(function(e){$('msg').textContent='Problem: '+e.message})
+};
+})();
+</script>
 <script>if('serviceWorker'in navigator&&/^https?:/.test(location.protocol))addEventListener('load',function(){navigator.serviceWorker.register('../sw.js').catch(function(){})})</script>
-<script>(function(){if(!/[?&]from=drop\b/.test(location.search))return;var A=[{"exts":["jpg","jpeg","png","webp","heic","heif","gif","bmp","avif","image/*"],"input":"#fi","text":"Remove the background, or make a passport or ID photo"}];
+<script>(function(){if(!/[?&]from=drop\b/.test(location.search))return;var A=[{"exts":["jpg","jpeg","png","webp","heic","heif","gif","bmp","avif","image/*"],"input":"#fi","text":"Remove the background, make an ID photo, or resize and compress it"}];
 function get(cb){try{var r=indexedDB.open('tf-handoff',1);r.onupgradeneeded=function(){r.result.createObjectStore('f')};r.onerror=function(){cb(null)};r.onsuccess=function(){var db=r.result,tx=db.transaction('f','readwrite'),s=tx.objectStore('f'),g=s.get('file');g.onsuccess=function(){var f=g.result;s.delete('file');tx.oncomplete=function(){db.close();cb(f)}};g.onerror=function(){cb(null)}}}catch(e){cb(null)}}
 function pick(f){var ext=(f.name.split('.').pop()||'').toLowerCase(),mime=(f.type||'').split('/')[0]+'/*';for(var i=0;i<A.length;i++){if(A[i].exts.indexOf(ext)>=0||(f.type&&A[i].exts.indexOf(mime)>=0))return A[i].input}return A[0]&&A[0].input}
 function go(){get(function(f){if(!f)return;var el=document.querySelector(pick(f));if(!el)return;try{var dt=new DataTransfer();dt.items.add(f);el.files=dt.files;el.dispatchEvent(new Event('change',{bubbles:true}))}catch(e){}try{history.replaceState(null,'',location.pathname)}catch(e){}})}
