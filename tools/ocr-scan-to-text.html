@@ -76,7 +76,7 @@ details>summary{cursor:pointer}
 [hidden]{display:none!important}
 
 /*toolbar*/
-.tbar{width:100%;border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:20}
+.tbar{margin:0!important;width:100%;border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:20}
 .tbar .in{width:100%;box-sizing:border-box;max-width:1200px;margin:0 auto;padding:0 16px;height:56px;display:flex;align-items:center;gap:12px}
 .tbar .brand{display:flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none;font-weight:700;letter-spacing:-.025em;font-size:.98rem}
 .tbar .lm{width:24px;height:24px;border-radius:7px;background:#ffb224;display:inline-block;position:relative}
@@ -127,7 +127,7 @@ select{font:13px "JetBrains Mono",monospace;background:var(--panel);color:var(--
 @media all{.lo{color:#ffc857}}
 .note{color:var(--mute);font-size:.9rem}
 </style>
-<meta name="description" content="Free OCR in your browser: turn scans and photos into editable text or a searchable PDF in 12 languages. Nothing is uploaded."><link rel="canonical" href="https://ahmedalam96.github.io/trulyfree/tools/ocr-scan-to-text.html"><meta property="og:title" content="OCR: Scan to Text | TrulyFree"><meta property="og:description" content="Free OCR in your browser: turn scans and photos into editable text or a searchable PDF in 12 languages. Nothing is uploaded."><meta property="og:type" content="website"><meta property="og:url" content="https://ahmedalam96.github.io/trulyfree/tools/ocr-scan-to-text.html"><meta name="twitter:card" content="summary">
+<meta name="description" content="Free OCR in your browser: turn scans and photos into editable text or a searchable PDF. Nothing is uploaded."><link rel="canonical" href="https://ahmedalam96.github.io/trulyfree/tools/ocr-scan-to-text.html"><meta property="og:title" content="OCR: Scan to Text | TrulyFree"><meta property="og:description" content="Free OCR in your browser: turn scans and photos into editable text or a searchable PDF. Nothing is uploaded."><meta property="og:type" content="website"><meta property="og:url" content="https://ahmedalam96.github.io/trulyfree/tools/ocr-scan-to-text.html"><meta name="twitter:card" content="summary">
 <link rel="icon" href="../icon-192.png"><link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#000000"><link rel="apple-touch-icon" href="../icon-192.png">
 </head>
 <body>
@@ -294,5 +294,10 @@ $('dp').onclick=async function(){
 };
 </script>
 <script>if('serviceWorker'in navigator&&/^https?:/.test(location.protocol))addEventListener('load',function(){navigator.serviceWorker.register('../sw.js').catch(function(){})})</script>
+<script>(function(){if(!/[?&]from=drop\b/.test(location.search))return;var A=[{"exts":["jpg","jpeg","png","webp","heic","heif","gif","bmp","avif","image/*"],"input":"#fi","text":"Pull the text out of it"},{"exts":["pdf"],"input":"#fi","text":"Pull the text out of it, or make it searchable"}];
+function get(cb){try{var r=indexedDB.open('tf-handoff',1);r.onupgradeneeded=function(){r.result.createObjectStore('f')};r.onerror=function(){cb(null)};r.onsuccess=function(){var db=r.result,tx=db.transaction('f','readwrite'),s=tx.objectStore('f'),g=s.get('file');g.onsuccess=function(){var f=g.result;s.delete('file');tx.oncomplete=function(){db.close();cb(f)}};g.onerror=function(){cb(null)}}}catch(e){cb(null)}}
+function pick(f){var ext=(f.name.split('.').pop()||'').toLowerCase(),mime=(f.type||'').split('/')[0]+'/*';for(var i=0;i<A.length;i++){if(A[i].exts.indexOf(ext)>=0||(f.type&&A[i].exts.indexOf(mime)>=0))return A[i].input}return A[0]&&A[0].input}
+function go(){get(function(f){if(!f)return;var el=document.querySelector(pick(f));if(!el)return;try{var dt=new DataTransfer();dt.items.add(f);el.files=dt.files;el.dispatchEvent(new Event('change',{bubbles:true}))}catch(e){}try{history.replaceState(null,'',location.pathname)}catch(e){}})}
+if(document.readyState==='complete')go();else addEventListener('load',go)}());</script>
 </body>
 </html>

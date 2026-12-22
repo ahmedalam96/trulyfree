@@ -75,7 +75,7 @@ details>summary{cursor:pointer}
 [hidden]{display:none!important}
 
 /*toolbar*/
-.tbar{width:100%;border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:20}
+.tbar{margin:0!important;width:100%;border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:20}
 .tbar .in{width:100%;box-sizing:border-box;max-width:1200px;margin:0 auto;padding:0 16px;height:56px;display:flex;align-items:center;gap:12px}
 .tbar .brand{display:flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none;font-weight:700;letter-spacing:-.025em;font-size:.98rem}
 .tbar .lm{width:24px;height:24px;border-radius:7px;background:#ffb224;display:inline-block;position:relative}
@@ -437,5 +437,10 @@ window.__ps={W:function(){return W},H:function(){return H},rawS:function(){retur
 })();
 </script>
 <script>if('serviceWorker'in navigator&&/^https?:/.test(location.protocol))addEventListener('load',function(){navigator.serviceWorker.register('../sw.js').catch(function(){})})</script>
+<script>(function(){if(!/[?&]from=drop\b/.test(location.search))return;var A=[{"exts":["jpg","jpeg","png","webp","heic","heif","gif","bmp","avif","image/*"],"input":"#fi","text":"Remove the background, or make a passport or ID photo"}];
+function get(cb){try{var r=indexedDB.open('tf-handoff',1);r.onupgradeneeded=function(){r.result.createObjectStore('f')};r.onerror=function(){cb(null)};r.onsuccess=function(){var db=r.result,tx=db.transaction('f','readwrite'),s=tx.objectStore('f'),g=s.get('file');g.onsuccess=function(){var f=g.result;s.delete('file');tx.oncomplete=function(){db.close();cb(f)}};g.onerror=function(){cb(null)}}}catch(e){cb(null)}}
+function pick(f){var ext=(f.name.split('.').pop()||'').toLowerCase(),mime=(f.type||'').split('/')[0]+'/*';for(var i=0;i<A.length;i++){if(A[i].exts.indexOf(ext)>=0||(f.type&&A[i].exts.indexOf(mime)>=0))return A[i].input}return A[0]&&A[0].input}
+function go(){get(function(f){if(!f)return;var el=document.querySelector(pick(f));if(!el)return;try{var dt=new DataTransfer();dt.items.add(f);el.files=dt.files;el.dispatchEvent(new Event('change',{bubbles:true}))}catch(e){}try{history.replaceState(null,'',location.pathname)}catch(e){}})}
+if(document.readyState==='complete')go();else addEventListener('load',go)}());</script>
 </body>
 </html>

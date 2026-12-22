@@ -1,7 +1,7 @@
 {
  "name": "TrulyFree",
  "short_name": "TrulyFree",
- "description": "Free tools you would normally pay for. PDF, images, OCR, invoices and resumes. Nothing is uploaded.",
+ "description": "Free tools you would normally pay for. PDF, data, photos, OCR, invoices and QR codes. Nothing is uploaded.",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
