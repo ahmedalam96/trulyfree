@@ -106,6 +106,9 @@ details>summary{cursor:pointer}
 @media(hover:none){.addtx{display:none}}
 @media(prefers-reduced-motion:reduce){.dropov{transition:none}}
 
+html.embed .tbar,html.embed .addbar,html.embed .sub{display:none!important}
+html.embed main{padding-top:14px}
+
 select,input[type=text]{font:13px "JetBrains Mono",monospace;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:var(--r);padding:4px 6px;max-width:100%}
 .drop{display:block;border:2px dashed var(--line);border-radius:var(--r);padding:26px 16px;text-align:center;background:var(--panel);cursor:pointer}
 .drop.on{border-color:var(--acc)}
@@ -154,7 +157,7 @@ select,input[type=text]{font:13px "JetBrains Mono",monospace;background:var(--pa
 .fpg .sigf{position:absolute;border:1px dashed #94a3b8;color:#64748b;font-size:.68rem;display:flex;align-items:center;justify-content:center;background:rgba(148,163,184,.1)}
 </style>
 <meta name="description" content="Free PDF editor in your browser: fill and sign forms, merge, split, compress, password-protect and redact PDFs. No upload, no signup, no watermark."><link rel="canonical" href="https://ahmedalam96.github.io/trulyfree/tools/pdf-toolkit.html"><meta property="og:title" content="PDF Toolkit | TrulyFree"><meta property="og:description" content="Free PDF editor in your browser: fill and sign forms, merge, split, compress, password-protect and redact PDFs. No upload, no signup, no watermark."><meta property="og:type" content="website"><meta property="og:url" content="https://ahmedalam96.github.io/trulyfree/tools/pdf-toolkit.html"><meta name="twitter:card" content="summary">
-<link rel="icon" href="../icon-192.png"><link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#000000"><link rel="apple-touch-icon" href="../icon-192.png">
+<link rel="icon" href="../icon-192.png"><link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#000000"><link rel="apple-touch-icon" href="../icon-192.png"><script>if(/[?&]embed=1/.test(location.search))document.documentElement.classList.add("embed")</script>
 </head>
 <body>
 <header class="tbar" style="--h:#8b83ff"><div class="in"><a class="brand" href="../index.html"><span class="lm"></span>TrulyFree</a><span class="sl">/</span><h1><span class="ti"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>PDF Toolkit</h1><span class="sp"></span><a class="al" href="../index.html">All tools</a><span class="priv">Runs on your device</span></div></header>
@@ -188,6 +191,7 @@ select,input[type=text]{font:13px "JetBrains Mono",monospace;background:var(--pa
 <p class="note">Header, footer and watermark text can use {n} for the page number, {N} for the page count and {date} for today. Pages that were rotated are skipped. Letters outside the standard Latin set are replaced with ?.</p>
 </details>
 <div class="tb"><button id="dl">Download PDF</button><button class="g" id="dsel">Download selected pages only</button><button class="g" id="dz2">Split into single pages (ZIP)</button><button class="g" id="dimg">Export pages as images (ZIP)</button></div>
+<div class="tb"><label>Convert this PDF to <select id="cvf"><option value="xlsx">Excel</option><option value="docx">Word</option><option value="txt">Text</option><option value="img">Images</option></select></label><button id="dconv">Open in PDF Converter</button><span class="note" style="margin:0">Uses the pages as they are now, with your edits and removed pages.</span></div>
 <div class="tb"><button class="g" id="dblank">Split at blank pages (ZIP)</button><label>or where a page contains <input type="text" id="splt" size="16" placeholder="e.g. Invoice #"></label><button class="g" id="dsplt">Split by text (ZIP)</button></div>
 <div class="sum" id="res"></div>
 </div>
@@ -528,6 +532,13 @@ $('dsplt').onclick=function(){job(async function(){
     var o=await pageInfo(pages[i]);if(o.txt.toLowerCase().indexOf(t)>=0){hits++;if(parts[parts.length-1].length)parts.push([])}parts[parts.length-1].push(pages[i])}
   if(!hits){$('res').textContent='No page contains that text. Scanned pages have no text to find; read them with OCR first.';return}
   await splitZip(parts,'split');
+})};
+$('dconv').onclick=function(){job(async function(){
+  if(!pages.length)return;var r=await build(pages,'none',prog),f=new File([r.bytes],baseName()+'.pdf',{type:'application/pdf'});
+  if(window.parent!==window&&window.parent.TFHUB){window.parent.TFHUB.convert(f,$('cvf').value);return}
+  await new Promise(function(ok,no){var q=indexedDB.open('tf-handoff',1);q.onupgradeneeded=function(){q.result.createObjectStore('f')};q.onerror=function(){no(new Error('Could not hand the file over.'))};
+    q.onsuccess=function(){var db=q.result,tx=db.transaction('f','readwrite');tx.objectStore('f').put(f,'file');tx.oncomplete=function(){db.close();ok()};tx.onerror=function(){no(new Error('Could not hand the file over.'))}}});
+  location.href='pdf-converter.html?from=drop&fmt='+$('cvf').value;
 })};
 $('dz2').onclick=function(){job(async function(){
   if(!pages.length)return;if(!window.JSZip)await loadScript('../lib/jszip.min.js');
