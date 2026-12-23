@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Invoice Maker | TrulyFree</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<script src="../lib/jspdf.umd.min.js"></script>
+<style>/*tokens*/
+:root{--bg:#000;--panel:#0a0a0a;--ink:#fff;--mute:#b8b8b8;--line:#242424;--acc:#ffb224;--brand:#ffb224;--btn:#fff;--btn2:#fff;--btnink:#000;--r:10px;--shadow:none;--delbg:#2a1412;--addbg:#10261a;--delmk:#7a2f2a;--addmk:#25704a;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+
+html{scroll-padding-top:72px}
+*,*:before,*:after{box-sizing:inherit}
+body{margin:0;background-color:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:none;margin:0;padding:20px clamp(16px,2.2vw,40px) 48px}
+h1{font-family:Inter,system-ui,sans-serif;font-weight:700;font-size:clamp(2rem,4.5vw,2.7rem);line-height:1.06;margin:14px 0 12px;letter-spacing:-.045em}
+.lede{color:var(--mute);max-width:62ch;margin:0 0 16px}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;align-items:center}
+.opts label{display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--panel);padding:5px 10px;border-radius:var(--r);font-size:.9rem;cursor:pointer}
+.opts select{font:inherit;background:transparent;color:var(--ink);border:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);min-width:0}
+.bh{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 12px;border-bottom:1px solid var(--line);font-weight:600}
+.bh small{color:var(--mute);font-weight:400;margin-left:8px}
+textarea{font:13px/1.5 "JetBrains Mono",ui-monospace,monospace;display:block;margin:0;padding:12px;border:0;background:transparent;color:var(--ink);resize:vertical;width:100%;white-space:pre;overflow:auto}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+button{font:inherit;font-weight:500;font-size:.92rem;border:1px solid var(--btn);background:var(--btn);color:var(--btnink);border-radius:8px;padding:8px 14px;cursor:pointer}
+button:hover:not(:disabled){background:var(--brand);border-color:var(--brand);color:#000}
+button.g{background:var(--panel);color:var(--ink);border-color:var(--line);box-shadow:none}button.g:hover:not(:disabled){opacity:1;background:var(--bg);color:var(--ink);border-color:var(--mute)}
+button[aria-pressed=true]{background:var(--btn);border-color:var(--btn);color:var(--btnink)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0;align-items:center}
+.sum{margin:8px 0 10px;color:var(--mute)}.sum b{color:var(--ink)}
+.msg{color:#ff6b6b;min-height:1.2em}
+.tw{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:var(--r)}
+table{border-collapse:collapse;width:100%;font:12.5px/1.45 "JetBrains Mono",ui-monospace,monospace}
+td,th{text-align:left}
+th{font-family:Inter,sans-serif;color:var(--mute);padding:6px 10px;border-bottom:1px solid var(--line)}
+td.ln{color:var(--mute);text-align:right;user-select:none}
+td.c{white-space:pre-wrap;word-break:break-word;width:50%}
+td.d{background:var(--delbg)}td.a{background:var(--addbg)}td.e{background:transparent}
+mark{border-radius:2px;color:inherit}
+td.d mark{background:var(--delmk)}td.a mark{background:var(--addmk)}
+
+
+input[type=text],input[type=number],input[type=email],input[type=date],select,textarea.in{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:6px 10px}
+input[type=text]:focus,input[type=number]:focus,select:focus,textarea:focus{outline:2px solid var(--acc);outline-offset:1px;border-color:transparent}
+input[type=range],input[type=checkbox],input[type=radio]{accent-color:var(--btn)}
+.drop{transition:border-color .15s,background .15s,transform .15s}.drop:hover,.drop.on{border-color:var(--mute)!important;background:color-mix(in srgb,var(--ink) 3%,transparent)!important}
+.drop b{font-size:1.05rem}
+.chip,.ml span{border-radius:8px!important}
+.bt-back{margin:0 0 10px}
+.bt-back a{display:inline-flex;align-items:center;gap:10px;padding:0;border:0;background:none;color:var(--ink)!important;font-weight:600;font-size:1.02rem;letter-spacing:-.02em;text-decoration:none!important}
+.bt-back .lm{width:24px;height:24px;border-radius:7px;background:var(--brand);display:inline-block;position:relative}.bt-back .lm:after{content:"";position:absolute;left:6px;top:7px;width:12px;height:10px;background:linear-gradient(#000,#000) 0 0/12px 2px no-repeat,linear-gradient(#000,#000) 0 4px/12px 2px no-repeat,linear-gradient(#000,#000) 0 8px/8px 2px no-repeat}
+.bt-back a:hover{opacity:.75}
+
+input,select,textarea{box-sizing:border-box!important;max-width:100%}
+select{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif!important;font-size:.92rem;appearance:none;-webkit-appearance:none;padding-right:30px!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 11px center;cursor:pointer}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 11px center!important}
+input[type=file]{width:100%;font-size:.82rem}
+input[type=color]{width:46px;height:34px;padding:2px!important;border-radius:var(--r);border:1px solid var(--line);background:var(--panel);cursor:pointer}
+input[type=color]::-webkit-color-swatch-wrapper{padding:2px}input[type=color]::-webkit-color-swatch{border:0;border-radius:2px}
+input[type=file]{font:inherit;font-size:.9rem;color:var(--mute);max-width:100%}
+input[type=file]::file-selector-button{font:inherit;font-weight:500;font-size:.88rem;margin-right:10px;padding:6px 12px;border-radius:var(--r);border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+input[type=file]::file-selector-button:hover{border-color:var(--ink)}
+input[type=range]{height:4px}
+label{color:var(--mute)}
+details>summary{cursor:pointer}
+::placeholder{color:color-mix(in srgb,var(--mute) 70%,transparent)}
+.chips .chip,.chip{background:var(--panel);border:1px solid var(--line)}
+.ex,.sg,.box,.tw{border-radius:var(--r)}
+.drop{color:var(--ink)}
+[hidden]{display:none!important}
+
+/*toolbar*/
+.tbar{margin:0!important;width:100%;border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:5}
+.tbar .in{width:100%;box-sizing:border-box;max-width:none;margin:0;padding:0 clamp(16px,2.2vw,40px);height:56px;display:flex;align-items:center;gap:12px}
+.tbar .brand{display:flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none;font-weight:700;letter-spacing:-.025em;font-size:.98rem}
+.tbar .lm{width:24px;height:24px;border-radius:7px;background:#ffb224;display:inline-block;position:relative}
+.tbar .lm:after{content:"";position:absolute;left:6px;top:7px;width:12px;height:10px;background:linear-gradient(#000,#000) 0 0/12px 2px no-repeat,linear-gradient(#000,#000) 0 4px/12px 2px no-repeat,linear-gradient(#000,#000) 0 8px/8px 2px no-repeat}
+.tbar .sl{color:var(--line);font-size:1.3rem;font-weight:300}
+.tbar h1{margin:0;display:flex;align-items:center;gap:10px;font-size:1rem;font-weight:650;letter-spacing:-.02em;line-height:1}
+.tbar .ti{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:color-mix(in srgb,var(--h) 16%,#000)}
+.tbar .ti svg{width:16px;height:16px;stroke:var(--h);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.tbar .sp{flex:1}
+.tbar .al{color:var(--mute);text-decoration:none;font-size:.88rem}.tbar .al:hover{color:var(--ink)}
+.tbar .priv{display:flex;align-items:center;gap:7px;color:var(--mute);font-size:.84rem;padding-left:14px;border-left:1px solid var(--line)}
+.tbar .priv:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--h)}
+.sub{color:var(--mute);margin:4px 0 16px;max-width:70ch;font-size:.97rem}
+@media(max-width:620px){.tbar .priv,.tbar .al,.tbar .sl{display:none}.tbar .in{gap:10px}}
+@media print{.tbar{display:none!important}}
+.drop:hover,.drop.on,.drop.over{border-color:var(--h)}
+.addbar{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;margin:2px 0 18px}
+.addbtn{display:inline-flex;align-items:center;gap:8px;background:#fff;color:#000;border:0;border-radius:8px;padding:10px 18px;font:600 .95rem Inter,system-ui,sans-serif;cursor:pointer;box-shadow:none}
+.addbtn:hover{background:var(--h,#ffb224)}
+.addbtn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.addtx{color:var(--mute);font-size:.92rem}.addfmt{color:var(--mute);font-size:.82rem;border:1px solid var(--line);border-radius:6px;padding:2px 8px}
+.addsp{flex:1}.addlnk{background:none;border:0;color:var(--ink);text-decoration:underline;font:inherit;font-size:.92rem;padding:4px;cursor:pointer;box-shadow:none}
+.addmsg{flex-basis:100%;color:#ff8a8a;font-size:.9rem;margin:0}.addmsg:empty{display:none}
+.dropov{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.86);display:flex;align-items:center;justify-content:center;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .12s}
+.dropov.on{opacity:1;visibility:visible}
+.dropov div{border:2px solid var(--h,#ffb224);border-radius:16px;padding:44px 56px;text-align:center;background:#0a0700;max-width:min(560px,86vw)}
+.dropov b{display:block;font-size:1.4rem;color:var(--h,#ffb224);margin-bottom:6px}.dropov span{color:var(--mute);font-size:.95rem}
+@media(hover:none){.addtx{display:none}}
+@media(prefers-reduced-motion:reduce){.dropov{transition:none}}
+
+input[type=text],input[type=number],input[type=date],input[type=email],select,textarea.f{font:14px Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:6px 8px;width:100%;max-width:100%}
+textarea.f{height:64px;white-space:pre-wrap;resize:vertical}
+.lay{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:900px){.lay{grid-template-columns:minmax(0,1fr)}}
+.fs{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:12px;margin-bottom:12px}
+.fs h2{font-size:1rem;margin:0 0 8px}
+.fr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:8px}
+.fr.one{grid-template-columns:minmax(0,1fr)}
+.fr>*{min-width:0}
+@media(max-width:560px){.fr{grid-template-columns:minmax(0,1fr)}}
+.fs label{display:flex;flex-direction:column;gap:3px;font-size:.82rem;color:var(--mute)}
+.it{display:grid;grid-template-columns:minmax(0,1fr) 62px 100px auto;gap:6px;align-items:start;margin-bottom:8px}
+.it textarea.f{height:42px}
+.it button{padding:4px 9px}
+.pvw{position:sticky;top:68px;min-width:0}
+@media(max-width:900px){.pvw{position:static}}
+.paper{background:#fff;color:#14181f;border:1px solid var(--line);border-radius:4px;padding:28px 26px;box-shadow:0 2px 14px rgba(0,0,0,.12);font-size:13px;line-height:1.45;overflow:hidden}
+.paper,.paper *{font-family:Helvetica,Arial,"Liberation Sans",sans-serif!important;font-variant-numeric:tabular-nums;letter-spacing:normal}
+.paper h3{font-weight:700;text-transform:uppercase}
+.paper th{font-size:12px;font-weight:700}
+.paper .hd{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.paper .logo{max-width:150px;max-height:66px;display:block;margin-bottom:6px}
+.paper h3{margin:0;font-size:26px;letter-spacing:.01em;text-align:right;color:var(--ac)}
+.paper .mut{color:#5b6572;white-space:pre-line}
+.paper .mt{display:grid;grid-template-columns:auto auto;gap:2px 14px;justify-content:end;margin-top:6px;text-align:right}
+.paper .bt{margin:20px 0 12px}
+.paper table{width:100%;border-collapse:collapse;font:inherit}
+.paper th{background:var(--ac);color:#fff;padding:6px 8px;text-align:left;font-weight:600}
+.paper td{padding:6px 8px;border-bottom:1px solid #e5e7eb;vertical-align:top;white-space:pre-wrap}
+.paper .r{text-align:right;white-space:nowrap}
+.paper .tt{margin:12px 0 0 auto;width:min(300px,100%)}
+.paper .tt div{display:flex;justify-content:space-between;padding:2px 0}
+.paper .tt .g{font-weight:700;font-size:15px;border-top:2px solid var(--ac);margin-top:4px;padding-top:6px}
+.paper .tt .b{font-weight:700;background:#f3f4f6;padding:6px 8px;margin-top:4px}
+.paper .nt{margin-top:18px;white-space:pre-wrap}
+.paper .nt b{display:block}
+.warn{color:#b35900;font-size:.9rem;margin:6px 0}
+@media all{.warn{color:#ffc857}}
+.noprint-note{color:var(--mute);font-size:.88rem}
+@media print{
+  @page{margin:12mm}
+  body{background:#fff}
+  .noprint{display:none!important}
+  main{padding:0;max-width:none}
+  .lay{display:block}
+  .pvw{position:static}
+  .paper{border:0;box-shadow:none;padding:0;border-radius:0}
+  .paper th{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .paper .tt .b{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+<meta name="description" content="Free invoice maker: create a clean PDF invoice with your logo, tax and totals. No watermark, no signup, no invoice limit."><link rel="canonical" href="https://ahmedalam96.github.io/trulyfree/tools/invoice-maker.html"><meta property="og:title" content="Invoice Maker | TrulyFree"><meta property="og:description" content="Free invoice maker: create a clean PDF invoice with your logo, tax and totals. No watermark, no signup, no invoice limit."><meta property="og:type" content="website"><meta property="og:url" content="https://ahmedalam96.github.io/trulyfree/tools/invoice-maker.html"><meta name="twitter:card" content="summary">
+<link rel="icon" href="../icon-192.png"><link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#000000"><link rel="apple-touch-icon" href="../icon-192.png">
+</head>
+<body>
+<header class="tbar" style="--h:#ff5fa2"><div class="in"><a class="brand" href="../index.html"><span class="lm"></span>TrulyFree</a><span class="sl">/</span><h1><span class="ti"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></span>Invoice Maker</h1><span class="sp"></span><a class="al" href="../index.html">All tools</a><span class="priv">Runs on your device</span></div></header>
+<style>:root{--h:#ff5fa2;--brand:#ff5fa2;--acc:#ff5fa2}</style><main>
+<p class="sub">Fill in the form, download a clean PDF. Your details are saved only on this device.</p>
+<div class="noprint">
+
+</div>
+<div class="lay">
+<div class="noprint" id="form">
+<div class="fs"><h2>Your business</h2>
+<div class="fr one"><label>Business name<input type="text" data-k="from.name" autocomplete="organization"></label></div>
+<div class="fr one"><label>Address<textarea class="f" data-k="from.address"></textarea></label></div>
+<div class="fr"><label>Email<input type="email" data-k="from.email"></label><label>Phone<input type="text" data-k="from.phone"></label></div>
+<div class="fr"><label>Tax or registration ID (optional)<input type="text" data-k="from.tax"></label><label>Logo (optional)<input type="file" id="logo" accept="image/*"></label></div>
+<button class="g" id="rlogo" hidden>Remove logo</button>
+</div>
+<div class="fs"><h2>Bill to</h2>
+<div class="fr one"><label>Client name<input type="text" data-k="to.name"></label></div>
+<div class="fr one"><label>Address<textarea class="f" data-k="to.address"></textarea></label></div>
+<div class="fr one"><label>Email (optional)<input type="email" data-k="to.email"></label></div>
+</div>
+<div class="fs"><h2>Invoice details</h2>
+<div class="fr"><label>Invoice number<input type="text" data-k="num"></label><label>Currency<select data-k="cur" id="cur"></select></label></div>
+<div class="fr"><label>Issue date<input type="date" data-k="issue"></label><label>Payment terms<select data-k="terms"><option value="receipt">Due on receipt</option><option value="7">Net 7 days</option><option value="14">Net 14 days</option><option value="30">Net 30 days</option><option value="60">Net 60 days</option><option value="custom">Pick a due date</option></select></label></div>
+<div class="fr"><label>Due date<input type="date" data-k="due" id="due"></label><label>Page size<select data-k="size"><option value="A4">A4</option><option value="Letter">US Letter</option></select></label></div>
+</div>
+<div class="fs"><h2>Items</h2>
+<div id="items"></div><button class="g" id="addIt">+ Add item</button>
+</div>
+<div class="fs"><h2>Totals</h2>
+<div class="fr"><label>Discount (%)<input type="number" step="any" min="0" data-k="disc" inputmode="decimal"></label><label>Shipping or fees<input type="number" step="any" min="0" data-k="ship" inputmode="decimal"></label></div>
+<div class="fr"><label>Tax rate (%)<input type="number" step="any" min="0" data-k="tax" inputmode="decimal"></label><label>Tax name<input type="text" data-k="taxName" placeholder="Tax, VAT, GST…"></label></div>
+<div class="fr one"><label>Amount already paid<input type="number" step="any" min="0" data-k="paid" inputmode="decimal"></label></div>
+</div>
+<div class="fs"><h2>Notes and payment details</h2>
+<div class="fr one"><label>Payment details (bank, account, link)<textarea class="f" data-k="pay"></textarea></label></div>
+<div class="fr one"><label>Notes or thank-you message<textarea class="f" data-k="notes"></textarea></label></div>
+<div class="fr"><label>Accent color<input type="color" data-k="accent" style="width:100%;height:34px"></label></div>
+</div>
+</div>
+<div class="pvw">
+<div class="bar noprint"><button id="dl">Download PDF</button><button class="g" id="pr">Print or save via browser</button><button class="g" id="nw">New invoice</button></div>
+<div class="warn noprint" id="wn"></div>
+<div class="paper" id="paper"></div>
+<p class="noprint-note noprint">The preview is close to the PDF but not identical. "Print or save via browser" prints exactly what you see and supports any language.</p>
+</div>
+</div>
+</main>
+<script>
+var $=function(i){return document.getElementById(i)};
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+var CUR={USD:['$',2],EUR:['\u20AC',2],GBP:['\u00A3',2],JPY:['\u00A5',0],CAD:['CAD ',2],AUD:['AUD ',2],NZD:['NZD ',2],PKR:['PKR ',2],INR:['INR ',2],AED:['AED ',2],SAR:['SAR ',2],CHF:['CHF ',2],SGD:['SGD ',2],ZAR:['ZAR ',2],BRL:['BRL ',2],MXN:['MXN ',2],TRY:['TRY ',2],SEK:['SEK ',2],NOK:['NOK ',2],CNY:['CNY ',2]};
+Object.keys(CUR).forEach(function(k){var o=document.createElement('option');o.value=k;o.textContent=k;$('cur').appendChild(o)});
+function today(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function fresh(){return{from:{name:'',address:'',email:'',phone:'',tax:''},logo:'',logoW:0,logoH:0,to:{name:'',address:'',email:''},num:'INV-0001',issue:today(),terms:'14',due:'',cur:'USD',size:'A4',items:[{d:'',q:1,r:0}],disc:0,ship:0,tax:0,taxName:'Tax',paid:0,pay:'',notes:'Thank you for your business.',accent:'#0b57d0'}}
+var I=fresh();
+try{var sv=JSON.parse(localStorage.getItem('bt_invoice')||'null');if(sv&&sv.items){I=Object.assign(fresh(),sv)}}catch(e){}
+function get(p){return p.split('.').reduce(function(o,k){return o&&o[k]},I)}
+function setv(p,v){var a=p.split('.'),o=I;for(var i=0;i<a.length-1;i++)o=o[a[i]];o[a[a.length-1]]=v}
+var NUMK={disc:1,ship:1,tax:1,paid:1};
+function num(v){var n=parseFloat(v);return isFinite(n)?n:0}
+function cents(x){return Math.round((x+Number.EPSILON)*100)}
+function dueDate(){
+  if(I.terms==='custom')return I.due||I.issue;
+  var m=/^(\d+)-(\d+)-(\d+)$/.exec(I.issue);if(!m)return'';var d=new Date(+m[1],+m[2]-1,+m[3]+(I.terms==='receipt'?0:+I.terms));
+  return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);
+}
+function fdate(s){var m=/^(\d+)-(\d+)-(\d+)$/.exec(s||'');if(!m)return'';return new Date(+m[1],+m[2]-1,+m[3]).toLocaleDateString('en-US',{year:'numeric',month:'short',day:'numeric'})}
+function money(c){var cf=CUR[I.cur]||CUR.USD,d=cf[1],neg=c<0,a=Math.abs(c)/100;return(neg?'-':'')+cf[0]+a.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})}
+function calc(){
+  var T={lines:[],sub:0};
+  I.items.forEach(function(it){var c=cents(num(it.q)*num(it.r));T.lines.push(c);T.sub+=c});
+  T.disc=Math.round(T.sub*num(I.disc)/100);var base=T.sub-T.disc;T.taxc=Math.round(base*num(I.tax)/100);T.ship=cents(num(I.ship));
+  T.total=base+T.taxc+T.ship;T.paid=cents(num(I.paid));T.bal=T.total-T.paid;return T;
+}
+function nl(s){return esc(s)}
+function preview(){
+  var T=calc(),ac=I.accent||'#0b57d0',h='';
+  $('paper').style.setProperty('--ac',ac);
+  h+='<div class="hd"><div>'+(I.logo?'<img class="logo" alt="" src="'+I.logo+'">':'')+(I.from.name?'<b style="font-size:15px">'+esc(I.from.name)+'</b>':'')
+   +'<div class="mut">'+esc([I.from.address,I.from.email,I.from.phone,I.from.tax?'Tax ID: '+I.from.tax:''].filter(Boolean).join('\n'))+'</div></div>'
+   +'<div><h3>INVOICE</h3><div class="mt"><span class="mut">No.</span><span>'+esc(I.num)+'</span><span class="mut">Issued</span><span>'+esc(fdate(I.issue))+'</span><span class="mut">Due</span><span>'+esc(fdate(dueDate()))+'</span></div></div></div>';
+  h+='<div class="bt"><div class="mut" style="font-weight:600">Bill to</div>'+(I.to.name?'<b>'+esc(I.to.name)+'</b>':'<span class="mut">Client name</span>')+'<div class="mut">'+esc([I.to.address,I.to.email].filter(Boolean).join('\n'))+'</div></div>';
+  h+='<table><thead><tr><th>Description</th><th class="r">Qty</th><th class="r">Rate</th><th class="r">Amount</th></tr></thead><tbody>';
+  I.items.forEach(function(it,i){h+='<tr><td>'+esc(it.d)+'</td><td class="r">'+esc(num(it.q))+'</td><td class="r">'+money(cents(num(it.r)))+'</td><td class="r">'+money(T.lines[i])+'</td></tr>'});
+  h+='</tbody></table><div class="tt"><div><span>Subtotal</span><span>'+money(T.sub)+'</span></div>';
+  if(T.disc)h+='<div><span>Discount ('+num(I.disc)+'%)</span><span>-'+money(T.disc)+'</span></div>';
+  if(num(I.tax))h+='<div><span>'+esc(I.taxName||'Tax')+' ('+num(I.tax)+'%)</span><span>'+money(T.taxc)+'</span></div>';
+  if(T.ship)h+='<div><span>Shipping or fees</span><span>'+money(T.ship)+'</span></div>';
+  h+='<div class="g"><span>Total</span><span>'+money(T.total)+'</span></div>';
+  if(T.paid)h+='<div><span>Paid</span><span>-'+money(T.paid)+'</span></div><div class="b"><span>Balance due</span><span>'+money(T.bal)+'</span></div>';
+  h+='</div>';
+  if(I.pay)h+='<div class="nt"><b>Payment details</b>'+esc(I.pay)+'</div>';
+  if(I.notes)h+='<div class="nt"><b>Notes</b>'+esc(I.notes)+'</div>';
+  $('paper').innerHTML=h;
+  var all=[I.from.name,I.from.address,I.from.email,I.from.phone,I.to.name,I.to.address,I.pay,I.notes,I.num].concat(I.items.map(function(x){return x.d})).join('');
+  $('wn').textContent=/[^\u0000-\u00FF\u20AC\u2018\u2019\u201C\u201D\u2013\u2014\u2022\u2026]/.test(all)?'Some characters will not show in the PDF download. Use "Print or save via browser" for this invoice.':'';
+}
+function items(){
+  $('items').innerHTML=I.items.map(function(it,i){return'<div class="it"><textarea class="f" data-i="'+i+'" data-f="d" placeholder="Description" aria-label="Description">'+esc(it.d)+'</textarea><input type="number" step="any" data-i="'+i+'" data-f="q" value="'+esc(it.q)+'" aria-label="Quantity" inputmode="decimal"><input type="number" step="any" data-i="'+i+'" data-f="r" value="'+esc(it.r)+'" aria-label="Rate" inputmode="decimal"><button class="g" data-x="'+i+'" aria-label="Remove item" title="Remove">&times;</button></div>'}).join('');
+}
+$('items').oninput=function(e){var t=e.target,i=t.getAttribute('data-i');if(i===null)return;I.items[+i][t.getAttribute('data-f')]=t.getAttribute('data-f')==='d'?t.value:t.value;changed()};
+$('items').onclick=function(e){var b=e.target.closest('[data-x]');if(!b)return;I.items.splice(+b.getAttribute('data-x'),1);if(!I.items.length)I.items.push({d:'',q:1,r:0});items();changed()};
+$('addIt').onclick=function(){I.items.push({d:'',q:1,r:0});items();changed();var t=$('items').querySelectorAll('textarea');t[t.length-1].focus()};
+function fill(){
+  [].forEach.call(document.querySelectorAll('[data-k]'),function(el){var v=get(el.getAttribute('data-k'));el.value=v==null?'':v});
+  $('due').disabled=I.terms!=='custom';$('due').value=dueDate();$('rlogo').hidden=!I.logo;items();preview();
+}
+document.querySelector('#form').addEventListener('input',function(e){
+  var k=e.target.getAttribute&&e.target.getAttribute('data-k');if(!k)return;
+  setv(k,e.target.value);
+  if(k==='terms'||k==='issue'||k==='due'){$('due').disabled=I.terms!=='custom';if(I.terms!=='custom')$('due').value=dueDate()}
+  changed();
+});
+function changed(){preview();try{localStorage.setItem('bt_invoice',JSON.stringify(I))}catch(e){}}
+$('logo').onchange=function(){
+  var f=this.files[0];if(!f)return;var im=new Image();
+  im.onload=function(){
+    var s=Math.min(1,480/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.naturalWidth*s));c.height=Math.max(1,Math.round(im.naturalHeight*s));
+    c.getContext('2d').drawImage(im,0,0,c.width,c.height);I.logo=c.toDataURL('image/png');I.logoW=c.width;I.logoH=c.height;$('rlogo').hidden=false;changed();
+  };
+  im.onerror=function(){$('wn').textContent='That logo file could not be read. Try a PNG or JPG.'};
+  im.src=URL.createObjectURL(f);this.value='';
+};
+$('rlogo').onclick=function(){I.logo='';I.logoW=I.logoH=0;this.hidden=true;changed()};
+var nwT=0;
+$('nw').onclick=function(){
+  var b=this;
+  if(!nwT){b.textContent='Click again to clear client and items';nwT=setTimeout(function(){nwT=0;b.textContent='New invoice'},4000);return}
+  clearTimeout(nwT);nwT=0;b.textContent='New invoice';
+  var n=fresh(),m=/^(.*?)(\d+)(\D*)$/.exec(I.num||''),next=I.num;
+  if(m){next=m[1]+String(+m[2]+1).padStart(m[2].length,'0')+m[3]}
+  I=Object.assign(n,{from:I.from,logo:I.logo,logoW:I.logoW,logoH:I.logoH,cur:I.cur,size:I.size,taxName:I.taxName,tax:I.tax,terms:I.terms,pay:I.pay,notes:I.notes,accent:I.accent,num:next});
+  fill();changed();
+};
+$('pr').onclick=function(){window.print()};
+function rgb(h){var m=/^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(h||'');return m?[parseInt(m[1],16),parseInt(m[2],16),parseInt(m[3],16)]:[11,87,208]}
+function makePdf(){
+  var J=window.jspdf.jsPDF,doc=new J({unit:'mm',format:I.size==='Letter'?'letter':'a4'}),W=doc.internal.pageSize.getWidth(),H=doc.internal.pageSize.getHeight(),M=16,A=rgb(I.accent),T=calc();
+  var INK=[20,24,31],MUT=[90,100,114];
+  function col(c){doc.setTextColor(c[0],c[1],c[2])}
+  var ly=M;
+  if(I.logo&&I.logoW){var s=Math.min(50/I.logoW,22/I.logoH),lw=I.logoW*s,lh=I.logoH*s;doc.addImage(I.logo,'PNG',M,ly,lw,lh);ly+=lh+3}
+  doc.setFont('helvetica','bold');doc.setFontSize(12);col(INK);if(I.from.name){doc.text(I.from.name,M,ly+4);ly+=6}
+  doc.setFont('helvetica','normal');doc.setFontSize(9);col(MUT);
+  var fl=[I.from.address,I.from.email,I.from.phone,I.from.tax?'Tax ID: '+I.from.tax:''].filter(Boolean).join('\n');
+  if(fl){var ls=doc.splitTextToSize(fl,95);doc.text(ls,M,ly+3);ly+=ls.length*4+2}
+  doc.setFont('helvetica','bold');doc.setFontSize(26);col(A);doc.text('INVOICE',W-M,M+8,{align:'right'});
+  var ry=M+16;doc.setFontSize(9);
+  [['No.',I.num],['Issued',fdate(I.issue)],['Due',fdate(dueDate())]].forEach(function(r){doc.setFont('helvetica','normal');col(MUT);doc.text(r[0],W-M-34,ry,{align:'right'});doc.setFont('helvetica','bold');col(INK);doc.text(String(r[1]||''),W-M,ry,{align:'right'});ry+=5});
+  var y=Math.max(ly,ry)+8;
+  doc.setFont('helvetica','bold');doc.setFontSize(9);col(MUT);doc.text('Bill to',M,y);y+=5;
+  doc.setFontSize(11);col(INK);if(I.to.name){doc.text(I.to.name,M,y);y+=5}
+  doc.setFont('helvetica','normal');doc.setFontSize(9.5);col(MUT);
+  var bl=[I.to.address,I.to.email].filter(Boolean).join('\n');if(bl){var bs=doc.splitTextToSize(bl,95);doc.text(bs,M,y);y+=bs.length*4.3}
+  y+=8;
+  var cw={q:18,r:30,a:34},dw=W-2*M-cw.q-cw.r-cw.a,xq=M+dw+cw.q,xr=xq+cw.r,xa=xr+cw.a;
+  function head(){
+    doc.setFillColor(A[0],A[1],A[2]);doc.rect(M,y,W-2*M,8,'F');doc.setFont('helvetica','bold');doc.setFontSize(9.5);doc.setTextColor(255,255,255);
+    doc.text('Description',M+2,y+5.4);doc.text('Qty',xq,y+5.4,{align:'right'});doc.text('Rate',xr,y+5.4,{align:'right'});doc.text('Amount',xa-2,y+5.4,{align:'right'});y+=8;
+  }
+  function ensure(h,redraw){if(y+h>H-M-6){doc.addPage();y=M;if(redraw)head()}}
+  head();
+  I.items.forEach(function(it,i){
+    doc.setFont('helvetica','normal');doc.setFontSize(9.5);
+    var ds=doc.splitTextToSize(String(it.d||''),dw-4),rh=Math.max(ds.length*4.4+3.6,8);ensure(rh,true);
+    col(INK);doc.text(ds,M+2,y+5);doc.text(String(num(it.q)),xq,y+5,{align:'right'});doc.text(money(cents(num(it.r))),xr,y+5,{align:'right'});doc.text(money(T.lines[i]),xa-2,y+5,{align:'right'});
+    doc.setDrawColor(229,231,235);doc.setLineWidth(.2);doc.line(M,y+rh,W-M,y+rh);y+=rh;
+  });
+  y+=6;var tx=W-M-82,tr=W-M-2;
+  function row(l,v,bold){ensure(7);doc.setFont('helvetica',bold?'bold':'normal');doc.setFontSize(bold?11:9.5);col(INK);doc.text(l,tx+2,y+4);doc.text(v,tr,y+4,{align:'right'});y+=bold?8:5.6}
+  var rows=[['Subtotal',money(T.sub)]];
+  if(T.disc)rows.push(['Discount ('+num(I.disc)+'%)','-'+money(T.disc)]);
+  if(num(I.tax))rows.push([(I.taxName||'Tax')+' ('+num(I.tax)+'%)',money(T.taxc)]);
+  if(T.ship)rows.push(['Shipping or fees',money(T.ship)]);
+  ensure(rows.length*5.6+22);
+  rows.forEach(function(r){row(r[0],r[1],false)});
+  doc.setDrawColor(A[0],A[1],A[2]);doc.setLineWidth(.6);doc.line(tx,y+1,W-M,y+1);y+=3;row('Total',money(T.total),true);
+  if(T.paid){row('Paid','-'+money(T.paid),false);doc.setFillColor(243,244,246);doc.rect(tx,y,W-M-tx,9,'F');doc.setFont('helvetica','bold');doc.setFontSize(11);col(INK);doc.text('Balance due',tx+2,y+6);doc.text(money(T.bal),tr,y+6,{align:'right'});y+=11}
+  y+=6;
+  [['Payment details',I.pay],['Notes',I.notes]].forEach(function(b){
+    if(!b[1])return;doc.setFontSize(9.5);var ls=doc.splitTextToSize(String(b[1]),W-2*M);ensure(10+ls.length*4.3);
+    doc.setFont('helvetica','bold');col(INK);doc.text(b[0],M,y+4);y+=6;doc.setFont('helvetica','normal');col(MUT);
+    ls.forEach(function(l){ensure(5);doc.text(l,M,y+3);y+=4.3});y+=5;
+  });
+  var n=doc.getNumberOfPages();
+  if(n>1)for(var p=1;p<=n;p++){doc.setPage(p);doc.setFont('helvetica','normal');doc.setFontSize(8);col(MUT);doc.text('Page '+p+' of '+n,W/2,H-8,{align:'center'})}
+  return doc;
+}
+$('dl').onclick=function(){
+  try{
+    if(!window.jspdf){$('wn').textContent='The PDF helper could not load. Check your connection, or use "Print or save via browser".';return}
+    var doc=makePdf(),name=(I.num||'invoice').replace(/[^A-Za-z0-9._-]+/g,'-')+'.pdf';doc.save(name);
+  }catch(e){$('wn').textContent='Could not build the PDF: '+(e.message||e)}
+};
+fill();
+</script>
+<script>if('serviceWorker'in navigator&&/^https?:/.test(location.protocol))addEventListener('load',function(){navigator.serviceWorker.register('../sw.js').catch(function(){})})</script>
+</body>
+</html>
