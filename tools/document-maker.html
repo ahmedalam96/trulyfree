@@ -137,7 +137,6 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--acc);outline-off
 .lr button{padding:4px 9px;box-shadow:none;background:var(--panel);color:var(--ink);border:1px solid var(--line)}
 .pwrap{position:sticky;top:70px}
 .paper{background:#fff;color:#111;border-radius:3px;padding:44px 48px;box-shadow:0 2px 18px rgba(0,0,0,.45);font-size:13.5px;line-height:1.55;min-height:520px;max-height:calc(100vh - 150px);overflow:auto;word-wrap:break-word}
-.paper.sans{font-family:"Inter",system-ui,sans-serif}.paper.serif{font-family:Georgia,"Times New Roman",serif}
 .paper h1{font-size:1.5em;text-align:center;margin:0 0 6px;letter-spacing:.02em;color:#111;font-weight:700}
 .paper .meta{text-align:center;color:#555;margin:0 0 14px;font-size:.92em}
 .paper .ch{font-weight:700;margin:14px 0 2px;color:#111}
@@ -159,6 +158,13 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--acc);outline-off
 .opts label{display:flex;gap:6px;align-items:center;font-size:.88rem}
 .opts select{width:auto;padding:5px 8px}
 #view{display:none}
+@font-face{font-family:"DM-Caladea";src:url(../fonts/doc/Caladea-Regular.ttf)}@font-face{font-family:"DM-Caladea";font-weight:700;src:url(../fonts/doc/Caladea-Bold.ttf)}
+@font-face{font-family:"DM-Carlito";src:url(../fonts/doc/Carlito-Regular.ttf)}@font-face{font-family:"DM-Carlito";font-weight:700;src:url(../fonts/doc/Carlito-Bold.ttf)}
+@font-face{font-family:"DM-Crimson";src:url(../fonts/doc/CrimsonText-Regular.ttf)}@font-face{font-family:"DM-Crimson";font-weight:700;src:url(../fonts/doc/CrimsonText-Bold.ttf)}
+@font-face{font-family:"DM-Cardo";src:url(../fonts/doc/Cardo-Regular.ttf)}@font-face{font-family:"DM-Cardo";font-weight:700;src:url(../fonts/doc/Cardo-Bold.ttf)}
+@font-face{font-family:"DM-Fira";src:url(../fonts/doc/FiraSans-Regular.ttf)}@font-face{font-family:"DM-Fira";font-weight:700;src:url(../fonts/doc/FiraSans-Bold.ttf)}
+.paper.times{font-family:"Times New Roman",Times,serif}.paper.helv{font-family:Arial,Helvetica,sans-serif}.paper.cour{font-family:"Courier New",Courier,monospace;font-size:12.5px}
+.paper.caladea{font-family:"DM-Caladea",serif}.paper.carlito{font-family:"DM-Carlito",sans-serif;font-size:14.5px}.paper.crimson{font-family:"DM-Crimson",serif;font-size:15px}.paper.cardo{font-family:"DM-Cardo",serif}.paper.fira{font-family:"DM-Fira",sans-serif;font-size:13px}
 @media print{body *{visibility:hidden!important}.paper,.paper *{visibility:visible!important}.paper{position:absolute;left:0;top:0;width:100%;box-shadow:none;max-height:none;overflow:visible;padding:0}}
 </style>
 <meta name="description" content="Free document maker: service agreements, NDAs, rental agreements, offer letters, resignation letters, experience letters, salary slips, receipts and quotations. PDF or Word, no signup, no watermark."><link rel="canonical" href="https://ahmedalam96.github.io/trulyfree/tools/document-maker.html"><meta property="og:title" content="Document Maker | TrulyFree"><meta property="og:description" content="Free document maker: service agreements, NDAs, rental agreements, offer letters, resignation letters, experience letters, salary slips, receipts and quotations. PDF or Word, no signup, no watermark."><meta property="og:type" content="website"><meta property="og:url" content="https://ahmedalam96.github.io/trulyfree/tools/document-maker.html"><meta name="twitter:card" content="summary">
@@ -176,9 +182,9 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--acc);outline-off
 <div><div class="form" id="form"></div></div>
 <div class="pwrap">
 <div class="acts"><button class="big" id="dpdf">Download PDF</button><button class="g big" id="ddoc">Download Word</button><button class="g" id="dprint" title="Use this for names in non-Latin scripts">Print or save as PDF</button></div>
-<div class="opts"><label>Paper <select id="paper"><option value="a4">A4</option><option value="letter">Letter</option></select></label><label>Style <select id="font"><option value="serif">Formal (serif)</option><option value="sans">Clean (sans-serif)</option></select></label><button class="g" id="clr">Clear form</button></div>
+<div class="opts"><label>Paper <select id="paper"><option value="a4">A4</option><option value="letter">Letter</option></select></label><label>Font <select id="font"><optgroup label="Most common"><option value="carlito">Calibri</option><option value="helv">Arial</option><option value="times">Times New Roman</option></optgroup><optgroup label="Serif"><option value="caladea">Cambria</option><option value="crimson">Garamond style (Crimson)</option><option value="cardo">Cardo (scholarly)</option></optgroup><optgroup label="Sans-serif"><option value="fira">Fira Sans (modern)</option></optgroup><optgroup label="Mono"><option value="cour">Courier New</option></optgroup></select></label><button class="g" id="clr">Clear form</button></div>
 <div class="note" id="stat"></div>
-<div class="paper serif" id="paper-el" style="margin-top:8px"></div>
+<div class="paper carlito" id="paper-el" style="margin-top:8px"></div>
 <p class="note" id="disc"></p>
 </div></div></div>
 </main>
@@ -189,8 +195,10 @@ function loadScript(u){return new Promise(function(ok,no){var s=document.createE
 var BL='__________';
 function fd(iso){if(!iso)return BL;var d=new Date(iso+'T00:00:00');return isNaN(d)?iso:d.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}
 function fm(iso){if(!iso)return BL;var d=new Date(iso+'-01T00:00:00');return isNaN(d)?iso:d.toLocaleDateString('en-GB',{month:'long',year:'numeric'})}
+function pl(n,w){n=num(n);return n+' '+w+(n===1?'':'s')}
 function num(x){var n=parseFloat(String(x==null?'':x).replace(/,/g,''));return isFinite(n)?n:0}
-function money(c,x){return(c||'')+num(x).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function mt(c,x){return x===''||x==null?'':money(c,x)}
+function money(c,x){if(x===''||x==null)return BL;return(c||'')+num(x).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
 function g(v,k){var t=v[k];return t&&String(t).trim()?String(t).trim():BL}
 function today(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function T(id,label,o){return Object.assign({id:id,label:label,type:'text'},o||{})}
@@ -212,7 +220,7 @@ var DOCS=[
  build:function(v,c){var b=[],n=0;function cl(h,x){n++;b.push({t:'cl',n:n,h:h,x:x})}
   b.push({t:'title',x:'SERVICE AGREEMENT'},{t:'meta',x:'Dated '+fd(v.eff)});
   b.push({t:'p',x:'This Agreement is made between '+g(v,'p1')+', of '+g(v,'p1a').replace(/\n/g,', ')+' (the "Provider"), and '+g(v,'p2')+', of '+g(v,'p2a').replace(/\n/g,', ')+' (the "Client").'});
-  cl('Services','The Provider will perform the following services for the Client'+(v.start?', starting on '+fd(v.start):'')+':\n'+g(v,'svc')+'\nThe fee includes '+(v.rev===''?'0':num(v.rev))+' round(s) of revisions. Further revisions are charged separately at the Provider\'s usual rate.');
+  cl('Services','The Provider will perform the following services for the Client'+(v.start?', starting on '+fd(v.start):'')+':\n'+g(v,'svc')+'\nThe fee includes '+pl(v.rev===''?0:v.rev,'round')+' of revisions. Further revisions are charged separately at the Provider\'s usual rate.');
   var f=v.ft==='Hourly rate'?money(v.cur,v.amt)+' per hour':v.ft==='Monthly retainer'?money(v.cur,v.amt)+' per month':'a fixed fee of '+money(v.cur,v.amt);
   cl('Fees and payment','The Client will pay the Provider '+f+'. '+(num(v.dep)>0?'A deposit of '+num(v.dep)+'% is due before work begins. ':'')+'Invoices are payable within '+num(v.days||14)+' days of the invoice date. Late payments may be charged interest at 1.5% per month, or the highest rate the law allows if lower. The Provider may pause work while an invoice is overdue.');
   cl('Term and termination','This Agreement starts on '+fd(v.start||v.eff)+' and continues until the services are completed, unless ended earlier. Either party may end it by giving '+num(v.notice||14)+' days\' written notice. The Client will pay for all work done up to the end date.');
@@ -230,11 +238,11 @@ var DOCS=[
   b.push({t:'title',x:(mut?'MUTUAL ':'')+'NON-DISCLOSURE AGREEMENT'},{t:'meta',x:'Effective '+fd(v.eff)});
   b.push({t:'p',x:'This Agreement is between '+g(v,'p1')+', of '+g(v,'p1a').replace(/\n/g,', ')+(mut?'':' (the "Disclosing Party")')+', and '+g(v,'p2')+', of '+g(v,'p2a').replace(/\n/g,', ')+(mut?'':' (the "Receiving Party")')+(mut?' (each a "Party" and together the "Parties"). Each Party may share and receive Confidential Information.':'.')});
   var who=mut?'the receiving Party':'the Receiving Party',whom=mut?'the disclosing Party':'the Disclosing Party';
-  cl('Purpose','The Confidential Information is shared only for this purpose: '+g(v,'purpose')+' (the "Purpose").');
+  cl('Purpose','The Confidential Information is shared only for this purpose: '+g(v,'purpose').replace(/[.\s]+$/,'')+' (the "Purpose").');
   cl('Confidential Information','"Confidential Information" means any non-public information shared by '+whom+', in any form, that is marked confidential or that a reasonable person would understand to be confidential. This includes business plans, finances, customer lists, source code, designs and technical data.');
   cl('Obligations','The receiving party will: (a) keep the Confidential Information secret using at least the care it uses for its own secrets, and no less than reasonable care; (b) use it only for the Purpose; (c) share it only with people who need to know it and are bound to keep it secret; and (d) tell the other party promptly if it learns of any unauthorised use or disclosure.');
   cl('Exclusions','This Agreement does not cover information that: (a) is or becomes public through no fault of '+who+'; (b) was already known to '+who+' without a duty of secrecy; (c) is received lawfully from a third party without restriction; or (d) is developed independently without using the Confidential Information. '+who.charAt(0).toUpperCase()+who.slice(1)+' may disclose information if the law or a court requires it, after giving prompt notice where lawful.');
-  cl('Term','This Agreement lasts '+num(v.term||2)+' year(s) from the effective date. The duty to keep information secret continues for '+num(v.surv||3)+' year(s) after it ends. Trade secrets stay protected for as long as they remain trade secrets.');
+  cl('Term','This Agreement lasts '+pl(v.term||2,'year')+' from the effective date. The duty to keep information secret continues for '+pl(v.surv||3,'year')+' after it ends. Trade secrets stay protected for as long as they remain trade secrets.');
   cl('Return of materials','On request or when this Agreement ends, the receiving party will return or destroy all Confidential Information and confirm this in writing.');
   cl('No licence','Nothing in this Agreement gives the receiving party any right or licence in the Confidential Information, other than to use it for the Purpose.');
   cl('Remedies','Breach of this Agreement could cause harm that money cannot fully repair. The affected party may ask a court for an injunction in addition to any other remedy.');
@@ -248,15 +256,15 @@ var DOCS=[
  build:function(v){var b=[],n=0;function cl(h,x){n++;b.push({t:'cl',n:n,h:h,x:x})}
   b.push({t:'title',x:'RESIDENTIAL RENTAL AGREEMENT'},{t:'meta',x:'Dated '+fd(v.eff)});
   b.push({t:'p',x:'This Agreement is made between '+g(v,'p1')+', of '+g(v,'p1a').replace(/\n/g,', ')+' (the "Landlord"), and '+g(v,'p2')+', of '+g(v,'p2a').replace(/\n/g,', ')+' (the "Tenant").'});
-  cl('Property','The Landlord rents to the Tenant the residential property at '+g(v,'prop').replace(/\n/g,', ')+' (the "Property"), for use as a private home by no more than '+num(v.occ||2)+' person(s).');
+  cl('Property','The Landlord rents to the Tenant the residential property at '+g(v,'prop').replace(/\n/g,', ')+' (the "Property"), for use as a private home by no more than '+pl(v.occ||2,'person').replace('persons','people')+'.');
   var endd='';if(v.start&&v.months){var d=new Date(v.start+'T00:00:00');d.setMonth(d.getMonth()+num(v.months));d.setDate(d.getDate()-1);endd=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
-  cl('Term','The tenancy starts on '+fd(v.start)+' and runs for '+num(v.months||12)+' month(s)'+(endd?', ending on '+fd(endd):'')+'. After that it continues month to month unless either party ends it under clause 9.');
+  cl('Term','The tenancy starts on '+fd(v.start)+' and runs for '+pl(v.months||12,'month')+(endd?', ending on '+fd(endd):'')+'. After that it continues month to month unless either party ends it under clause 9.');
   cl('Rent','The Tenant will pay rent of '+money(v.cur,v.rent)+' per month, in advance, on or before day '+num(v.dueday||1)+' of each month.'+(num(v.late)>0?' A late fee of '+money(v.cur,v.late)+' applies if rent is more than 5 days late.':''));
   cl('Security deposit','The Tenant will pay a security deposit of '+money(v.cur,v.dep)+' before moving in. The Landlord will hold it and return it within 30 days after the tenancy ends, less any reasonable amount needed for unpaid rent or damage beyond normal wear and tear.');
   cl('Utilities','The Tenant pays for: '+g(v,'util')+'. The Landlord pays for all other charges relating to the Property.');
   cl('Use and care','The Tenant will keep the Property clean and in good condition, will not cause a nuisance or carry on any business or illegal activity there, and will not sublet or assign the tenancy without the Landlord\'s written consent.');
   cl('Repairs','The Tenant will tell the Landlord promptly about any damage or fault. The Landlord will carry out necessary repairs to the structure and main systems. The Tenant is responsible for damage caused by the Tenant or their guests.');
-  cl('Entry and pets','The Landlord may enter the Property at reasonable times after giving at least 24 hours\' notice, or at any time in an emergency. Pets are: '+(v.pets||'not allowed')+'.');
+  cl('Entry and pets','The Landlord may enter the Property at reasonable times after giving at least 24 hours\' notice, or at any time in an emergency. '+(v.pets&&/consent/i.test(v.pets)?'Pets are allowed only with the Landlord\'s written consent.':'Pets are not allowed.'));
   cl('Ending the tenancy','Either party may end the tenancy after the fixed term by giving '+num(v.notice||30)+' days\' written notice. At the end the Tenant will return the Property clean, with all keys, in the condition received apart from normal wear.');
   cl('General','This Agreement is governed by the laws of '+g(v,'law')+'. It is the whole agreement between the parties and can be changed only in writing signed by both.');
   b.push({t:'sig',a:{n:g(v,'p1'),r:'Landlord'},b:{n:g(v,'p2'),r:'Tenant'}});return b}},
@@ -266,23 +274,21 @@ var DOCS=[
   H('The role'),T('pos','Job title'),T('rep','Reports to'),S('et','Employment type',['Full-time','Part-time','Fixed-term contract']),T('loc','Work location',{def:'Head office'}),Dt('start','Start date'),N('prob','Probation (months, 0 for none)',{def:3}),
   H('Pay and terms'),CUR,N('sal','Pay amount'),S('per','Paid',['per year','per month','per hour']),A('ben','Benefits (optional)',{ph:'e.g. Health insurance, 20 days annual leave'}),N('notice','Notice period (weeks)',{def:4}),Dt('exp','Offer valid until'),T('sg','Signed by (name)'),T('sgt','Title of signer')],
  build:function(v){var b=[];
-  b.push({t:'p',x:g(v,'co')+'\n'+g(v,'coa'),b:true},{t:'p',x:fd(v.date),al:'r'},{t:'p',x:g(v,'cand')+'\n'+g(v,'canda')},{t:'p',x:'Dear '+g(v,'cand')+',',gap:8});
-  b.push({t:'h',x:'Offer of employment: '+g(v,'pos')});
+  b.push({t:'p',x:g(v,'co'),b:true,gap:0},{t:'p',x:g(v,'coa')},{t:'p',x:fd(v.date),al:'r'},{t:'p',x:g(v,'cand')+'\n'+g(v,'canda')},{t:'p',x:'Subject: Offer of employment, '+g(v,'pos'),b:true,gap:10},{t:'p',x:'Dear '+g(v,'cand')+',',gap:8});
   b.push({t:'p',x:'We are pleased to offer you the position of '+g(v,'pos')+' at '+g(v,'co')+', reporting to '+g(v,'rep')+'. This is a '+(v.et||'full-time').toLowerCase()+' position based at '+g(v,'loc')+'. Your start date will be '+fd(v.start)+'.'});
   b.push({t:'p',x:'Your pay will be '+money(v.cur,v.sal)+' '+(v.per||'per year')+', paid in line with the company\'s normal payroll schedule and subject to any tax and deductions required by law.'});
   if(v.ben&&v.ben.trim())b.push({t:'p',x:'Benefits: '+v.ben.trim()});
-  if(num(v.prob)>0)b.push({t:'p',x:'The first '+num(v.prob)+' month(s) of employment are a probation period. Your performance will be reviewed during this time.'});
-  b.push({t:'p',x:'After probation, either you or the company may end the employment by giving '+num(v.notice||4)+' week(s)\' written notice. You agree to keep the company\'s confidential information private during and after your employment. This offer depends on satisfactory references and your right to work in the country of employment.'});
+  if(num(v.prob)>0)b.push({t:'p',x:'The first '+pl(v.prob,'month')+' of employment are a probation period. Your performance will be reviewed during this time.'});
+  b.push({t:'p',x:'After probation, either you or the company may end the employment by giving '+pl(v.notice||4,'week')+'\' written notice. You agree to keep the company\'s confidential information private during and after your employment. This offer depends on satisfactory references and your right to work in the country of employment.'});
   b.push({t:'p',x:'To accept, please sign and return a copy of this letter by '+fd(v.exp)+'. We are excited about the possibility of you joining us.'});
   b.push({t:'p',x:'Yours sincerely,',gap:30},{t:'p',x:g(v,'sg')+'\n'+g(v,'sgt')+', '+g(v,'co'),b:true,gap:20});
   b.push({t:'h',x:'Acceptance'},{t:'p',x:'I accept this offer of employment on the terms above.'},{t:'sig',a:{n:g(v,'cand'),r:'Signature'},b:{n:'Date',r:''}});return b}},
 
 {id:'resign',cat:'Letters',name:'Resignation letter',desc:'A professional resignation letter with your last working day.',
- fields:[H('You'),T('me','Your name'),A('mea','Your address (optional)',{rows:2}),T('pos','Your job title'),Dt('date','Letter date',{def:'today'}),H('Employer'),T('to','Addressed to (manager or HR)'),T('co','Company name'),
+ fields:[H('You'),T('me','Your name'),A('mea','Your address (optional)',{rows:2}),T('pos','Your job title'),Dt('date','Letter date',{def:'today'}),H('Employer'),T('to','Manager or HR name',{ph:'e.g. Ms. Khan'}),T('co','Company name'),
   H('Details'),Dt('last','Last working day'),A('why','Reason (optional)',{ph:'Leave blank to keep it short.'}),C('help',"Offer to help with the handover",{def:true}),C('thanks','Thank the company',{def:true})],
  build:function(v){var b=[];
-  if(v.mea&&v.mea.trim())b.push({t:'p',x:v.mea.trim(),al:'r'});b.push({t:'p',x:fd(v.date),al:'r'},{t:'p',x:g(v,'to')+'\n'+g(v,'co')},{t:'p',x:'Dear '+g(v,'to')+',',gap:8});
-  b.push({t:'h',x:'Resignation'});
+  if(v.mea&&v.mea.trim())b.push({t:'p',x:v.mea.trim(),al:'r'});b.push({t:'p',x:fd(v.date),al:'r'},{t:'p',x:g(v,'to')+'\n'+g(v,'co')},{t:'p',x:'Subject: Resignation, '+g(v,'pos'),b:true,gap:10},{t:'p',x:(v.to&&v.to.trim()?'Dear '+v.to.trim():'Dear Sir or Madam')+',',gap:8});
   b.push({t:'p',x:'I am writing to resign from my position as '+g(v,'pos')+' at '+g(v,'co')+'. My last working day will be '+fd(v.last)+'.'});
   if(v.why&&v.why.trim())b.push({t:'p',x:v.why.trim()});
   if(v.thanks!==false)b.push({t:'p',x:'Thank you for the opportunities I have had during my time here. I have valued working with the team and have learned a great deal.'});
@@ -293,7 +299,7 @@ var DOCS=[
  logo:true,fields:[H('Company'),T('co','Company name'),A('coa','Company address',{rows:2}),Dt('date','Letter date',{def:'today'}),H('Employee'),T('emp','Employee name'),T('pos','Job title'),T('dept','Department (optional)'),Dt('from','Joined on'),Dt('to','Last day'),C('now','Still employed',{def:false}),
   A('duty','Main responsibilities (optional)',{ph:'One per line or a short paragraph.'}),S('conduct','Conduct and performance',['Do not mention','Good','Very good','Excellent']),T('purpose','Purpose of the letter (optional)',{ph:'e.g. visa application'}),T('sg','Signed by (name)'),T('sgt','Title of signer')],
  build:function(v){var b=[];
-  b.push({t:'p',x:g(v,'co')+'\n'+g(v,'coa'),b:true},{t:'p',x:fd(v.date),al:'r'},{t:'h',x:(v.now?'Employment verification':'Experience certificate')},{t:'p',x:'To whom it may concern,',gap:8});
+  b.push({t:'p',x:g(v,'co'),b:true,gap:0},{t:'p',x:g(v,'coa')},{t:'p',x:fd(v.date),al:'r'},{t:'p',x:'Subject: '+(v.now?'Employment verification':'Experience certificate')+', '+g(v,'emp'),b:true,gap:10},{t:'p',x:'To whom it may concern,',gap:8});
   var t=g(v,'emp')+' '+(v.now?'has been employed':'was employed')+' at '+g(v,'co')+' as '+g(v,'pos')+(v.dept&&v.dept.trim()?' in the '+v.dept.trim()+' department':'')+' from '+fd(v.from)+(v.now?' to the present date.':' to '+fd(v.to)+'.');
   b.push({t:'p',x:t});
   if(v.duty&&v.duty.trim())b.push({t:'p',x:'Main responsibilities included:\n'+v.duty.trim()});
@@ -310,8 +316,8 @@ var DOCS=[
   var te=E.reduce(function(s,r){return s+num(r.a)},0),td=D.reduce(function(s,r){return s+num(r.a)},0);
   b.push({t:'title',x:'SALARY SLIP'},{t:'meta',x:g(v,'co')+(v.coa&&v.coa.trim()?'\n'+v.coa.trim():'')},{t:'meta',x:'For the month of '+fm(v.month)});
   b.push({t:'kv',rows:[['Employee',g(v,'emp')],['Employee ID',v.eid&&v.eid.trim()?v.eid.trim():'-'],['Job title',g(v,'des')],['Date paid',fd(v.paid)]].concat(v.bank&&v.bank.trim()?[['Paid by',v.bank.trim()]]:[])});
-  b.push({t:'tbl',head:['Earnings','Amount'],rows:E.map(function(r){return[r.n||'',money(c,r.a)]}),foot:[['Total earnings',money(c,te)]],w:[.7,.3],al:['l','r']});
-  b.push({t:'tbl',head:['Deductions','Amount'],rows:D.map(function(r){return[r.n||'',money(c,r.a)]}),foot:[['Total deductions',money(c,td)]],w:[.7,.3],al:['l','r']});
+  b.push({t:'tbl',head:['Earnings','Amount'],rows:E.map(function(r){return[r.n||'',mt(c,r.a)]}),foot:[['Total earnings',money(c,te)]],w:[.7,.3],al:['l','r']});
+  b.push({t:'tbl',head:['Deductions','Amount'],rows:D.map(function(r){return[r.n||'',mt(c,r.a)]}),foot:[['Total deductions',money(c,td)]],w:[.7,.3],al:['l','r']});
   b.push({t:'tbl',head:['Net pay (earnings minus deductions)',money(c,te-td)],rows:[],w:[.7,.3],al:['l','r']});
   b.push({t:'p',x:'This is a computer-generated payslip.',sz:9,gap:0});return b}},
 
@@ -321,8 +327,8 @@ var DOCS=[
  build:function(v){var b=[];
   b.push({t:'title',x:'RENT RECEIPT'},{t:'meta',x:(v.no&&v.no.trim()?'Receipt no. '+v.no.trim()+'    ':'')+'Date: '+fd(v.date)});
   b.push({t:'p',x:'Received from '+g(v,'tn')+' the sum of '+money(v.cur,v.amt)+' as rent for the property at '+g(v,'prop').replace(/\n/g,', ')+', for the period from '+fd(v.from)+' to '+fd(v.to)+'.'});
-  b.push({t:'p',x:'Payment method: '+(v.how||'Cash')+'.'},{t:'p',x:'Received by:',gap:30},{t:'p',x:g(v,'ll')+(v.lla&&v.lla.trim()?'\n'+v.lla.trim():'')+'\nLandlord',b:true});
-  b.push({t:'sig',a:{n:'Landlord signature',r:''}});return b}},
+  b.push({t:'p',x:'Payment method: '+(v.how||'Cash')+'.'});
+  b.push({t:'sig',a:{n:g(v,'ll'),r:'Landlord signature'+(v.lla&&v.lla.trim()?' | '+v.lla.trim().replace(/\n/g,', '):'')}});return b}},
 
 {id:'payrec',cat:'Money documents',name:'Payment receipt',desc:'General receipt for any payment received by a person or business.',
  logo:true,fields:[T('no','Receipt number (optional)'),Dt('date','Date',{def:'today'}),H('Who'),T('biz','Received by (name or business)'),A('biza','Address (optional)',{rows:2}),T('from','Received from'),
@@ -341,7 +347,7 @@ var DOCS=[
   b.push({t:'title',x:'QUOTATION'},{t:'meta',x:(v.no&&v.no.trim()?'Quote no. '+v.no.trim()+'    ':'')+'Date: '+fd(v.date)+'    Valid until: '+fd(v.valid)});
   b.push({t:'kv',rows:[['From',g(v,'biz')+(v.biza&&v.biza.trim()?'\n'+v.biza.trim():'')],['Prepared for',g(v,'cl')+(v.cla&&v.cla.trim()?'\n'+v.cla.trim():'')]]});
   var foot=[];if(num(v.disc)>0||num(v.tax)>0)foot.push(['','Subtotal',money(c,sub)]);if(num(v.disc)>0)foot.push(['','Discount ('+num(v.disc)+'%)','-'+money(c,ds)]);if(num(v.tax)>0)foot.push(['',(v.taxn||'Tax')+' ('+num(v.tax)+'%)',money(c,tx)]);foot.push(['','Total',money(c,sub-ds+tx)]);
-  b.push({t:'tbl',head:['Description','Qty','Unit price','Amount'],rows:I.map(function(r){return[r.d||'',String(num(r.q||1)),money(c,r.p),money(c,num(r.q||1)*num(r.p))]}),foot:foot.map(function(f){return[f[1],f[2]]}),span:2,w:[.46,.1,.22,.22],al:['l','r','r','r']});
+  b.push({t:'tbl',head:['Description','Qty','Unit price','Amount'],rows:I.map(function(r){return[r.d||'',String(num(r.q||1)),mt(c,r.p),r.p===''?'':money(c,num(r.q||1)*num(r.p))]}),foot:foot.map(function(f){return[f[1],f[2]]}),span:2,w:[.46,.1,.22,.22],al:['l','r','r','r']});
   if(v.terms&&v.terms.trim())b.push({t:'h',x:'Terms and notes'},{t:'p',x:v.terms.trim()});
   b.push({t:'p',x:'To accept this quotation, please sign below and return a copy.',gap:4},{t:'sig',a:{n:g(v,'cl'),r:'Client signature'},b:{n:'Date',r:''}});return b}}
 ];
@@ -434,14 +440,27 @@ function preview(){
 $('font').onchange=preview;
 /* ---------------- PDF ---------------- */
 function fname(){return cur.name.replace(/\s*\(.*?\)/g,'').replace(/[^\w ]+/g,'').trim()}
-function latin(s){return String(s).replace(/[\u2018\u2019]/g,"'").replace(/[\u201c\u201d]/g,'"').replace(/[\u2013\u2014]/g,'-').replace(/\u2026/g,'...').replace(/[^\x00-\xFF]/g,'?')}
-function toPDF(bl){
-  var J=window.jspdf.jsPDF,pf=$('paper').value==='letter'?'letter':'a4',d=new J({unit:'pt',format:pf}),W=d.internal.pageSize.getWidth(),Hh=d.internal.pageSize.getHeight(),M=64,fnt=$('font').value==='sans'?'helvetica':'times',y=M,CW=W-2*M;
+function lat1(s){return String(s).replace(/[\u2018\u2019]/g,"'").replace(/[\u201c\u201d]/g,'"').replace(/[\u2013\u2014]/g,'-').replace(/\u2026/g,'...').replace(/[^\x00-\xFF]/g,'?')}
+var FONTS={times:{pdf:'times',word:'Times New Roman'},helv:{pdf:'helvetica',word:'Arial'},cour:{pdf:'courier',word:'Courier New'},
+ caladea:{pdf:'Caladea',word:'Cambria',files:['Caladea-Regular.ttf','Caladea-Bold.ttf']},carlito:{pdf:'Carlito',word:'Calibri',files:['Carlito-Regular.ttf','Carlito-Bold.ttf']},
+ crimson:{pdf:'CrimsonText',word:'Garamond',files:['CrimsonText-Regular.ttf','CrimsonText-Bold.ttf']},cardo:{pdf:'Cardo',word:'Book Antiqua',files:['Cardo-Regular.ttf','Cardo-Bold.ttf']},
+ fira:{pdf:'FiraSans',word:'Segoe UI',files:['FiraSans-Regular.ttf','FiraSans-Bold.ttf']}};
+var fb={};
+function uni(s){return String(s).replace(/[\u2018\u2019]/g,"'").replace(/[\u201c\u201d]/g,'"').replace(/\u2026/g,'...').replace(/[^\u0000-\u024F\u2013\u2014\u2022\u20AC\u2122]/g,'?')}
+async function loadFonts(k){var f=FONTS[k].files;if(!f)return;for(var i=0;i<f.length;i++){if(fb[f[i]])continue;var r=await fetch('../fonts/doc/'+f[i]);if(!r.ok)throw new Error('Could not load the font file.');var u=new Uint8Array(await r.arrayBuffer()),bin='';for(var j=0;j<u.length;j+=8192)bin+=String.fromCharCode.apply(null,u.subarray(j,j+8192));fb[f[i]]=btoa(bin)}}
+function makePDF(bl){var r=toPDF(bl,-1);if(r&&r.retry!=null)r=toPDF(bl,r.retry);return r}
+function grpStart(bl){var si=-1;bl.forEach(function(b,i){if(b.t==='sig')si=i});if(si<1)return -1;var st=si-1;if(st>0&&bl[st-1].t==='h')st--;return st}
+function toPDF(bl,brk){
+  var J=window.jspdf.jsPDF,pf=$('paper').value==='letter'?'letter':'a4',d=new J({unit:'pt',format:pf}),W=d.internal.pageSize.getWidth(),Hh=d.internal.pageSize.getHeight(),M=64,FK=$('font').value,FD=FONTS[FK],fnt=FD.pdf,y=M,CW=W-2*M;
+  if(FD.files){d.addFileToVFS(FD.files[0],fb[FD.files[0]]);d.addFont(FD.files[0],fnt,'normal');d.addFileToVFS(FD.files[1],fb[FD.files[1]]);d.addFont(FD.files[1],fnt,'bold')}
+  function latin(t){return FD.files?uni(t):lat1(t)}
   function need(h){if(y+h>Hh-M){d.addPage();y=M}}
   function wrap(t,w,sz,b){d.setFont(fnt,b?'bold':'normal');d.setFontSize(sz);return d.splitTextToSize(latin(t),w)}
   function para(t,o){o=o||{};var sz=o.sz||11,lh=sz*1.42,ls=wrap(t,CW,sz,o.b);ls.forEach(function(l){need(lh);d.setFont(fnt,o.b?'bold':'normal');d.setFontSize(sz);var x=M,al='left';if(o.al==='c'){x=W/2;al='center'}else if(o.al==='r'){x=W-M;al='right'}d.text(l,x,y+sz,{align:al});y+=lh});y+=(o.gap==null?7:o.gap)}
   if(LOGO&&cur.logo){var lh=44,lw=LOGO.w*lh/LOGO.h;if(lw>180){lw=180;lh=LOGO.h*lw/LOGO.w}try{d.addImage(LOGO.url,'PNG',M,y,lw,lh)}catch(e){}y+=lh+12}
-  bl.forEach(function(b){
+  var sigAt=grpStart(bl);
+  bl.forEach(function(b,bi){
+    if(brk>=0&&bi===brk&&y>M+4){d.addPage();y=M}
     if(b.t==='title'){y+=2;para(b.x,{sz:17,b:true,al:'c',gap:4})}
     else if(b.t==='meta')para(b.x,{sz:10,al:'c',gap:12});
     else if(b.t==='h'){need(40);para(b.x,{sz:12.5,b:true,gap:5})}
@@ -450,41 +469,43 @@ function toPDF(bl){
     else if(b.t==='kv'){b.rows.forEach(function(r){var l2=wrap(r[1],CW*.7,11,false),rh=Math.max(l2.length,1)*15.5;need(rh);d.setFont(fnt,'normal');d.setFontSize(11);d.setTextColor(90);d.text(latin(r[0]),M,y+11);d.setTextColor(0);l2.forEach(function(l,i){d.text(l,M+CW*.3,y+11+i*15.5)});y+=rh+2});y+=6}
     else if(b.t==='tbl'){
       var cw=b.w.map(function(x){return x*CW}),pad=5,lh2=14,span=b.span||1;
-      function row(cells,bold,fill,cws,als){var ls=cells.map(function(c,i){return wrap(c,cws[i]-2*pad,10.5,bold)}),h=Math.max.apply(0,ls.map(function(a){return a.length}))*lh2+2*pad;need(h);var x=M;
+      var bodyRow=false;
+      function row(cells,bold,fill,cws,als){var ls=cells.map(function(c,i){return wrap(c,cws[i]-2*pad,10.5,bold)}),h=Math.max.apply(0,ls.map(function(a){return a.length}))*lh2+2*pad;if(y+h>Hh-M){d.addPage();y=M;if(bodyRow){bodyRow=false;row(b.head,true,230,cw,b.al);bodyRow=true}}var x=M;
         if(fill){d.setFillColor(fill);d.rect(M,y,CW,h,'F')}
         d.setDrawColor(160);cws.forEach(function(w,i){d.rect(x,y,w,h);d.setFont(fnt,bold?'bold':'normal');d.setFontSize(10.5);ls[i].forEach(function(l,j){var ty=y+pad+10+j*lh2;if(als[i]==='r')d.text(l,x+w-pad,ty,{align:'right'});else d.text(l,x+pad,ty)});x+=w});y+=h}
-      row(b.head,true,230,cw,b.al);b.rows.forEach(function(r){row(r,false,null,cw,b.al)});
-      (b.foot||[]).forEach(function(r){var ns=b.span?b.head.length-1:1,first=cw.slice(0,ns).reduce(function(a,c){return a+c},0);row(r,true,245,[first,cw[ns]],['r','r'])});y+=12}
-    else if(b.t==='sig'){need(80);y+=34;var half=(CW-40)/2,cols=b.b?[b.a,b.b]:[b.a];cols.forEach(function(s,i){var x=M+i*(half+40);d.setDrawColor(0);d.line(x,y,x+half,y);d.setFont(fnt,'normal');d.setFontSize(10.5);d.text(latin(s.n),x,y+13);if(s.r){d.setTextColor(90);d.setFontSize(9.5);d.text(latin(s.r),x,y+26);d.setTextColor(0)}});y+=40}
+      row(b.head,true,230,cw,b.al);bodyRow=true;b.rows.forEach(function(r){row(r,false,null,cw,b.al)});
+      if(b.foot&&y+b.foot.length*26>Hh-M){d.addPage();y=M;row(b.head,true,230,cw,b.al)}
+      (b.foot||[]).forEach(function(r){var ns=b.span?b.head.length-1:1,first=cw.slice(0,ns).reduce(function(a,c){return a+c},0);row(r,true,245,[first,cw[ns]],['r','r'])});bodyRow=false;y+=12}
+    else if(b.t==='sig'){if(brk<0&&y+80>Hh-M)return{retry:sigAt};need(80);y+=34;var half=(CW-40)/2,cols=b.b?[b.a,b.b]:[b.a];cols.forEach(function(s,i){var x=M+i*(half+40);d.setDrawColor(0);d.line(x,y,x+half,y);d.setFont(fnt,'normal');d.setFontSize(10.5);d.text(latin(s.n),x,y+13);if(s.r){d.setTextColor(90);d.setFontSize(9.5);d.text(latin(s.r),x,y+26);d.setTextColor(0)}});y+=40}
   });
   var n=d.getNumberOfPages();for(var i=1;i<=n;i++){d.setPage(i);d.setFont(fnt,'normal');d.setFontSize(8.5);d.setTextColor(130);d.text('Page '+i+' of '+n,W/2,Hh-30,{align:'center'});d.setTextColor(0)}
   return d;
 }
-$('dpdf').onclick=function(){try{toPDF(blocks()).save(fname()+'.pdf')}catch(e){alert('Could not make the PDF: '+e.message)}};
+$('dpdf').onclick=async function(){try{await loadFonts($('font').value);makePDF(blocks()).save(fname()+'.pdf')}catch(e){alert('Could not make the PDF: '+e.message)}};
 $('dprint').onclick=function(){$('paper-el').style.maxHeight='none';preview();setTimeout(function(){window.print();$('paper-el').style.maxHeight=''},200)};
 /* ---------------- Word ---------------- */
 $('ddoc').onclick=async function(){
   try{
-    if(!window.docx)await loadScript('../lib/docx.min.js');var X=window.docx,bl=blocks(),sans=$('font').value==='sans',FN=sans?'Calibri':'Times New Roman',ch=[],letter=$('paper').value==='letter';
+    if(!window.docx)await loadScript('../lib/docx.min.js');var X=window.docx,bl=blocks(),FN=FONTS[$('font').value].word,ch=[],letter=$('paper').value==='letter';
     function run(t,o){o=o||{};return new X.TextRun({text:t,bold:!!o.b,size:(o.sz||11)*2,font:FN,color:o.color,break:o.br})}
     function lines(t,o){var a=String(t).split('\n'),r=[];a.forEach(function(l,i){r.push(new X.TextRun({text:l,bold:!!(o&&o.b),size:((o&&o.sz)||11)*2,font:FN,break:i?1:0}))});return r}
     function P(t,o){o=o||{};return new X.Paragraph({children:lines(t,o),alignment:o.al==='c'?X.AlignmentType.CENTER:o.al==='r'?X.AlignmentType.RIGHT:X.AlignmentType.LEFT,spacing:{after:(o.gap==null?7:o.gap)*20,line:300},keepNext:!!o.keep})}
-    var NB={style:X.BorderStyle.NONE,size:0,color:'FFFFFF'},NBS={top:NB,bottom:NB,left:NB,right:NB};
-    function cell(t,w,o){o=o||{};return new X.TableCell({width:{size:w,type:X.WidthType.PERCENTAGE},margins:{top:70,bottom:70,left:100,right:100},shading:o.fill?{fill:o.fill,type:X.ShadingType.CLEAR,color:'auto'}:undefined,borders:o.nob?NBS:undefined,columnSpan:o.span,children:[new X.Paragraph({alignment:o.al==='r'?X.AlignmentType.RIGHT:X.AlignmentType.LEFT,children:lines(t,{b:o.b,sz:10.5})})]})}
+    var CWD=letter?9720:9386,sigAt=grpStart(bl),NB={style:X.BorderStyle.NONE,size:0,color:'FFFFFF'},NBS={top:NB,bottom:NB,left:NB,right:NB};
+    function cell(t,w,o){o=o||{};return new X.TableCell({width:{size:Math.round(w/100*CWD),type:X.WidthType.DXA},margins:{top:70,bottom:70,left:100,right:100},shading:o.fill?{fill:o.fill,type:X.ShadingType.CLEAR,color:'auto'}:undefined,borders:o.nob?NBS:undefined,columnSpan:o.span,children:[new X.Paragraph({alignment:o.al==='r'?X.AlignmentType.RIGHT:X.AlignmentType.LEFT,children:lines(t,{b:o.b,sz:10.5})})]})}
     if(LOGO&&cur.logo){var lh=44,lw=LOGO.w*lh/LOGO.h;if(lw>180){lw=180;lh=LOGO.h*lw/LOGO.w}var bin=atob(LOGO.url.split(',')[1]),u8=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);ch.push(new X.Paragraph({spacing:{after:200},children:[new X.ImageRun({data:u8,type:'png',transformation:{width:Math.round(lw),height:Math.round(lh)}})]}))}
-    bl.forEach(function(b){
+    bl.forEach(function(b,bi){var K=sigAt>=0&&bi>=sigAt&&bi<sigAt+3;
       if(b.t==='title')ch.push(P(b.x,{sz:17,b:true,al:'c',gap:4}));
       else if(b.t==='meta')ch.push(P(b.x,{sz:10,al:'c',gap:12}));
       else if(b.t==='h')ch.push(P(b.x,{sz:12.5,b:true,gap:5,keep:true}));
-      else if(b.t==='cl'){ch.push(P(b.n+'. '+b.h,{sz:11.5,b:true,gap:2,keep:true}));ch.push(P(b.x))}
-      else if(b.t==='p')ch.push(P(b.x,b));
-      else if(b.t==='kv')ch.push(new X.Table({width:{size:100,type:X.WidthType.PERCENTAGE},borders:{top:NB,bottom:NB,left:NB,right:NB,insideHorizontal:NB,insideVertical:NB},rows:b.rows.map(function(r){return new X.TableRow({children:[cell(r[0],30,{nob:1}),cell(r[1],70,{nob:1})]})})}),P('',{gap:4}));
+      else if(b.t==='cl'){ch.push(P(b.n+'. '+b.h,{sz:11.5,b:true,gap:2,keep:true}));ch.push(P(b.x,{keep:K}))}
+      else if(b.t==='p')ch.push(P(b.x,Object.assign({},b,{keep:K})));
+      else if(b.t==='kv')ch.push(new X.Table({width:{size:CWD,type:X.WidthType.DXA},columnWidths:[Math.round(.3*CWD),Math.round(.7*CWD)],layout:X.TableLayoutType.FIXED,borders:{top:NB,bottom:NB,left:NB,right:NB,insideHorizontal:NB,insideVertical:NB},rows:b.rows.map(function(r){return new X.TableRow({children:[cell(r[0],30,{nob:1}),cell(r[1],70,{nob:1})]})})}),P('',{gap:4}));
       else if(b.t==='tbl'){var span=b.span||1,ws=b.w.map(function(x){return Math.round(x*100)}),rows=[new X.TableRow({tableHeader:true,children:b.head.map(function(c,i){return cell(c,ws[i],{b:true,fill:'E6E6E6',al:b.al[i]})})})];
         b.rows.forEach(function(r){rows.push(new X.TableRow({cantSplit:true,children:r.map(function(c,i){return cell(c,ws[i],{al:b.al[i]})})}))});
         (b.foot||[]).forEach(function(r){var ns=b.span?b.head.length-1:1,fw=ws.slice(0,ns).reduce(function(a,c){return a+c},0);rows.push(new X.TableRow({children:[cell(r[0],fw,{b:true,fill:'F5F5F5',al:'r',span:ns>1?ns:undefined}),cell(r[1],ws[ns],{b:true,fill:'F5F5F5',al:'r'})]}))});
-        ch.push(new X.Table({width:{size:100,type:X.WidthType.PERCENTAGE},rows:rows}),P('',{gap:6}))}
-      else if(b.t==='sig'){ch.push(P('',{gap:18}));var cols=b.b?[b.a,b.b]:[b.a],TB={style:X.BorderStyle.SINGLE,size:6,color:'000000'};
-        ch.push(new X.Table({width:{size:100,type:X.WidthType.PERCENTAGE},borders:{top:NB,bottom:NB,left:NB,right:NB,insideHorizontal:NB,insideVertical:NB},rows:[new X.TableRow({cantSplit:true,children:cols.map(function(s){return new X.TableCell({width:{size:b.b?50:50,type:X.WidthType.PERCENTAGE},borders:{top:TB,bottom:NB,left:NB,right:NB},margins:{top:80,left:40,right:200},children:[new X.Paragraph({children:lines(s.n,{sz:10.5})}),new X.Paragraph({children:[run(s.r||'',{sz:9.5,color:'666666'})]})]})}).concat(b.b?[]:[new X.TableCell({width:{size:50,type:X.WidthType.PERCENTAGE},borders:NBS,children:[new X.Paragraph('')]})])})]}))}
+        ch.push(new X.Table({width:{size:CWD,type:X.WidthType.DXA},columnWidths:ws.map(function(w){return Math.round(w/100*CWD)}),layout:X.TableLayoutType.FIXED,rows:rows}),P('',{gap:6}))}
+      else if(b.t==='sig'){ch.push(P('',{gap:18,keep:true}));var cols=b.b?[b.a,b.b]:[b.a],TB={style:X.BorderStyle.SINGLE,size:6,color:'000000'};
+        ch.push(new X.Table({width:{size:CWD,type:X.WidthType.DXA},columnWidths:[Math.round(CWD/2),Math.round(CWD/2)],layout:X.TableLayoutType.FIXED,borders:{top:NB,bottom:NB,left:NB,right:NB,insideHorizontal:NB,insideVertical:NB},rows:[new X.TableRow({cantSplit:true,children:cols.map(function(s){return new X.TableCell({width:{size:Math.round(CWD/2),type:X.WidthType.DXA},borders:{top:TB,bottom:NB,left:NB,right:NB},margins:{top:80,left:40,right:200},children:[new X.Paragraph({children:lines(s.n,{sz:10.5})}),new X.Paragraph({children:[run(s.r||'',{sz:9.5,color:'666666'})]})]})}).concat(b.b?[]:[new X.TableCell({width:{size:Math.round(CWD/2),type:X.WidthType.DXA},borders:NBS,children:[new X.Paragraph('')]})])})]}))}
     });
     var doc=new X.Document({sections:[{properties:{page:{size:letter?{width:12240,height:15840}:{width:11906,height:16838},margin:{top:1260,bottom:1260,left:1260,right:1260}}},children:ch}]});
     var blob=await X.Packer.toBlob(doc),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fname()+'.docx';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},4000);
