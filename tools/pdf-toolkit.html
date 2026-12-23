@@ -92,6 +92,19 @@ details>summary{cursor:pointer}
 @media(max-width:620px){.tbar .priv,.tbar .al,.tbar .sl{display:none}.tbar .in{gap:10px}}
 @media print{.tbar{display:none!important}}
 .drop:hover,.drop.on,.drop.over{border-color:var(--h)}
+.addbar{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;margin:2px 0 18px}
+.addbtn{display:inline-flex;align-items:center;gap:8px;background:#fff;color:#000;border:0;border-radius:8px;padding:10px 18px;font:600 .95rem Inter,system-ui,sans-serif;cursor:pointer;box-shadow:none}
+.addbtn:hover{background:var(--h,#ffb224)}
+.addbtn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.addtx{color:var(--mute);font-size:.92rem}.addfmt{color:var(--mute);font-size:.82rem;border:1px solid var(--line);border-radius:6px;padding:2px 8px}
+.addsp{flex:1}.addlnk{background:none;border:0;color:var(--ink);text-decoration:underline;font:inherit;font-size:.92rem;padding:4px;cursor:pointer;box-shadow:none}
+.addmsg{flex-basis:100%;color:#ff8a8a;font-size:.9rem;margin:0}.addmsg:empty{display:none}
+.dropov{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.86);display:flex;align-items:center;justify-content:center;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .12s}
+.dropov.on{opacity:1;visibility:visible}
+.dropov div{border:2px solid var(--h,#ffb224);border-radius:16px;padding:44px 56px;text-align:center;background:#0a0700;max-width:min(560px,86vw)}
+.dropov b{display:block;font-size:1.4rem;color:var(--h,#ffb224);margin-bottom:6px}.dropov span{color:var(--mute);font-size:.95rem}
+@media(hover:none){.addtx{display:none}}
+@media(prefers-reduced-motion:reduce){.dropov{transition:none}}
 
 select,input[type=text]{font:13px "JetBrains Mono",monospace;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:var(--r);padding:4px 6px;max-width:100%}
 .drop{display:block;border:2px dashed var(--line);border-radius:var(--r);padding:26px 16px;text-align:center;background:var(--panel);cursor:pointer}
@@ -146,7 +159,7 @@ select,input[type=text]{font:13px "JetBrains Mono",monospace;background:var(--pa
 <body>
 <header class="tbar" style="--h:#8b83ff"><div class="in"><a class="brand" href="../index.html"><span class="lm"></span>TrulyFree</a><span class="sl">/</span><h1><span class="ti"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>PDF Toolkit</h1><span class="sp"></span><a class="al" href="../index.html">All tools</a><span class="priv">Runs on your device</span></div></header>
 <style>:root{--h:#8b83ff;--brand:#8b83ff;--acc:#8b83ff}</style><main>
-<p class="sub">Fill and sign forms, merge, split, compress, protect and redact PDFs, or turn images into a PDF.</p>
+<p class="sub">Fill and sign forms, merge, split, compress, protect and redact PDFs, or turn images into a PDF.</p><div class="addbar" id="addbar"><button type="button" class="addbtn" id="addbtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add file</button><span class="addtx">or drop files anywhere on this page</span><span class="addfmt">PDFs or images</span><span class="addsp"></span><p class="addmsg" id="addmsg" role="status" aria-live="polite"></p></div><div class="dropov" id="dropov" aria-hidden="true"><div><b>Drop to add your file</b><span>PDFs or images. It stays on this device.</span></div></div><style>#dz{display:none!important}</style>
 
 <div id="tab-pdf">
 <label class="drop" id="dz"><input type="file" id="fi" accept="application/pdf,.pdf,image/*" multiple hidden><b>Drop PDFs or images here</b><br><span style="color:var(--mute)">or tap to choose files. Add several to merge them. Images are turned into PDF pages.</span></label>
@@ -162,7 +175,7 @@ select,input[type=text]{font:13px "JetBrains Mono",monospace;background:var(--pa
 <div class="pgs" id="grid"></div>
 <p class="note">Drag pages to reorder, or use the arrows. Press <b>Edit &amp; sign</b> under any page to sign it, add text or images, draw, add shapes, highlight, white out or redact.</p>
 <div class="ex">
-<div class="tb" style="margin-top:0"><label>File size<select id="comp"><option value="none">Keep as is</option><option value="smart">Smaller, keep text sharp (recommended)</option><option value="smartx">Smallest, keep text sharp (photos shrink more)</option><option value="light">Flatten to images: light (text not selectable)</option><option value="strong">Flatten to images: strong (text not selectable)</option></select></label></div>
+<div class="tb" style="margin-top:0"><label>File size<select id="comp"><option value="none">Keep as is</option><option value="smart">Smaller, keep text sharp (recommended)</option><option value="smartx">Smallest, keep text sharp (photos shrink more)</option><option value="light">Flatten to images: light (text not selectable)</option><option value="strong">Flatten to images: strong (text not selectable)</option><option value="fit">Fit under a size limit (tries the gentlest way that fits)</option></select></label><label>Limit <input type="number" id="fitmb" value="2" min="0.1" step="0.5" style="width:70px"> MB</label></div>
 <details style="margin-top:10px" id="protd"><summary style="cursor:pointer;font-weight:600">Password protect this PDF</summary>
 <div class="tb"><label>Password to open <input type="password" id="pw1" autocomplete="new-password" size="18"></label><label>Repeat it <input type="password" id="pw2" autocomplete="new-password" size="18"></label></div>
 <div class="tb"><label><input type="checkbox" id="pnp1"> Block printing</label><label><input type="checkbox" id="pnc1"> Block copying text</label><label><input type="checkbox" id="pne1"> Block editing</label></div>
@@ -171,10 +184,11 @@ select,input[type=text]{font:13px "JetBrains Mono",monospace;background:var(--pa
 <details style="margin-top:10px"><summary style="cursor:pointer;font-weight:600">Page numbers, header, footer, watermark and document info</summary>
 <div class="tb"><label><input type="checkbox" id="pn"> Page numbers</label><label>Position<select id="pnp"><option value="bc">Bottom center</option><option value="br">Bottom right</option><option value="bl">Bottom left</option><option value="tc">Top center</option><option value="tr">Top right</option><option value="tl">Top left</option></select></label><label>Format<select id="pnf"><option value="{n}">1</option><option value="Page {n}">Page 1</option><option value="Page {n} of {N}">Page 1 of N</option><option value="{n} / {N}">1 / N</option></select></label><label>Start at <input type="number" id="pns" value="1" min="0" style="width:64px"></label></div>
 <div class="tb"><label>Header <input type="text" id="ht" placeholder="Shown at the top of every page" size="28"></label><label>Footer <input type="text" id="ft" placeholder="Shown at the bottom, e.g. Confidential" size="28"></label></div>
-<div class="tb"><label>Watermark <input type="text" id="wm" placeholder="e.g. DRAFT" size="18"></label><label>Strength <input type="range" id="wmo" min="5" max="60" value="15"></label><label>Title <input type="text" id="mt" size="18"></label><label>Author <input type="text" id="ma" size="14"></label></div>
+<div class="tb"><label>Watermark <input type="text" id="wm" placeholder="e.g. DRAFT" size="18"></label><label>Strength <input type="range" id="wmo" min="5" max="60" value="15"></label><label><input type="checkbox" id="cleanm"> Remove hidden info (author, software, keywords)</label><label>Title <input type="text" id="mt" size="18"></label><label>Author <input type="text" id="ma" size="14"></label></div>
 <p class="note">Header, footer and watermark text can use {n} for the page number, {N} for the page count and {date} for today. Pages that were rotated are skipped. Letters outside the standard Latin set are replaced with ?.</p>
 </details>
 <div class="tb"><button id="dl">Download PDF</button><button class="g" id="dsel">Download selected pages only</button><button class="g" id="dz2">Split into single pages (ZIP)</button><button class="g" id="dimg">Export pages as images (ZIP)</button></div>
+<div class="tb"><button class="g" id="dblank">Split at blank pages (ZIP)</button><label>or where a page contains <input type="text" id="splt" size="16" placeholder="e.g. Invoice #"></label><button class="g" id="dsplt">Split by text (ZIP)</button></div>
 <div class="sum" id="res"></div>
 </div>
 </div>
@@ -385,12 +399,12 @@ async function rasterPage(p,sc,q){
   c.width=c.height=0;return{buf:buf,w:v1.width,h:v1.height};
 }
 function sameBox(pg){var a=pg.getMediaBox(),b=pg.getCropBox();return a.x===b.x&&a.y===b.y&&a.width===b.width&&a.height===b.height}
-var COMP={none:null,smart:null,smartx:null,light:{s:1.5,q:.72},strong:{s:1.0,q:.55}},SMART={smart:{max:1600,q:.72},smartx:{max:1100,q:.55}};
+var COMP={none:null,smart:null,smartx:null,light:{s:1.5,q:.72},strong:{s:1.0,q:.55},f1:{s:1.25,q:.6},f2:{s:1.0,q:.5},f3:{s:.8,q:.45},f4:{s:.62,q:.4}},SMART={smart:{max:1600,q:.72},smartx:{max:1100,q:.55}};
 function rgbc(PL,h){return PL.rgb(parseInt(h.substr(1,2),16)/255,parseInt(h.substr(3,2),16)/255,parseInt(h.substr(5,2),16)/255)}
 function clean(t){return String(t).replace(/[^\x20-\x7E\xA0-\xFF]/g,'?')}
-function readOpts(){return{pn:$('pn').checked,pnp:$('pnp').value,pnf:$('pnf').value,start:parseInt($('pns').value,10)||0,ht:$('ht').value.trim(),ft:$('ft').value.trim(),wm:$('wm').value.trim(),wmo:+$('wmo').value/100,mt:$('mt').value.trim(),ma:$('ma').value.trim()}}
+function readOpts(){return{pn:$('pn').checked,pnp:$('pnp').value,pnf:$('pnf').value,start:parseInt($('pns').value,10)||0,ht:$('ht').value.trim(),ft:$('ft').value.trim(),wm:$('wm').value.trim(),wmo:+$('wmo').value/100,mt:$('mt').value.trim(),ma:$('ma').value.trim(),clean:$('cleanm').checked}}
 async function stamps(out,PL,o){
-  if(o.mt)out.setTitle(o.mt);if(o.ma)out.setAuthor(o.ma);
+  if(o.clean){out.setTitle('');out.setAuthor('');out.setSubject('');out.setKeywords([]);out.setCreator('');out.setProducer('')}if(o.mt)out.setTitle(o.mt);if(o.ma)out.setAuthor(o.ma);
   if(!(o.pn||o.ht||o.ft||o.wm))return 0;
   var f=await out.embedFont(PL.StandardFonts.Helvetica),pgs=out.getPages(),N=pgs.length,skip=0,today=new Date().toLocaleDateString(undefined,{year:'numeric',month:'long',day:'numeric'});
   pgs.forEach(function(pg,i){
@@ -449,6 +463,14 @@ async function job(fn){
 function prog(n,t){$('res').textContent='Working: page '+n+' of '+t+'…'}
 function srcEst(list){var cnt={},t=0;list.forEach(function(p){cnt[p.f]=(cnt[p.f]||0)+1});Object.keys(cnt).forEach(function(k){var f=files[k];t+=f.size*cnt[k]/f.pc});return t}
 async function buildSmart(list,comp,prog){
+  if(comp==='fit'){
+    var lim=Math.max(.05,parseFloat($('fitmb').value)||2)*1048576,steps=['none','smart','smartx','light','f1','f2','f3','f4'],best=null,at='';
+    for(var si=0;si<steps.length;si++){
+      var rr=await build(list,steps[si],prog);if(!best||rr.bytes.length<best.bytes.length){best=rr;at=steps[si]}
+      if(rr.bytes.length<=lim){rr.note=si===0?'It was already under the limit, so nothing was changed.':(si<=2?'Fitted under the limit and text stays sharp.':'Fitted under the limit by turning pages into images, so the text is no longer selectable.');return rr}
+    }
+    best.note='Could not reach '+(lim/1048576).toFixed(1)+' MB even at the lowest quality. This is the smallest result.';return best;
+  }
   var r=await build(list,comp,prog);
   if(comp!=='none'&&r.bytes.length>srcEst(list)){
     var r0=await build(list,'none',prog);
@@ -472,6 +494,40 @@ $('dimg').onclick=function(){job(async function(){
   var z=new JSZip(),pad=String(pages.length).length;
   for(var i=0;i<pages.length;i++){prog(i+1,pages.length);var r=await rasterPage(pages[i],2,.92);z.file(baseName()+'-page-'+String(i+1).padStart(pad,'0')+'.jpg',r.buf)}
   var b=await z.generateAsync({type:'blob'});$('res').innerHTML='<b>'+esc(baseName())+'-images.zip</b> &middot; '+pages.length+' images &middot; '+kb(b.size);save(b,baseName()+'-images.zip');
+})};
+async function pageInfo(p){
+  var pg=await PJ(files[p.f]).getPage(p.i+1),tc=await pg.getTextContent(),txt=tc.items.map(function(i){return i.str}).join(' ');
+  return{txt:txt,pg:pg};
+}
+async function isBlank(p){
+  if(p.marks&&p.marks.length)return false;
+  var o=await pageInfo(p);if(o.txt.replace(/\s/g,'').length>0)return false;
+  var v=o.pg.getViewport({scale:.25}),c=document.createElement('canvas');c.width=Math.ceil(v.width);c.height=Math.ceil(v.height);
+  var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);await o.pg.render({canvasContext:x,viewport:v}).promise;
+  var d=x.getImageData(0,0,c.width,c.height).data,ink=0,n=d.length/4;for(var i=0;i<d.length;i+=4)if(d[i]<235||d[i+1]<235||d[i+2]<235)ink++;
+  c.width=c.height=0;return ink<n*.004;
+}
+async function splitZip(parts,label){
+  if(!parts.length||!parts.some(function(a){return a.length})){msg('Nothing to split.',1);return}
+  if(!window.JSZip)await loadScript('../lib/jszip.min.js');
+  var z=new JSZip(),pad=String(parts.length).length,n=0;
+  for(var i=0;i<parts.length;i++){if(!parts[i].length)continue;prog(i+1,parts.length);var r=await build(parts[i],$('comp').value==='fit'?'none':$('comp').value);n++;z.file(baseName()+'-part-'+String(i+1).padStart(pad,'0')+' ('+parts[i].length+' page'+(parts[i].length>1?'s':'')+').pdf',r.bytes)}
+  var b=await z.generateAsync({type:'blob'});$('res').innerHTML='<b>'+esc(baseName())+'-'+label+'.zip</b> &middot; '+n+' PDFs &middot; '+kb(b.size);save(b,baseName()+'-'+label+'.zip');
+}
+$('dblank').onclick=function(){job(async function(){
+  if(!pages.length)return;var parts=[[]],blanks=0;
+  for(var i=0;i<pages.length;i++){$('res').textContent='Looking for blank pages: '+(i+1)+' of '+pages.length+'…';
+    if(await isBlank(pages[i])){blanks++;if(parts[parts.length-1].length)parts.push([])}else parts[parts.length-1].push(pages[i])}
+  if(!blanks){$('res').textContent='No blank pages were found.';return}
+  await splitZip(parts,'split');
+})};
+$('dsplt').onclick=function(){job(async function(){
+  var t=$('splt').value.trim().toLowerCase();if(!t){msg('Type the text that starts each new part.',1);return}
+  if(!pages.length)return;var parts=[[]],hits=0;
+  for(var i=0;i<pages.length;i++){$('res').textContent='Reading page '+(i+1)+' of '+pages.length+'…';
+    var o=await pageInfo(pages[i]);if(o.txt.toLowerCase().indexOf(t)>=0){hits++;if(parts[parts.length-1].length)parts.push([])}parts[parts.length-1].push(pages[i])}
+  if(!hits){$('res').textContent='No page contains that text. Scanned pages have no text to find; read them with OCR first.';return}
+  await splitZip(parts,'split');
 })};
 $('dz2').onclick=function(){job(async function(){
   if(!pages.length)return;if(!window.JSZip)await loadScript('../lib/jszip.min.js');
@@ -839,5 +895,25 @@ function get(cb){try{var r=indexedDB.open('tf-handoff',1);r.onupgradeneeded=func
 function pick(f){var ext=(f.name.split('.').pop()||'').toLowerCase(),mime=(f.type||'').split('/')[0]+'/*';for(var i=0;i<A.length;i++){if(A[i].exts.indexOf(ext)>=0||(f.type&&A[i].exts.indexOf(mime)>=0))return A[i].input}return A[0]&&A[0].input}
 function go(){get(function(f){if(!f)return;var el=document.querySelector(pick(f));if(!el)return;try{var dt=new DataTransfer();dt.items.add(f);el.files=dt.files;el.dispatchEvent(new Event('change',{bubbles:true}))}catch(e){}try{history.replaceState(null,'',location.pathname)}catch(e){}})}
 if(document.readyState==='complete')go();else addEventListener('load',go)}());</script>
+<script>(function(){var C={"inputs":["#fi"],"multi":true,"hint":"PDFs or images"},A=[{"exts":["pdf"],"input":"#fi","text":"Fill, sign, merge, split, compress or redact it"},{"exts":["jpg","jpeg","png","webp","heic","heif","gif","bmp","avif","image/*"],"input":"#fi","text":"Turn it into a PDF page"}];var bar=document.getElementById('addbar'),ov=document.getElementById('dropov'),msg=document.getElementById('addmsg'),btn=document.getElementById('addbtn');if(!bar)return;
+function $(s){return document.querySelector(s)}
+function vis(){var o=[];C.inputs.forEach(function(s){var e=$(s);if(e&&!(e.parentElement&&e.parentElement.closest('[hidden]')))o.push(e)});return o}
+function ok(f){var ext=(f.name.split('.').pop()||'').toLowerCase(),m=(f.type||'').split('/')[0]+'/*';return A.some(function(a){return a.exts.indexOf(ext)>=0||(f.type&&a.exts.indexOf(m)>=0)})}
+function setf(el,fs){try{var dt=new DataTransfer();for(var i=0;i<fs.length;i++)dt.items.add(fs[i]);el.files=dt.files;el.dispatchEvent(new Event('change',{bubbles:true}))}catch(e){}}
+function say(t){msg.textContent=t||''}
+function slotsLeft(){return C.filled?C.inputs.filter(function(s,i){return!$(C.filled[i])}):C.inputs}
+function route(fs){say('');fs=[].slice.call(fs);if(!fs.length)return;var good=fs.filter(ok);if(!good.length){say('That file type is not supported here. This tool takes '+C.hint+'.');return}if(good.length<fs.length)say('Skipped '+(fs.length-good.length)+' file'+(fs.length-good.length>1?'s':'')+' this tool cannot open.');
+ if(C.filled){var left=slotsLeft();if(!left.length)left=C.inputs.slice();if(good.length>=2){setf($(C.inputs[0]),[good[0]]);setf($(C.inputs[1]),[good[1]])}else setf($(left[0]),[good[0]]);return}
+ var v=vis();if(!v.length)return;setf(v[0],C.multi?good:[good[0]])}
+btn.addEventListener('click',function(){say('');if(C.filled){var l=slotsLeft();var e=$(l.length?l[0]:C.inputs[0]);e.value='';e.click();return}var v=vis();if(v.length){v[0].value='';v[0].click()}});
+if(C.sample){var sb=document.getElementById('addsamp');if(sb)sb.addEventListener('click',function(){var e=$(C.sample);if(e)e.click()})}
+var n=0;function has(e){var t=e.dataTransfer&&e.dataTransfer.types;return t&&[].indexOf.call(t,'Files')>=0}
+addEventListener('dragenter',function(e){if(!has(e))return;e.preventDefault();n++;ov.classList.add('on')},true);
+addEventListener('dragover',function(e){if(!has(e))return;e.preventDefault();e.stopPropagation();try{e.dataTransfer.dropEffect='copy'}catch(x){}ov.classList.add('on')},true);
+addEventListener('dragleave',function(e){if(!has(e))return;n=Math.max(0,n-1);if(!n||e.relatedTarget===null)ov.classList.remove('on')},true);
+addEventListener('drop',function(e){if(!has(e))return;e.preventDefault();e.stopPropagation();n=0;ov.classList.remove('on');route(e.dataTransfer.files)},true);
+addEventListener('dragend',function(){n=0;ov.classList.remove('on')},true);
+document.addEventListener('change',function(e){var t=e.target;if(C.inputs.some(function(s){return $(s)===t})&&t.files&&t.files.length){btn.lastChild.nodeValue=C.multi?'Add more files':(C.filled?'Add file':'Replace file')}},true)
+}());</script>
 </body>
 </html>
