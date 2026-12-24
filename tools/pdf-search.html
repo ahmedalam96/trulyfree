@@ -45,8 +45,8 @@ mark{border-radius:2px;color:inherit}
 td.d mark{background:var(--delmk)}td.a mark{background:var(--addmk)}
 
 
-input[type=text],input[type=number],input[type=email],input[type=date],select,textarea.in{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:6px 10px}
-input[type=text]:focus,input[type=number]:focus,select:focus,textarea:focus{outline:2px solid var(--acc);outline-offset:1px;border-color:transparent}
+input:not([type]),input[type=text],input[type=number],input[type=email],input[type=date],input[type=datetime-local],select,textarea.in{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:6px 10px}
+input:not([type]):focus,input[type=text]:focus,input[type=number]:focus,input[type=date]:focus,input[type=datetime-local]:focus,select:focus,textarea:focus{outline:2px solid var(--acc);outline-offset:1px;border-color:transparent}
 input[type=range],input[type=checkbox],input[type=radio]{accent-color:var(--btn)}
 .drop{transition:border-color .15s,background .15s,transform .15s}.drop:hover,.drop.on{border-color:var(--mute)!important;background:color-mix(in srgb,var(--ink) 3%,transparent)!important}
 .drop b{font-size:1.05rem}
@@ -111,6 +111,25 @@ html.embed main{padding-top:14px}
 @media(max-width:640px){.hero{padding:10px 8px 10px 14px;gap:6px}.hero .sub{font-size:.95rem}.hero .art{width:48px}}
 html.embed .hero{display:none!important}
 
+
+/* design C */
+:root{--bg:#f7f8fa;--line:#e3e7ee;--mute:#5b6270}
+.tbar{border-bottom:0!important}
+.tbar .in{height:76px}
+.tbar h1{gap:13px;font-size:1.45rem;line-height:1.15}
+.tbar .ti{width:46px;height:46px;border-radius:13px;background:color-mix(in srgb,var(--h) 12%,#fff);flex:none}
+.tbar .ti svg{width:23px;height:23px;stroke:var(--h)}
+.hero{margin:0 0 14px!important;padding:0!important}
+.hero .art{display:none!important}
+.addbar{background:#fff;border:1.5px dashed #b4bccb;border-radius:18px;padding:18px;margin:0 0 16px}
+.addbtn{border-radius:11px;padding:12px 20px}
+body.col main{max-width:920px;margin:0 auto}
+body.col .tbar .in{max-width:920px;margin:0 auto}
+@media(max-width:620px){.tbar .in{height:68px}.tbar h1{font-size:1.2rem}.tbar .ti{width:40px;height:40px}.addbar{justify-content:center}.addbtn{width:100%;justify-content:center}.addtx{display:none}
+body.col #go{width:100%;justify-content:center}}
+
+@media(max-width:620px){main input[type=color],main input[type=range],main input[type=text],main input[type=number],main select,main button{min-height:32px}main input[type=color]{min-width:40px}}
+
 select,input[type=text]{font:13px "JetBrains Mono",monospace;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:var(--r);padding:5px 7px;max-width:100%}
 .qg{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin:14px 0}
 .qc{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);display:flex;gap:10px;padding:10px;min-width:0}
@@ -148,7 +167,7 @@ table.pv mark{background:#ffe27a;color:#10131a;border-radius:2px;padding:0 2px}
 .big{font-size:1.05rem;padding:12px 26px}
 </style>
 <meta name="description" content="Search many PDFs at once, or pull emails, dates, amounts and invoice numbers into a spreadsheet. Free, in your browser. Nothing is uploaded."><link rel="canonical" href="https://ahmedalam96.github.io/trulyfree/tools/pdf-search.html"><meta property="og:title" content="Search and extract from PDFs | TrulyFree"><meta property="og:description" content="Search many PDFs at once, or pull emails, dates, amounts and invoice numbers into a spreadsheet. Free, in your browser. Nothing is uploaded."><meta property="og:type" content="website"><meta property="og:url" content="https://ahmedalam96.github.io/trulyfree/tools/pdf-search.html"><meta name="twitter:card" content="summary">
-<style>#tabs{display:none!important}</style><link rel="icon" href="../icon-192.png"><link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#f2f4f8"><link rel="apple-touch-icon" href="../icon-192.png"><script>if(/[?&]embed=1/.test(location.search))document.documentElement.classList.add("embed")</script>
+<style>#tabs{display:none!important}</style><link rel="icon" type="image/svg+xml" href="../logo.svg"><link rel="icon" type="image/png" href="../icon-192.png"><link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#f2f4f8"><link rel="apple-touch-icon" href="../icon-192.png"><script>if(/[?&]embed=1/.test(location.search))document.documentElement.classList.add("embed")</script>
 </head>
 <body>
 <header class="tbar" style="--h:#d9480f"><div class="in"><a class="brand" href="../index.html"><span class="lm"></span>TrulyFree</a><span class="sl">/</span><h1><span class="ti"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><circle cx="11" cy="14" r="2.5"/><path d="m13 16 2.5 2.5"/></svg></span>Search and extract from PDFs</h1><span class="sp"></span><a class="al" href="../index.html">All tools</a><span class="priv">Runs on your device</span></div></header>
@@ -298,7 +317,7 @@ async function compare(){
   });
   bar(null);msg('');
   var pc=Object.keys(pagesCh).length;
-  var head='<div class="sumr"><div><b>'+addW+'</b>words added</div><div><b>'+delW+'</b>words removed</div><div><b>'+changed+'</b>changed passage'+(changed===1?'':'s')+'</div></div>';
+  var head='<div class="sumr"><div><b>'+addW+'</b>word'+(addW===1?'':'s')+' added</div><div><b>'+delW+'</b>word'+(delW===1?'':'s')+' removed</div><div><b>'+changed+'</b>changed passage'+(changed===1?'':'s')+'</div></div>';
   if(!changed){$('out').innerHTML='<div class="panel"><b>No differences found.</b><div class="note">The text of the two PDFs is the same'+(fur?' (headers, footers and page numbers ignored)':'')+'. Layout, images and fonts are not compared.</div></div>';LAST=null;return}
   $('out').innerHTML=head+'<div class="note" style="margin:0 0 10px"><del style="background:rgba(255,90,90,.28)">Red</del> was in '+esc(a.name)+' and is gone. <ins style="background:rgba(70,200,120,.3);text-decoration:none">Green</ins> is new in '+esc(b.name)+'. Only changed passages are shown, with a line of context. Text is compared, not layout or images.</div><div class="df">'+html+'</div><div class="opt"><button class="g" id="dlr">Download this report (HTML)</button></div>';
   LAST={a:a.name,b:b.name,html:html,addW:addW,delW:delW,changed:changed};

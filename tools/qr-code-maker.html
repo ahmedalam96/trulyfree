@@ -110,6 +110,25 @@ html.embed main{padding-top:14px}
 @media(max-width:640px){.hero{padding:10px 8px 10px 14px;gap:6px}.hero .sub{font-size:.95rem}.hero .art{width:48px}}
 html.embed .hero{display:none!important}
 
+
+/* design C */
+:root{--bg:#f7f8fa;--line:#e3e7ee;--mute:#5b6270}
+.tbar{border-bottom:0!important}
+.tbar .in{height:76px}
+.tbar h1{gap:13px;font-size:1.45rem;line-height:1.15}
+.tbar .ti{width:46px;height:46px;border-radius:13px;background:color-mix(in srgb,var(--h) 12%,#fff);flex:none}
+.tbar .ti svg{width:23px;height:23px;stroke:var(--h)}
+.hero{margin:0 0 14px!important;padding:0!important}
+.hero .art{display:none!important}
+.addbar{background:#fff;border:1.5px dashed #b4bccb;border-radius:18px;padding:18px;margin:0 0 16px}
+.addbtn{border-radius:11px;padding:12px 20px}
+body.col main{max-width:920px;margin:0 auto}
+body.col .tbar .in{max-width:920px;margin:0 auto}
+@media(max-width:620px){.tbar .in{height:68px}.tbar h1{font-size:1.2rem}.tbar .ti{width:40px;height:40px}.addbar{justify-content:center}.addbtn{width:100%;justify-content:center}.addtx{display:none}
+body.col #go{width:100%;justify-content:center}}
+
+@media(max-width:620px){main input[type=color],main input[type=range],main input[type=text],main input[type=number],main select,main button{min-height:32px}main input[type=color]{min-width:40px}}
+
 input[type=text],input[type=url],input[type=email],input[type=tel],input[type=number],select,textarea.f{font:14px Inter,system-ui,sans-serif;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:var(--r);padding:7px 9px;width:100%;max-width:100%}
 textarea.f{height:84px;resize:vertical}
 .lay{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:18px;align-items:start}

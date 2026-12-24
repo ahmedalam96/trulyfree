@@ -44,8 +44,8 @@ mark{border-radius:2px;color:inherit}
 td.d mark{background:var(--delmk)}td.a mark{background:var(--addmk)}
 
 
-input[type=text],input[type=number],input[type=email],input[type=date],select,textarea.in{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:6px 10px}
-input[type=text]:focus,input[type=number]:focus,select:focus,textarea:focus{outline:2px solid var(--acc);outline-offset:1px;border-color:transparent}
+input:not([type]),input[type=text],input[type=number],input[type=email],input[type=date],input[type=datetime-local],select,textarea.in{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:6px 10px}
+input:not([type]):focus,input[type=text]:focus,input[type=number]:focus,input[type=date]:focus,input[type=datetime-local]:focus,select:focus,textarea:focus{outline:2px solid var(--acc);outline-offset:1px;border-color:transparent}
 input[type=range],input[type=checkbox],input[type=radio]{accent-color:var(--btn)}
 .drop{transition:border-color .15s,background .15s,transform .15s}.drop:hover,.drop.on{border-color:var(--mute)!important;background:color-mix(in srgb,var(--ink) 3%,transparent)!important}
 .drop b{font-size:1.05rem}
@@ -110,6 +110,25 @@ html.embed main{padding-top:14px}
 @media(max-width:640px){.hero{padding:10px 8px 10px 14px;gap:6px}.hero .sub{font-size:.95rem}.hero .art{width:48px}}
 html.embed .hero{display:none!important}
 
+
+/* design C */
+:root{--bg:#f7f8fa;--line:#e3e7ee;--mute:#5b6270}
+.tbar{border-bottom:0!important}
+.tbar .in{height:76px}
+.tbar h1{gap:13px;font-size:1.45rem;line-height:1.15}
+.tbar .ti{width:46px;height:46px;border-radius:13px;background:color-mix(in srgb,var(--h) 12%,#fff);flex:none}
+.tbar .ti svg{width:23px;height:23px;stroke:var(--h)}
+.hero{margin:0 0 14px!important;padding:0!important}
+.hero .art{display:none!important}
+.addbar{background:#fff;border:1.5px dashed #b4bccb;border-radius:18px;padding:18px;margin:0 0 16px}
+.addbtn{border-radius:11px;padding:12px 20px}
+body.col main{max-width:920px;margin:0 auto}
+body.col .tbar .in{max-width:920px;margin:0 auto}
+@media(max-width:620px){.tbar .in{height:68px}.tbar h1{font-size:1.2rem}.tbar .ti{width:40px;height:40px}.addbar{justify-content:center}.addbtn{width:100%;justify-content:center}.addtx{display:none}
+body.col #go{width:100%;justify-content:center}}
+
+@media(max-width:620px){main input[type=color],main input[type=range],main input[type=text],main input[type=number],main select,main button{min-height:32px}main input[type=color]{min-width:40px}}
+
 input[type=number],select{font:14px Inter,system-ui,sans-serif;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:var(--r);padding:6px 8px;max-width:100%}
 .lay{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:18px;align-items:start}
 @media(max-width:860px){.lay{grid-template-columns:minmax(0,1fr)}}
@@ -158,7 +177,7 @@ input[type=number],select{font:14px Inter,system-ui,sans-serif;background:var(--
 #tab-img .set input[type=number]{width:100%}
 </style>
 <meta name="description" content="Free background remover, passport photo maker and bulk photo compressor and converter. Runs on your device, so photos are never uploaded."><link rel="canonical" href="https://ahmedalam96.github.io/trulyfree/tools/photo-studio.html"><meta property="og:title" content="Photo Studio | TrulyFree"><meta property="og:description" content="Free background remover, passport photo maker and bulk photo compressor and converter. Runs on your device, so photos are never uploaded."><meta property="og:type" content="website"><meta property="og:url" content="https://ahmedalam96.github.io/trulyfree/tools/photo-studio.html"><meta name="twitter:card" content="summary">
-<link rel="icon" href="../icon-192.png"><link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#f2f4f8"><link rel="apple-touch-icon" href="../icon-192.png"><script>if(/[?&]embed=1/.test(location.search))document.documentElement.classList.add("embed")</script>
+<link rel="icon" type="image/svg+xml" href="../logo.svg"><link rel="icon" type="image/png" href="../icon-192.png"><link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#f2f4f8"><link rel="apple-touch-icon" href="../icon-192.png"><script>if(/[?&]embed=1/.test(location.search))document.documentElement.classList.add("embed")</script>
 </head>
 <body>
 <header class="tbar" style="--h:#0b8f63"><div class="in"><a class="brand" href="../index.html"><span class="lm"></span>TrulyFree</a><span class="sl">/</span><h1><span class="ti"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="12" cy="10" r="2.6"/><path d="M6.5 18c1-2.6 3-3.8 5.5-3.8s4.5 1.2 5.5 3.8"/></svg></span>Photo Studio</h1><span class="sp"></span><a class="al" href="../index.html">All tools</a><span class="priv">Runs on your device</span></div></header>
@@ -545,7 +564,7 @@ function draw(it,s,scale,jpg){
   if(s.crop){if(cw/ch>s.crop){var nw=ch*s.crop;cx=(cw-nw)/2;cw=nw}else{var nh=cw/s.crop;cy=(ch-nh)/2;ch=nh}}
   var sw=s.rot===90||s.rot===270,ow=sw?ch:cw,oh=sw?cw:ch;
   var c=document.createElement('canvas');c.width=Math.max(1,Math.round(ow*scale));c.height=Math.max(1,Math.round(oh*scale));
-  var x=c.getContext('2d',{willReadFrequently:true});
+  var x=c.getContext('2d');
   if(jpg){x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height)}
   x.imageSmoothingQuality='high';
   x.translate(c.width/2,c.height/2);x.rotate(s.rot*Math.PI/180);if(s.flip)x.scale(-1,1);
@@ -576,8 +595,7 @@ async function one(it,s){
       var b0=await enc(c,mime,lo);
       if(b0.size<=s.tg){
         blob=b0;
-        var ls=b0.size,hs=b1.size;
-        for(var i=0;i<5&&blob.size<s.tg*.93;i++){var g=(Math.log(s.tg*.97)-Math.log(ls))/(Math.log(hs)-Math.log(ls)),mid=lo+(hi-lo)*Math.min(.85,Math.max(.15,g)),bm=await enc(c,mime,mid);if(bm.size<=s.tg){blob=bm;lo=mid;ls=bm.size}else{hi=mid;hs=bm.size}}
+        for(var i=0;i<7;i++){var mid=(lo+hi)/2,bm=await enc(c,mime,mid);if(bm.size<=s.tg){blob=bm;lo=mid}else hi=mid}
         break;
       }
       sc*=.85;if(k===11)blob=b0;
@@ -585,23 +603,20 @@ async function one(it,s){
     if(blob.size>s.tg)note.push('Could not reach the target size');else if(sc<1)note.push('Scaled down to fit the size target');
   }
   var ext=blob.type==='image/png'?'png':blob.type==='image/webp'?'webp':'jpg';
-  return{out:blob,w:c.width,h:c.height,ext:ext,note:note};
+  if(it.url)URL.revokeObjectURL(it.url);
+  it.out=blob;it.url=URL.createObjectURL(blob);it.w=c.width;it.h=c.height;it.ext=ext;it.note=note;
 }
-function put(it,o){if(it.url)URL.revokeObjectURL(it.url);it.out=o.out;it.url=URL.createObjectURL(o.out);it.w=o.w;it.h=o.h;it.ext=o.ext;it.note=o.note}
-function stale(){run++;items.forEach(function(it){it.out=null;it.err=''});show()}
-function busy(){return items.some(function(it){return!it.out&&!it.err})}
 async function go(){
   var id=++run,s=S();$('msg').textContent='';
   for(var i=0;i<items.length;i++){
     if(id!==run)return;
-    var it=items[i];if(it.out)continue;
-    try{var o=await one(it,s);if(id!==run)return;put(it,o)}catch(e){if(id!==run)return;it.err=e.message||'Failed'}
+    try{await one(items[i],s)}catch(e){items[i].err=e.message||'Failed'}
     show();
   }
   show();
 }
 function show(){
-  var to=0,tn=0,w=busy();$('dl').disabled=$('topdf').disabled=w;
+  var to=0,tn=0;
   $('res').innerHTML=items.map(function(it,i){
     if(!it.out)return'<div class="it"><div class="in">'+esc(it.name)+'<span class="sv">'+(it.err?esc(it.err):'Working…')+'</span></div></div>';
     to+=it.orig;tn+=it.out.size;
@@ -612,7 +627,7 @@ function show(){
     if(it.out.size>it.orig)b+='<span class="w">Larger than the original</span>';
     return'<div class="it"><div class="im"><img src="'+it.url+'" alt=""></div><div class="in"><div class="nm">'+esc(it.name+'.'+it.ext)+'</div><div class="sv">'+it.w+' × '+it.h+' px</div><div class="sv">'+kb(it.orig)+' → '+kb(it.out.size)+' ('+(pct>0?'−'+pct+'%':'+'+(-pct)+'%')+')</div><div class="bd">'+b+'</div></div><button class="g" onclick="im_one1('+i+')">Download</button></div>';
   }).join('');
-  $('tot').textContent=w?'Working on '+(items.length>1?'your photos':'your photo')+'…':items.length&&to?'Total: '+kb(to)+' → '+kb(tn)+' ('+(tn>to?Math.round(100*(tn/to-1))+'% larger'+($('fmt').offsetParent?'. Try JPG or WebP to shrink it':'')+')':Math.round(100*(1-tn/to))+'% smaller)'):'';
+  $('tot').textContent=items.length&&to?'Total: '+kb(to)+' → '+kb(tn)+' ('+Math.round(100*(1-tn/to))+'% smaller)':'';
 }
 function save(blob,name){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove()}
 function one1(i){var it=items[i];if(it&&it.out)save(it.out,it.name+'-edited.'+it.ext)}
@@ -642,7 +657,7 @@ var dz=$('dz');
 ['dragenter','dragover'].forEach(function(e){dz.addEventListener(e,function(ev){ev.preventDefault();dz.classList.add('on')})});
 ['dragleave','drop'].forEach(function(e){dz.addEventListener(e,function(ev){ev.preventDefault();dz.classList.remove('on')})});
 dz.addEventListener('drop',function(ev){add(ev.dataTransfer.files)});
-function later(){$('qv').textContent=$('q').value;clearTimeout(timer);stale();timer=setTimeout(go,300)}
+function later(){$('qv').textContent=$('q').value;clearTimeout(timer);timer=setTimeout(go,300)}
 ['fmt','q','mode','n','tg','crop','rot','flip'].forEach(function(i){$(i).oninput=$(i).onchange=later});
 var P={web:{fmt:'keep',q:80,mode:'long',n:1600,tg:'',crop:'0'},email:{fmt:'keep',q:75,mode:'long',n:1200,tg:'',crop:'0'},form:{fmt:'jpeg',q:85,mode:'long',n:1600,tg:200,crop:'0'},square:{fmt:'jpeg',q:85,mode:'long',n:1080,tg:'',crop:'1'}};
 [].forEach.call(document.querySelectorAll('#tab-img [data-p]'),function(b){b.onclick=function(){var p=P[b.getAttribute('data-p')];Object.keys(p).forEach(function(k){$(k).value=p[k]});later()}});
