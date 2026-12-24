@@ -13,20 +13,30 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--fb);-webkit-font-smoothing:antialiased}
 a{color:inherit}main{max-width:1180px;margin:0 auto;padding:0 clamp(18px,3vw,48px) 40px}
 .hero{padding:clamp(28px,5vw,64px) 0 28px}
+.fdrop{position:relative;display:grid;grid-template-columns:auto 1fr;grid-template-areas:"st tx" "st ch" "st ac";column-gap:clamp(20px,4vw,44px);row-gap:12px;align-items:center;padding:clamp(22px,3.4vw,38px);border:2px dashed #aab3c5;border-radius:24px;background:#fff;cursor:pointer;transition:background .15s,border-color .15s;overflow:hidden}
+.fdrop:hover{border-color:var(--ink)}.fdrop.on{background:#eef2ff;border-color:var(--acc);border-style:solid}
+.fdrop .stack{grid-area:st;position:relative;width:176px;height:150px;flex:none}
+.fdrop .stack i{position:absolute;width:84px;height:106px;border-radius:12px;display:grid;place-items:end start;padding:0 0 10px 10px;font:800 .8rem var(--fh);color:#fff;letter-spacing:.01em;box-shadow:0 8px 20px rgba(16,19,26,.18);transition:transform .25s cubic-bezier(.3,1.4,.5,1)}
+.fdrop .stack i:before{content:"";position:absolute;right:0;top:0;border-style:solid;border-width:0 20px 20px 0;border-color:transparent #fff transparent rgba(255,255,255,.45);border-radius:0 12px 0 0}
+.fdrop .stack i:nth-child(1){background:#2447f5;left:0;top:34px;transform:rotate(-9deg)}
+.fdrop .stack i:nth-child(2){background:#0b8f63;left:46px;top:16px;transform:rotate(-1deg);z-index:1}
+.fdrop .stack i:nth-child(3){background:#d9480f;left:92px;top:30px;transform:rotate(11deg);z-index:2}
+.fdrop:hover .stack i:nth-child(1),.fdrop.on .stack i:nth-child(1){transform:rotate(-20deg) translateX(-8px)}
+.fdrop:hover .stack i:nth-child(2),.fdrop.on .stack i:nth-child(2){transform:translateY(-8px)}
+.fdrop:hover .stack i:nth-child(3),.fdrop.on .stack i:nth-child(3){transform:rotate(19deg) translateX(8px)}
+.fdrop .tx{grid-area:tx}.fdrop .tx b{display:block;font:800 clamp(1.7rem,3.4vw,2.5rem)/1.05 var(--fh);letter-spacing:-.035em}
+.fdrop .tx span{display:block;color:var(--mute);margin-top:6px;font-size:1.05rem}
+.fdrop .chips{grid-area:ch;display:flex;flex-wrap:wrap;gap:6px}.fdrop .chips em{font:600 .8rem var(--fb);font-style:normal;padding:3px 10px;border-radius:7px;background:var(--bg);border:1px solid var(--line);color:var(--ink)}
+.fdrop .acts{grid-area:ac;display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:4px}
+.fdrop .fbtn{background:var(--ink);color:#fff;border-radius:12px;padding:13px 24px;font:700 1rem var(--fb);white-space:nowrap}.fdrop:hover .fbtn{background:var(--acc)}
+.fdrop .pbtn{display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--ink);border:1.5px solid var(--line);border-radius:12px;padding:12px 18px;font:700 1rem var(--fb);cursor:pointer}.fdrop .pbtn:hover{border-color:var(--ink)}.fdrop .pbtn kbd{font:600 .72rem var(--fb);border:1px solid var(--line);border-radius:5px;padding:1px 6px;color:var(--mute);background:var(--bg)}
+.fdrop .safe{margin-left:auto;display:flex;align-items:center;gap:8px;font:600 .88rem var(--fb);color:var(--mute)}.fdrop .safe:before{content:"";width:9px;height:9px;border-radius:50%;background:#16a34a;box-shadow:0 0 0 4px #dcfce7}
+.fdrop input{display:none}.ptoast{font:600 .88rem var(--fb);color:var(--mute)}
 h1{font:800 clamp(2.5rem,6vw,4.6rem)/.98 var(--fh);letter-spacing:-.04em;margin:0 0 16px;max-width:15ch}
 .lede{font-size:1.15rem;color:var(--mute);max-width:52ch;margin:0 0 26px}
-.fdrop{display:flex;align-items:center;gap:clamp(16px,3vw,32px);padding:clamp(22px,3.4vw,40px);border:2.5px dashed var(--ink);border-radius:22px;background:#fff;cursor:pointer;transition:background .15s,border-color .15s,transform .15s}
-.fdrop:hover,.fdrop.on{background:#eef2ff;border-color:var(--acc)}.fdrop.on{transform:scale(1.005)}
-.fdrop .fi{width:76px;height:96px;border-radius:10px;background:var(--ink);position:relative;flex:none;transform:rotate(-5deg)}
-.fdrop .fi:before{content:"";position:absolute;right:0;top:0;border-style:solid;border-width:0 24px 24px 0;border-color:transparent var(--bg) transparent transparent}
-.fdrop .fi:after{content:"";position:absolute;left:14px;right:14px;top:44px;height:4px;border-radius:2px;background:#fff;box-shadow:0 12px #fff,0 24px #fff}
-.fdrop b{display:block;font:700 clamp(1.4rem,2.6vw,2rem)/1.15 var(--fh);letter-spacing:-.025em}
-.fdrop span.s{display:block;color:var(--mute);margin-top:4px}
-.fdrop .fbtn{margin-left:auto;background:var(--ink);color:#fff;border-radius:12px;padding:14px 24px;font-weight:700;white-space:nowrap}
-.fdrop:hover .fbtn{background:var(--acc)}
-.fdrop input{display:none}
 .match{margin:16px 0 0;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 22px}
 .match .mh{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.match h3{margin:0;font:700 1.25rem var(--fh)}.match .fn{color:var(--mute);font-size:.9rem;margin:2px 0 8px;word-break:break-all}
+.mrow[hidden]{display:none}
 .mrow{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
 .mrow h4{margin:0;font-size:1rem;font-weight:650}.mrow p{margin:0;color:var(--mute);font-size:.9rem}.mnone{padding:10px 0;color:var(--mute);border-top:1px solid var(--line)}
 .ic{width:44px;height:44px;border-radius:12px;background:var(--h);display:grid;place-items:center}.ic svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
@@ -50,7 +60,7 @@ a.soon{display:flex;align-items:center;gap:14px;padding:18px;border:2px dashed v
 .feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px;padding:40px 0 10px;border-top:1px solid var(--line);margin-top:44px}.feat h3{margin:0 0 6px;font:700 1.15rem var(--fh)}.feat p{margin:0;color:var(--mute)}
 footer{border-top:1px solid var(--line);padding:22px 0;color:var(--mute);font-size:.9rem;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;max-width:1180px;margin:0 auto;padding-left:clamp(18px,3vw,48px);padding-right:clamp(18px,3vw,48px)}
 .ov{position:fixed;inset:0;z-index:50;background:rgba(16,19,26,.72);display:none;place-items:center;padding:24px}.ov.on{display:grid}.ov div{background:#fff;border:3px dashed var(--acc);border-radius:22px;padding:52px 64px;text-align:center;font:700 1.5rem var(--fh)}.ov small{display:block;margin-top:6px;color:var(--mute);font:400 .95rem var(--fb)}
-@media(max-width:700px){.fdrop{flex-direction:column;align-items:flex-start}.fdrop .fi{display:none}.fdrop .fbtn{margin:6px 0 0}.mrow{grid-template-columns:44px 1fr}.mrow .btn{grid-column:1/-1}}
+@media(max-width:700px){.fdrop{grid-template-columns:1fr;grid-template-areas:"st" "tx" "ch" "ac";justify-items:start}.fdrop .stack{width:176px;height:150px;transform:scale(.72);transform-origin:left top;margin-bottom:-40px}.fdrop .safe{margin-left:0;width:100%}.fdrop .pbtn kbd{display:none}.mrow{grid-template-columns:44px 1fr}.mrow .btn{grid-column:1/-1}}
 
 .grp{margin:0 0 22px}.grp h3{margin:0 0 10px;font:700 .85rem var(--fb);color:var(--mute);letter-spacing:.01em}
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
@@ -83,11 +93,11 @@ a.tile{align-items:center;padding:12px 14px}.tile small{margin:0}
 <section class="hero">
 <h1>Drop a file. See what you can do with it.</h1>
 <p class="lede">Free tools for PDFs, photos, spreadsheets and paperwork. No ads, no sign-up, no limits. Your files never leave this device.</p>
-<label class="fdrop" id="fdrop"><input type="file" id="ff" multiple><span class="fi"></span><span><b>Drop a file here</b><span class="s">PDF, image, Excel, CSV or Word. We'll show the tools that open it.</span></span><span class="fbtn">Choose a file</span></label>
+<label class="fdrop" id="fdrop"><input type="file" id="ff" multiple><span class="stack" aria-hidden="true"><i>PDF</i><i>JPG</i><i>XLS</i></span><span class="tx"><b>Drop it here</b><span>Shrink it, convert it, sign it, clean it up. Drop a file and see what's possible.</span></span><span class="chips" aria-label="Works with"><em>PDF</em><em>Photo</em><em>HEIC</em><em>Excel</em><em>CSV</em><em>Word</em><em>Video</em><em>Audio</em><em>ZIP</em></span><span class="acts"><span class="fbtn">Choose a file</span><button type="button" class="pbtn" id="pbtn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="3" width="8" height="4" rx="1"/><path d="M16 5h2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2"/></svg>Paste <kbd>Ctrl V</kbd></button><span class="ptoast" id="ptoast"></span><span class="safe">Nothing leaves this device</span></span></label>
 <div class="match" id="match" hidden></div>
 </section>
 <section class="sec" id="tools">
-<div class="hq"><input type="search" id="hq" placeholder="Search all 184 tools" aria-label="Search tools" autocomplete="off"></div>
+<div class="hq"><input type="search" id="hq" placeholder="Search all 184 tools" aria-label="Search tools" autocomplete="off" readonly></div>
 <div id="vhome">
 <div id="mine" class="mine" hidden><span class="ml">Your tools</span><div id="minel"></div></div>
 <div class="hd"><h2>Common tasks</h2></div>
@@ -132,26 +142,36 @@ function route(){var h=decodeURIComponent(location.hash.slice(1)),none=$('none')
  if(h.indexOf('c=')===0&&CN[h.slice(2)]){var c=CN[h.slice(2)],ids=ofCat(c[0]);view('list');nav(c[0]);$('vt').textContent=c[1];$('vs').textContent=ids.length+' tools';var vc=$('vc');vc.className='cards';fill(vc,ids,true);return}
  if(h==='all'||h==='tools'){view('list');nav('all');$('vt').textContent='All tools';$('vs').textContent=T.length+' tools, by category';var vc=$('vc');vc.className='';vc.innerHTML='';GROUPS.forEach(function(g){g[1].forEach(function(id){var c=CN[id],ids=ofCat(id);var hh=document.createElement('h3');hh.className='gh';hh.id='g-'+id;hh.innerHTML=esc(c[1])+' <span>'+ids.length+'</span>';var d=document.createElement('div');d.className='cards';fill(d,ids,false);vc.appendChild(hh);vc.appendChild(d)})});return}
  view('home')}
-$('hq').addEventListener('input',function(){q=this.value.trim().toLowerCase();route();if(q)$('tools').scrollIntoView({block:'start'})});
+$('hq').addEventListener('click',function(){if(window.TFPalette)TFPalette.open()});$('hq').addEventListener('keydown',function(e){if(e.key!=='Tab'&&window.TFPalette){e.preventDefault();TFPalette.open()}});
 window.addEventListener('hashchange',function(){if(q){q='';$('hq').value=''}route();if(location.hash)$('tools').scrollIntoView({block:'start'})});
 (function(){var ids=[].filter.call(pool.querySelectorAll('a.card[data-pop]'),function(){return 1}).map(function(c){return c.dataset.id});route();if(location.hash&&!$('vhome').hidden===false)setTimeout(function(){$('tools').scrollIntoView()},50)})();
 /* file suggestions */
+var OV={"data-compare": "Spot what changed between two sheets, or profile one", "data-doctor": "Find duplicates, blanks, typos and bad dates before they bite", "pdf": "Edit, sign, merge, split or compress it in one place", "pdf-converter": "Turn it into Excel, Word, text or images", "pdf-insights": "Compare two versions or search across PDFs", "pdf-toolkit": "Fill, sign, merge, split, compress or redact it", "photo-studio": "Cut out the background, make an ID photo, resize or compress", "ocr-scan-to-text": "Pull the text out so you can copy and search it", "pdf-merge": "Combine it with other PDFs into one file", "pdf-split": "Pull out the pages you need", "pdf-compress": "Shrink it to fit an email or upload limit", "pdf-organize": "Rotate, delete or reorder pages", "pdf-sign": "Add your signature in seconds", "pdf-fill": "Type into the form and save it filled in", "pdf-redact": "Black out private details for good", "pdf-protect": "Lock it with a password", "pdf-unlock": "Remove the password so you can edit it", "pdf-watermark": "Stamp it DRAFT, CONFIDENTIAL or your logo", "pdf-page-numbers": "Add page numbers", "images-to-pdf": "Turn it into a PDF to send or upload", "pdf-to-excel": "Get its tables into a spreadsheet", "pdf-to-word": "Make it editable in Word", "pdf-to-text": "Copy out all the text", "pdf-to-images": "Save each page as a picture", "pdf-compare": "See exactly what changed between two versions", "pdf-search": "Find a word across many PDFs at once", "remove-background": "Cut out the background, keep the subject", "passport-photo": "Make a passport or ID photo at the right size", "compress-image": "Shrink it to fit a form or email, like under 200 KB", "resize-image": "Set the exact size you need", "convert-image": "Switch between JPG, PNG and WebP", "crop-image-batch": "Crop a whole batch to one ratio", "crop-image": "Trim it to the part that matters", "rotate-image": "Fix a sideways photo", "remove-exif": "Strip the hidden location and camera info before sharing", "csv-to-excel": "Open it in Excel with proper columns", "excel-to-csv": "Save each sheet as a CSV", "merge-spreadsheets": "Stack it with other files into one", "split-spreadsheet": "Cut it into smaller files that open", "excel-to-json": "Get it as JSON for an app or API", "json-to-excel": "Get it as a spreadsheet", "csv-delimiter-converter": "Fix commas, semicolons and tabs", "excel-format-converter": "Switch between XLSX, XLS and CSV", "json-to-csv": "Flatten it into a table", "csv-to-json": "Turn the rows into JSON", "base64": "Encode or decode it", "hash-generator": "Get its checksum (SHA-256, MD5)", "social-image-maker": "Use it as the background for a thumbnail or post", "document-scanner": "Straighten it into a clean scan", "compress-video": "Shrink it for WhatsApp or email", "video-to-mp3": "Pull the audio out as an MP3", "video-to-gif": "Turn a clip into a GIF", "trim-video": "Cut off the start and end", "audio-converter": "Convert it to MP3, WAV or M4A", "audio-cutter": "Cut a clip with fade in and out", "video-to-vertical": "Make it 9:16 for Reels, Shorts and TikTok", "remove-audio-from-video": "Mute it", "video-speed-changer": "Speed it up or slow it down", "merge-videos": "Join it with other clips", "audio-joiner": "Join it with other tracks", "heic-to-jpg": "Make an iPhone photo open anywhere", "blur-image": "Hide faces, plates or private details", "watermark-image": "Stamp your name or logo on it", "meme-maker": "Add top and bottom text", "photo-collage-maker": "Put it in a collage", "zip-maker": "Pack it into a ZIP", "unzip-files": "Open it and grab what is inside", "bulk-file-renamer": "Rename it and the rest in one go", "subtitle-converter": "Convert SRT to VTT and back", "subtitle-timing-shifter": "Fix subtitles that run early or late", "favicon-generator": "Make favicons for your website", "extract-emails": "Pull out every email address", "extract-urls": "Pull out every link", "extract-phone-numbers": "Pull out every phone number", "extract-numbers": "Pull out every number", "extract-dates": "Pull out every date", "extract-hashtags": "Pull out every hashtag", "extract-ip-addresses": "Pull out every IP address", "extract-prices": "Pull out every price and amount"};
+var IMGOV={'pdf':'Turn it into a PDF, or pull the text out','pdf-toolkit':'Turn it into a PDF page','ocr-scan-to-text':'Pull the text out so you can copy and search it'};
 function size(b){return b>1048576?(b/1048576).toFixed(1)+' MB':Math.max(1,Math.round(b/1024))+' KB'}
 function matches(f){
  var ext=(f.name.split('.').pop()||'').toLowerCase(),mime=(f.type||'').split('/')[0]+'/*',out=[];
  T.forEach(function(t){for(var i=0;i<t.accepts.length;i++){var a=t.accepts[i];if(a.exts.indexOf(ext)>=0||(f.type&&a.exts.indexOf(mime)>=0)){out.push({t:t,a:a});break}}});
- return out}
+ var PRI=['compress-image','remove-background','passport-photo','heic-to-jpg','pdf-compress','pdf-merge','pdf-to-word','pdf-sign','data-doctor','compress-video','video-to-mp3','resize-image','convert-image','csv-to-excel'];
+ out.forEach(function(o,i){o.i=i;o.p=PRI.indexOf(o.t.id);if(o.p<0)o.p=99});out.sort(function(a,b){return a.p-b.p||a.i-b.i});return out}
 function stash(f){return new Promise(function(res){try{var r=indexedDB.open('tf-handoff',1);r.onupgradeneeded=function(){r.result.createObjectStore('f')};r.onerror=function(){res(false)};r.onsuccess=function(){var db=r.result,tx=db.transaction('f','readwrite');tx.objectStore('f').put(f,'file');tx.oncomplete=function(){db.close();res(true)};tx.onerror=function(){res(false)}}}catch(e){res(false)}})}
 var cur=null;
 function show(files){
  if(!files||!files.length)return;var f=files[0];cur=f;var m=matches(f),box=$('match'),h='';
- h+='<div class="mh"><div><h3>'+(m.length?'Tools that can open this file':'No tool for this file yet')+'</h3><p class="fn">'+esc(f.name)+', '+size(f.size)+(files.length>1?'. You dropped '+files.length+' files, so this is the first one.':'')+'</p></div><button class="btn g s" type="button" id="mclear" style="cursor:pointer;background:transparent">Clear</button></div>';
- m.forEach(function(x,i){var t=x.t;h+='<div class="mrow" style="--h:'+t.color+'"><div class="ic"><svg viewBox="0 0 24 24">'+(document.querySelector('a.card[data-id="'+t.id+'"] .ic svg')||{innerHTML:''}).innerHTML+'</svg></div><div><h4>'+esc(t.name)+'</h4><p>'+esc(x.a.text)+'</p></div><button type="button" class="btn '+(i?'g':'p')+' s" data-o="'+t.id+'" style="cursor:pointer">Open with this file</button></div>'});
+ h+='<div class="mh"><div><h3>'+(m.length?'Here is what you can do with this file':'Nothing for this file type yet')+'</h3><p class="fn">'+esc(f.name)+', '+size(f.size)+(files.length>1?'. You dropped '+files.length+' files, so this is the first one.':'')+'</p></div><button class="btn g s" type="button" id="mclear" style="cursor:pointer;background:transparent">Clear</button></div>';
+ m.forEach(function(x,i){var t=x.t;h+='<div class="mrow'+(i>=6?' xtra':'')+'"'+(i>=6?' hidden':'')+' style="--h:'+t.color+'"><div class="ic"><svg viewBox="0 0 24 24">'+(document.querySelector('a.card[data-id="'+t.id+'"] .ic svg')||{innerHTML:''}).innerHTML+'</svg></div><div><h4>'+esc(t.name)+'</h4><p>'+esc(((x.a.exts.indexOf('png')>=0&&IMGOV[t.id])||OV[t.id])||x.a.text)+'</p></div><button type="button" class="btn '+(i?'g':'p')+' s" data-o="'+t.id+'" style="cursor:pointer">Do this</button></div>'});
+ if(m.length>6)h+='<button type="button" class="btn g s" id="mmore" style="cursor:pointer;margin-top:12px">Show all '+m.length+'</button>';
  if(!m.length)h+='<p class="mnone">We have nothing that opens <b>.'+esc((f.name.split('.').pop()||'').toLowerCase())+'</b> files yet. <a href="'+window.TF_ISSUES+'" target="_blank" rel="noopener">Suggest a tool</a> or search the list below.</p>';
- box.innerHTML=h;box.hidden=false;box.scrollIntoView({behavior:'smooth',block:'center'});
+ box.innerHTML=h;box.hidden=false;box.scrollIntoView({behavior:'smooth',block:'start'});var mm=$('mmore');if(mm)mm.onclick=function(){[].forEach.call(box.querySelectorAll('.xtra'),function(r){r.hidden=false});mm.remove()};
  $('mclear').onclick=function(){box.hidden=true;cur=null;$('ff').value=''};
  [].forEach.call(box.querySelectorAll('[data-o]'),function(b){b.onclick=function(){b.disabled=true;b.textContent='Opening…';stash(cur).then(function(ok){location.href='tools/'+b.dataset.o+'.html'+(ok?'?from=drop':'')})}})}
 $('fdrop').addEventListener('dragover',function(e){e.preventDefault();this.classList.add('on')});$('fdrop').addEventListener('dragleave',function(){this.classList.remove('on')});$('ff').addEventListener('change',function(){show(this.files)});
+
+function pasteFiles(fl){fl=[].filter.call(fl||[],function(f){return f&&f.size});if(fl.length){show(fl);return true}return false}
+addEventListener('paste',function(e){var t=e.target&&e.target.tagName;if(t==='INPUT'||t==='TEXTAREA')return;if(pasteFiles(e.clipboardData&&e.clipboardData.files))e.preventDefault()});
+$('pbtn').addEventListener('click',function(e){e.preventDefault();e.stopPropagation();var m=$('ptoast'),hint='Press Ctrl+V to paste a copied file or screenshot.';
+ if(!(navigator.clipboard&&navigator.clipboard.read)){m.textContent=hint;return}
+ navigator.clipboard.read().then(function(items){var ps=[];items.forEach(function(it){it.types.forEach(function(ty){if(/^image\//.test(ty))ps.push(it.getType(ty).then(function(b){return new File([b],'pasted-image.'+(ty.split('/')[1]||'png').replace('jpeg','jpg'),{type:ty})}))})});return Promise.all(ps)}).then(function(fl){if(fl.length){m.textContent='';show(fl)}else m.textContent='Nothing to paste. Copy an image first, or press Ctrl+V to paste a file.'}).catch(function(){m.textContent=hint})});
 var ov=$('ov'),dc=0;
 function hasFiles(e){return e.dataTransfer&&[].indexOf.call(e.dataTransfer.types||[],'Files')>=0}
 addEventListener('dragenter',function(e){if(!hasFiles(e))return;dc++;ov.classList.add('on')});
