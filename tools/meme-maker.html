@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Meme maker | TrulyFree</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>/*tokens*/
+:root{--bg:#f2f4f8;--panel:#ffffff;--soft:#e9edf3;--ink:#10131a;--mute:#454d5e;--line:#d5dbe5;--acc:#2447f5;--brand:#2447f5;--btn:#10131a;--btn2:#10131a;--btnink:#ffffff;--r:10px;--shadow:0 1px 2px rgba(16,19,26,.06);--delbg:#fde7e4;--addbg:#dff4e8;--delmk:#f5b5ad;--addmk:#9fdcbb;--fh:"Bricolage Grotesque","Instrument Sans",system-ui,sans-serif;--fb:"Instrument Sans",Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+
+html{scroll-padding-top:72px}
+*,*:before,*:after{box-sizing:inherit}
+body{margin:0;background-color:var(--bg);color:var(--ink);font:16px/1.55 var(--fb);-webkit-font-smoothing:antialiased}
+main{max-width:none;margin:0;padding:20px clamp(16px,2.2vw,40px) 48px}
+h1{font-family:var(--fh);font-weight:700;font-size:clamp(2rem,4.5vw,2.7rem);line-height:1.06;margin:14px 0 12px;letter-spacing:-.045em}
+.lede{color:var(--mute);max-width:62ch;margin:0 0 16px}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;align-items:center}
+.opts label{display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--panel);padding:5px 10px;border-radius:var(--r);font-size:.9rem;cursor:pointer}
+.opts select{font:inherit;background:transparent;color:var(--ink);border:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);min-width:0}
+.bh{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 12px;border-bottom:1px solid var(--line);font-weight:600}
+.bh small{color:var(--mute);font-weight:400;margin-left:8px}
+textarea{font:13px/1.5 "JetBrains Mono",ui-monospace,monospace;display:block;margin:0;padding:12px;border:0;background:transparent;color:var(--ink);resize:vertical;width:100%;white-space:pre;overflow:auto}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+button{font:inherit;font-weight:500;font-size:.92rem;border:1px solid var(--btn);background:var(--btn);color:var(--btnink);border-radius:8px;padding:8px 14px;cursor:pointer}
+button:hover:not(:disabled){background:var(--brand);border-color:var(--brand);color:#fff}
+button.g{background:var(--panel);color:var(--ink);border-color:var(--line);box-shadow:none}button.g:hover:not(:disabled){opacity:1;background:var(--bg);color:var(--ink);border-color:var(--mute)}
+button[aria-pressed=true]{background:var(--btn);border-color:var(--btn);color:var(--btnink)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0;align-items:center}
+.sum{margin:8px 0 10px;color:var(--mute)}.sum b{color:var(--ink)}
+.msg{color:#c4281c;min-height:1.2em}
+.tw{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:var(--r)}
+table{border-collapse:collapse;width:100%;font:12.5px/1.45 "JetBrains Mono",ui-monospace,monospace}
+td,th{text-align:left}
+th{font-family:Inter,sans-serif;color:var(--mute);padding:6px 10px;border-bottom:1px solid var(--line)}
+td.ln{color:var(--mute);text-align:right;user-select:none}
+td.c{white-space:pre-wrap;word-break:break-word;width:50%}
+td.d{background:var(--delbg)}td.a{background:var(--addbg)}td.e{background:transparent}
+mark{border-radius:2px;color:inherit}
+td.d mark{background:var(--delmk)}td.a mark{background:var(--addmk)}
+
+
+input:not([type]),input[type=text],input[type=number],input[type=email],input[type=date],input[type=datetime-local],select,textarea.in{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:6px 10px}
+input:not([type]):focus,input[type=text]:focus,input[type=number]:focus,input[type=date]:focus,input[type=datetime-local]:focus,select:focus,textarea:focus{outline:2px solid var(--acc);outline-offset:1px;border-color:transparent}
+input[type=range],input[type=checkbox],input[type=radio]{accent-color:var(--btn)}
+.drop{transition:border-color .15s,background .15s,transform .15s}.drop:hover,.drop.on{border-color:var(--mute)!important;background:color-mix(in srgb,var(--ink) 3%,transparent)!important}
+.drop b{font-size:1.05rem}
+.chip,.ml span{border-radius:8px!important}
+.bt-back{margin:0 0 10px}
+.bt-back a{display:inline-flex;align-items:center;gap:10px;padding:0;border:0;background:none;color:var(--ink)!important;font-weight:600;font-size:1.02rem;letter-spacing:-.02em;text-decoration:none!important}
+.bt-back .lm{width:24px;height:24px;border-radius:7px;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 512 512%22%3E%3Crect width=%22512%22 height=%22512%22 rx=%22116%22 fill=%22%232447f5%22/%3E%3Cpath d=%22M256 96c-88 0-160 72-160 160s72 160 160 160 160-72 160-160%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%2258%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M196 258l46 48 84-98%22 fill=%22none%22 stroke=%22%23ffc531%22 stroke-width=%2246%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E") center/cover no-repeat;display:inline-block}.bt-back 
+.bt-back a:hover{opacity:.75}
+
+input,select,textarea{box-sizing:border-box!important;max-width:100%}
+select{font-family:var(--fb)!important;font-size:.92rem;appearance:none;-webkit-appearance:none;padding-right:30px!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 11px center;cursor:pointer}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 11px center!important}
+input[type=file]{width:100%;font-size:.82rem}
+input[type=color]{width:46px;height:34px;padding:2px!important;border-radius:var(--r);border:1px solid var(--line);background:var(--panel);cursor:pointer}
+input[type=color]::-webkit-color-swatch-wrapper{padding:2px}input[type=color]::-webkit-color-swatch{border:0;border-radius:2px}
+input[type=file]{font:inherit;font-size:.9rem;color:var(--mute);max-width:100%}
+input[type=file]::file-selector-button{font:inherit;font-weight:500;font-size:.88rem;margin-right:10px;padding:6px 12px;border-radius:var(--r);border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+input[type=file]::file-selector-button:hover{border-color:var(--ink)}
+input[type=range]{height:4px}
+label{color:var(--mute)}
+details>summary{cursor:pointer}
+::placeholder{color:color-mix(in srgb,var(--mute) 70%,transparent)}
+.chips .chip,.chip{background:var(--panel);border:1px solid var(--line)}
+.ex,.sg,.box,.tw{border-radius:var(--r)}
+.drop{color:var(--ink)}
+[hidden]{display:none!important}
+
+/*toolbar*/
+.tbar{margin:0!important;width:100%;border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:5}
+.tbar .in{width:100%;box-sizing:border-box;max-width:none;margin:0;padding:0 clamp(16px,2.2vw,40px);height:60px;display:flex;align-items:center;gap:12px}
+.tbar .brand,.tbar .sl,.tbar .al{display:none}
+.tbar h1{margin:0;display:flex;align-items:center;gap:11px;font-family:var(--fh);font-size:1.18rem;font-weight:700;letter-spacing:-.025em;line-height:1}
+.tbar .ti{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;background:var(--h)}
+.tbar .ti svg{width:17px;height:17px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tbar .sp{flex:1}
+.tbar .priv{display:flex;align-items:center;gap:7px;color:var(--mute);font-size:.84rem}
+.tbar .priv:before{content:"";width:7px;height:7px;border-radius:50%;background:#0b8f63}
+.sub{color:var(--mute);margin:4px 0 16px;max-width:70ch;font-size:.97rem}
+@media(max-width:620px){.tbar .priv{display:none}.tbar .in{gap:10px}}
+@media print{.tbar{display:none!important}}
+.drop:hover,.drop.on,.drop.over{border-color:var(--h)}
+.addbar{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;margin:2px 0 18px}
+.addbtn{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#fff;border:0;border-radius:9px;padding:10px 18px;font:600 .95rem var(--fb);cursor:pointer;box-shadow:none}
+.addbtn:hover{background:var(--h,#2447f5);color:#fff}
+.addbtn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.addtx{color:var(--mute);font-size:.92rem}.addfmt{color:var(--mute);font-size:.82rem;border:1px solid var(--line);border-radius:6px;padding:2px 8px}
+.addsp{flex:1}.addlnk{background:none;border:0;color:var(--ink);text-decoration:underline;font:inherit;font-size:.92rem;padding:4px;cursor:pointer;box-shadow:none}
+.addmsg{flex-basis:100%;color:#c4281c;font-size:.9rem;margin:0}.addmsg:empty{display:none}
+.dropov{position:fixed;inset:0;z-index:50;background:rgba(16,19,26,.72);display:flex;align-items:center;justify-content:center;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .12s}
+.dropov.on{opacity:1;visibility:visible}
+.dropov div{border:2px solid var(--h,#2447f5);border-radius:16px;padding:44px 56px;text-align:center;background:#fff;max-width:min(560px,86vw)}
+.dropov b{display:block;font-size:1.4rem;font-family:var(--fh);color:var(--ink);margin-bottom:6px}.dropov span{color:var(--mute);font-size:.95rem}
+@media(hover:none){.addtx{display:none}}
+@media(prefers-reduced-motion:reduce){.dropov{transition:none}}
+
+html.embed .tbar,html.embed .addbar,html.embed .sub{display:none!important}
+html.embed main{padding-top:14px}
+
+.hero{display:flex;align-items:center;gap:18px;justify-content:space-between;margin:0 0 14px;padding:4px 4px 4px 2px;border:0;border-radius:0;background:none}
+.hero .sub{margin:0;font-size:1rem;color:var(--muted,#5b6472);max-width:56ch;line-height:1.5;font-weight:400}
+.hero .art{flex:0 0 auto;width:60px;line-height:0;opacity:.7}.hero .art svg{width:100%;height:auto;display:block}
+@media(max-width:640px){.hero{padding:10px 8px 10px 14px;gap:6px}.hero .sub{font-size:.95rem}.hero .art{width:48px}}
+html.embed .hero{display:none!important}
+
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media(max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}}
+.pn{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;min-width:0}
+.pn>h2,.lb{font:700 .95rem var(--fb);margin:0 0 8px;display:block;color:var(--ink)}
+textarea.t{width:100%;min-height:240px;font:.9rem/1.5 "JetBrains Mono",ui-monospace,monospace;resize:vertical;padding:12px!important}
+textarea.s{min-height:120px}
+.row{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:12px 0 0}
+.row label{display:flex;align-items:center;gap:7px;color:var(--ink)}
+.row input[type=number],.row input[type=text],.row input[type=date],.row input[type=datetime-local]{width:auto}
+#op{width:100%;min-width:0}
+select{max-width:100%}.row label{max-width:100%}
+.grow{flex:1;min-width:120px}
+.row label.grow{display:flex;align-items:center;min-width:0;white-space:nowrap}.row input.grow{min-width:0;width:100%}
+.out{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;font:.9rem/1.55 "JetBrains Mono",ui-monospace,monospace;white-space:pre-wrap;word-break:break-word;min-height:60px}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0}
+.kv>div{background:var(--bg);border-radius:10px;padding:12px 14px}.kv b{display:block;font:800 1.55rem/1.1 var(--fh);letter-spacing:-.02em}.kv span{color:var(--mute);font-size:.86rem}
+.tbl{width:100%;border-collapse:collapse;font-size:.92rem}.tbl th,.tbl td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}.tbl th{background:var(--bg);font-weight:650}.tbl td.n,.tbl th.n{text-align:right;font-variant-numeric:tabular-nums}
+.tbl tr:last-child td{border-bottom:0}
+.sc{overflow:auto;border:1px solid var(--line);border-radius:10px;max-height:420px}
+ins{background:var(--addbg);text-decoration:none;border-radius:3px}del{background:var(--delbg);border-radius:3px}
+mark{background:#ffe27a;color:var(--ink);border-radius:3px}
+.err{color:#c4281c}.ok{color:#0b7a55}
+.big{font:800 clamp(1.8rem,4vw,2.6rem)/1.1 var(--fh);letter-spacing:-.03em}
+.seg2{display:flex;flex-wrap:wrap;gap:8px}.seg2 button{padding:8px 14px}
+.seg2 button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+button.g{background:#fff;color:var(--ink);border:1px solid var(--line)}button.g:hover:not(:disabled){background:#fff;color:var(--ink);border-color:var(--ink)}
+.sw{width:56px;height:56px;border-radius:12px;border:1px solid var(--line)}
+</style>
+<meta name="description" content="Make a meme from your own picture: big white text with a black outline on top and bottom. No watermark. Free, runs in your browser. Nothing is uploaded."><link rel="canonical" href="https://ahmedalam96.github.io/trulyfree/tools/meme-maker.html"><meta property="og:title" content="Meme maker | TrulyFree"><meta property="og:description" content="Make a meme from your own picture: big white text with a black outline on top and bottom. No watermark. Free, runs in your browser. Nothing is uploaded."><meta property="og:type" content="website"><meta property="og:url" content="https://ahmedalam96.github.io/trulyfree/tools/meme-maker.html"><meta name="twitter:card" content="summary">
+<link rel="icon" type="image/svg+xml" href="../logo.svg"><link rel="icon" type="image/png" href="../icon-192.png"><link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#f2f4f8"><link rel="apple-touch-icon" href="../icon-192.png"><script>if(/[?&]embed=1/.test(location.search))document.documentElement.classList.add("embed")</script>
+</head>
+<body>
+<header class="tbar" style="--h:#7b3fe4"><div class="in"><a class="brand" href="../index.html"><span class="lm"></span>TrulyFree</a><span class="sl">/</span><h1><span class="ti"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M6 8h12M7 16h10"/></svg></span>Meme maker</h1><span class="sp"></span><a class="al" href="../index.html">All tools</a><span class="priv">Runs on your device</span></div></header>
+<style>:root{--h:#7b3fe4;--brand:#7b3fe4;--acc:#7b3fe4}</style><main>
+<section class="hero" style="--h:#7b3fe4"><p class="sub">Add a picture, type your text and download the meme.</p><div class="art"><svg viewBox="0 0 250 150" role="img" aria-hidden="true" focusable="false"><ellipse cx="125" cy="140" rx="92" ry="7" fill="#7b3fe4" fill-opacity=".1"/><circle cx="26" cy="34" r="5" fill="#7b3fe4" fill-opacity="0.35"/><circle cx="222" cy="41" r="3" fill="#7b3fe4" fill-opacity="0.5"/><circle cx="37" cy="123" r="4" fill="#7b3fe4" fill-opacity="0.25"/><circle cx="218" cy="129" r="6" fill="#7b3fe4" fill-opacity="0.2"/><path d="M214 20v10M209 25h10" stroke="#7b3fe4" stroke-opacity=".5" stroke-width="2.5" stroke-linecap="round"/><rect x="58" y="20" width="118" height="122" rx="10" fill="#fff" stroke="#7b3fe4" stroke-opacity=".35"/><rect x="72" y="36" width="50" height="9" rx="4" fill="#7b3fe4" fill-opacity=".45"/><path d="M72 62h86M72 76h86M72 90h60" stroke="#7b3fe4" stroke-opacity=".25" stroke-width="5" stroke-linecap="round"/><rect x="72" y="106" width="34" height="14" rx="7" fill="#7b3fe4" fill-opacity=".2"/><path d="M180 102l22-22 8 8-22 22-12 4z" fill="#7b3fe4" fill-opacity=".5"/><g transform="translate(180 96) rotate(6) scale(1)"><circle r="34" fill="#7b3fe4"/><circle r="34" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3" transform="scale(.86)"/><g fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" transform="translate(-19.2 -19.2) scale(1.6)"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M6 8h12M7 16h10"/></g></g></svg></div></section><div class="addbar" id="addbar"><button type="button" class="addbtn" id="addbtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add file</button><span class="addtx">or drop a file anywhere on this page</span><span class="addfmt">A picture (JPG, PNG, WebP)</span><span class="addsp"></span><p class="addmsg" id="addmsg" role="status" aria-live="polite"></p></div><div class="dropov" id="dropov" aria-hidden="true"><div><b>Drop to add your file</b><span>A picture (JPG, PNG, WebP). It stays on this device.</span></div></div><style>#fl{display:none!important}</style>
+
+<style>.fi{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}.fi .fn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}.fi .fs{color:var(--mut);font-size:.9em;white-space:nowrap}.fi button,.fi a.dl{padding:6px 10px}a.dl{border-radius:10px;background:var(--ink);color:#fff;font-weight:700;text-decoration:none;font-size:.92em}.sl{display:grid;grid-template-columns:104px 1fr;gap:10px;align-items:center;margin:4px 0}.sl input{width:100%;min-width:0}.cv{width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#fff;touch-action:none;display:block}@media(max-width:560px){.fi{flex-wrap:wrap}.fi .fn{flex-basis:100%}}</style><input type="file" id="fl" accept="image/*,.heic,.heif"><div id="empty" class="pn" style="text-align:center;padding:28px 16px"><b>Add a picture for your meme</b><p style="color:var(--mut);margin:6px 0 0">Use the Add file button above, or drop a picture anywhere on this page. Or start from a plain background.</p></div><div class="row" id="bl" style="justify-content:center;margin-top:10px"><button type="button" id="blank" class="g">Start with a plain background</button></div><div class="cols" id="opts" style="display:none;align-items:start"><div class="pn"><label class="lb" for="t1">Top text</label><input id="t1" value="WHEN THE CODE WORKS" style="width:100%"><label class="lb" for="t2" style="margin-top:10px">Bottom text</label><input id="t2" value="AND YOU DON'T KNOW WHY" style="width:100%">
+<div class="sl"><span>Text size</span><input type="range" id="fs" min="6" max="20" value="11"></div><div class="sl"><span>Outline</span><input type="range" id="ow" min="0" max="20" value="8"></div><div class="row"><label>Text color <input type="color" id="tc" value="#ffffff"></label><label>Outline <input type="color" id="oc" value="#000000"></label><label><input type="checkbox" id="up" checked> Capitals</label></div><div class="row"><label>Save as <select id="fm"><option value="image/png">PNG</option><option value="image/jpeg">JPG</option></select></label><button type="button" id="go">Download meme</button><span id="msg" role="status"></span></div></div>
+<div class="pn" style="position:sticky;top:10px"><canvas id="cv" class="cv" width="800" height="600"></canvas></div></div>
+</main>
+<script>
+var $=function(i){return document.getElementById(i)};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function copyText(t,b){var done=function(){if(b){var o=b.textContent;b.textContent='Copied';setTimeout(function(){b.textContent=o},1200)}};try{navigator.clipboard.writeText(t).then(done,fb)}catch(e){fb()}function fb(){var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity=0;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove();done()}}
+function dlText(name,t,mime){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:mime||'text/plain'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)}
+function val(i){var e=$(i);return e.value!==undefined&&e.tagName!=='DIV'?e.value:e.textContent}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-copy]');if(b){copyText(val(b.dataset.copy),b);return}b=e.target.closest('[data-dl]');if(b){var p=b.dataset.dl.split('|');dlText(p[1],val(p[0]),p[2])}});
+function bind(ids,fn){ids.split(',').forEach(function(i){var e=$(i);if(!e)return;e.addEventListener('input',fn);e.addEventListener('change',fn)})}
+function readText(inp,cb){var f=inp.files&&inp.files[0];if(!f)return;var r=new FileReader();r.onload=function(){cb(String(r.result),f)};r.readAsText(f)}
+function pad(n,w){n=String(n);while(n.length<(w||2))n='0'+n;return n}
+</script>
+<script>function loadScript(u){return new Promise(function(ok,no){var s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=function(){no(new Error('Could not load a helper. Check your connection and reload.'))};document.head.appendChild(s)})}
+function say(t,k){$('msg').className=k||'';$('msg').textContent=t||''}
+function sz(b){return b>1048576?(b/1048576).toFixed(1)+' MB':Math.max(1,Math.round(b/1024))+' KB'}
+function dlBlob(b,n){var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;document.body.appendChild(a);a.click();setTimeout(function(){a.remove();URL.revokeObjectURL(a.href)},4000)}
+function baseName(n){return n.replace(/\.[^.]+$/,'')}
+async function loadImg(f){if(window.createImageBitmap&&!/\.(heic|heif)$/i.test(f.name)){try{return await createImageBitmap(f)}catch(e){}}return await new Promise(function(ok,no){var i=new Image();i.onload=function(){ok(i)};i.onerror=function(){no(new Error('Could not read '+f.name+'. HEIC photos: use the HEIC to JPG tool first.'))};i.src=URL.createObjectURL(f)})}
+function iw(i){return i.naturalWidth||i.width}function ih(i){return i.naturalHeight||i.height}
+function toBlob(c,t,q){return new Promise(function(ok){c.toBlob(ok,t,q)})}
+var IM=null,W=800,H=600;
+function start(im,w,h){IM=im;W=w;H=h;$('empty').style.display='none';$('bl').style.display='none';$('opts').style.display='';draw()}
+$('fl').onchange=async function(){var f=this.files[0];this.value='';if(!f)return;try{var im=await loadImg(f),s=Math.min(1,1600/Math.max(iw(im),ih(im)));start(im,Math.round(iw(im)*s),Math.round(ih(im)*s))}catch(e){say(e.message,'err')}};
+$('blank').onclick=function(){start(null,900,900)};
+function wrap(c,t,mw){var w=t.split(/\s+/).filter(Boolean),out=[],l='';w.forEach(function(x){var tt=l?l+' '+x:x;if(c.measureText(tt).width>mw&&l){out.push(l);l=x}else l=tt});if(l)out.push(l);return out}
+function text(c,t,top){if(!t.trim())return;var fs=H*$('fs').value/100*(Math.max(W,H)===W?1:1),up=$('up').checked;if(up)t=t.toUpperCase();fs=Math.min(fs,W*.2);var mw=W*.94,L;while(true){c.font='900 '+fs+'px Impact,"Arial Black",Haettenschweiler,sans-serif';L=wrap(c,t,mw);if(L.length<=4||fs<12)break;fs*=.9}c.textAlign='center';c.textBaseline='top';c.lineJoin='round';var lh=fs*1.05,y=top?H*.025:H-H*.025-L.length*lh;L.forEach(function(l,i){var yy=y+i*lh;if($('ow').value>0){c.strokeStyle=$('oc').value;c.lineWidth=fs*$('ow').value/100*2;c.strokeText(l,W/2,yy)}c.fillStyle=$('tc').value;c.fillText(l,W/2,yy)})}
+function paint(c){if(IM)c.drawImage(IM,0,0,W,H);else{c.fillStyle='#2447f5';c.fillRect(0,0,W,H)}text(c,$('t1').value,true);text(c,$('t2').value,false)}
+function draw(){var cv=$('cv');cv.width=W;cv.height=H;paint(cv.getContext('2d'))}
+['t1','t2','fs','ow','tc','oc','up'].forEach(function(i){$(i).oninput=draw;$(i).onchange=draw});
+$('go').onclick=async function(){var t=$('fm').value;dlBlob(await toBlob($('cv'),t,.92),'meme.'+(t==='image/png'?'png':'jpg'));say('Saved.','ok')};</script>
+<script src="../tools.js"></script><script src="../shell.js"></script><script>if('serviceWorker'in navigator&&/^https?:/.test(location.protocol))addEventListener('load',function(){navigator.serviceWorker.register('../sw.js').catch(function(){})})</script>
+<script>(function(){if(!/[?&]from=drop\b/.test(location.search))return;var A=[{"exts":["jpg","jpeg","png","webp","gif","bmp","heic","heif","avif"],"input":"#fl","text":"Make a meme"}];
+function get(cb){try{var r=indexedDB.open('tf-handoff',1);r.onupgradeneeded=function(){r.result.createObjectStore('f')};r.onerror=function(){cb(null)};r.onsuccess=function(){var db=r.result,tx=db.transaction('f','readwrite'),s=tx.objectStore('f'),g=s.get('file');g.onsuccess=function(){var f=g.result;s.delete('file');tx.oncomplete=function(){db.close();cb(f)}};g.onerror=function(){cb(null)}}}catch(e){cb(null)}}
+function pick(f){var ext=(f.name.split('.').pop()||'').toLowerCase(),mime=(f.type||'').split('/')[0]+'/*';for(var i=0;i<A.length;i++){if(A[i].exts.indexOf(ext)>=0||(f.type&&A[i].exts.indexOf(mime)>=0))return A[i].input}return A[0]&&A[0].input}
+function go(){get(function(f){if(!f)return;var el=document.querySelector(pick(f));if(!el)return;try{var dt=new DataTransfer();dt.items.add(f);el.files=dt.files;el.dispatchEvent(new Event('change',{bubbles:true}))}catch(e){}try{history.replaceState(null,'',location.pathname)}catch(e){}})}
+if(document.readyState==='complete')go();else addEventListener('load',go)}());</script>
+<script>(function(){var C={"inputs":["#fl"],"multi":false,"hint":"A picture (JPG, PNG, WebP)"},A=[{"exts":["jpg","jpeg","png","webp","gif","bmp","heic","heif","avif"],"input":"#fl","text":"Make a meme"}];var bar=document.getElementById('addbar'),ov=document.getElementById('dropov'),msg=document.getElementById('addmsg'),btn=document.getElementById('addbtn');if(!bar)return;
+function $(s){return document.querySelector(s)}
+function vis(){var o=[];C.inputs.forEach(function(s){var e=$(s);if(e&&!(e.parentElement&&e.parentElement.closest('[hidden]')))o.push(e)});return o}
+function ok(f){var ext=(f.name.split('.').pop()||'').toLowerCase(),m=(f.type||'').split('/')[0]+'/*';return A.some(function(a){return a.exts.indexOf('*')>=0||a.exts.indexOf(ext)>=0||(f.type&&a.exts.indexOf(m)>=0)})}
+function setf(el,fs){try{var dt=new DataTransfer();for(var i=0;i<fs.length;i++)dt.items.add(fs[i]);el.files=dt.files;el.dispatchEvent(new Event('change',{bubbles:true}))}catch(e){}}
+function say(t){msg.textContent=t||''}
+function slotsLeft(){return C.filled?C.inputs.filter(function(s,i){return!$(C.filled[i])}):C.inputs}
+function route(fs){say('');fs=[].slice.call(fs);if(!fs.length)return;var good=fs.filter(ok);if(!good.length){say('That file type is not supported here. This tool takes '+C.hint+'.');return}if(good.length<fs.length)say('Skipped '+(fs.length-good.length)+' file'+(fs.length-good.length>1?'s':'')+' this tool cannot open.');
+ if(C.filled){var left=slotsLeft();if(!left.length)left=C.inputs.slice();if(good.length>=2){setf($(C.inputs[0]),[good[0]]);setf($(C.inputs[1]),[good[1]])}else setf($(left[0]),[good[0]]);return}
+ var v=vis();if(!v.length)return;setf(v[0],C.multi?good:[good[0]])}
+btn.addEventListener('click',function(){say('');if(C.filled){var l=slotsLeft();var e=$(l.length?l[0]:C.inputs[0]);e.value='';e.click();return}var v=vis();if(v.length){v[0].value='';v[0].click()}});
+if(C.sample){var sb=document.getElementById('addsamp');if(sb)sb.addEventListener('click',function(){var e=$(C.sample);if(e)e.click()})}
+var n=0;function has(e){var t=e.dataTransfer&&e.dataTransfer.types;return t&&[].indexOf.call(t,'Files')>=0}
+addEventListener('dragenter',function(e){if(!has(e))return;e.preventDefault();n++;ov.classList.add('on')},true);
+addEventListener('dragover',function(e){if(!has(e))return;e.preventDefault();e.stopPropagation();try{e.dataTransfer.dropEffect='copy'}catch(x){}ov.classList.add('on')},true);
+addEventListener('dragleave',function(e){if(!has(e))return;n=Math.max(0,n-1);if(!n||e.relatedTarget===null)ov.classList.remove('on')},true);
+addEventListener('drop',function(e){if(!has(e))return;e.preventDefault();e.stopPropagation();n=0;ov.classList.remove('on');route(e.dataTransfer.files)},true);
+addEventListener('dragend',function(){n=0;ov.classList.remove('on')},true);
+document.addEventListener('change',function(e){var t=e.target;if(C.inputs.some(function(s){return $(s)===t})&&t.files&&t.files.length){btn.lastChild.nodeValue=C.multi?'Add more files':(C.filled?'Add file':'Replace file')}},true)
+}());</script>
+</body>
+</html>
