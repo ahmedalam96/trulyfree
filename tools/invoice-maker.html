@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Invoice Maker | TrulyFree</title>
+<title>Invoice maker | TrulyFree</title>
 <link rel="stylesheet" href="../fonts/fonts.css">
 <script src="../lib/jspdf.umd.min.js"></script>
 <style>/*tokens*/
-:root{--bg:#000;--panel:#0a0a0a;--ink:#fff;--mute:#b8b8b8;--line:#242424;--acc:#ffb224;--brand:#ffb224;--btn:#fff;--btn2:#fff;--btnink:#000;--r:10px;--shadow:none;--delbg:#2a1412;--addbg:#10261a;--delmk:#7a2f2a;--addmk:#25704a;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{--bg:#f2f4f8;--panel:#ffffff;--soft:#e9edf3;--ink:#10131a;--mute:#454d5e;--line:#d5dbe5;--acc:#2447f5;--brand:#2447f5;--btn:#10131a;--btn2:#10131a;--btnink:#ffffff;--r:10px;--shadow:0 1px 2px rgba(16,19,26,.06);--delbg:#fde7e4;--addbg:#dff4e8;--delmk:#f5b5ad;--addmk:#9fdcbb;--fh:"Bricolage Grotesque","Instrument Sans",system-ui,sans-serif;--fb:"Instrument Sans",Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 
 html{scroll-padding-top:72px}
 *,*:before,*:after{box-sizing:inherit}
-body{margin:0;background-color:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+body{margin:0;background-color:var(--bg);color:var(--ink);font:16px/1.55 var(--fb);-webkit-font-smoothing:antialiased}
 main{max-width:none;margin:0;padding:20px clamp(16px,2.2vw,40px) 48px}
-h1{font-family:Inter,system-ui,sans-serif;font-weight:700;font-size:clamp(2rem,4.5vw,2.7rem);line-height:1.06;margin:14px 0 12px;letter-spacing:-.045em}
+h1{font-family:var(--fh);font-weight:700;font-size:clamp(2rem,4.5vw,2.7rem);line-height:1.06;margin:14px 0 12px;letter-spacing:-.045em}
 .lede{color:var(--mute);max-width:62ch;margin:0 0 16px}
 .opts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;align-items:center}
 .opts label{display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--panel);padding:5px 10px;border-radius:var(--r);font-size:.9rem;cursor:pointer}
@@ -26,13 +26,13 @@ h1{font-family:Inter,system-ui,sans-serif;font-weight:700;font-size:clamp(2rem,4
 textarea{font:13px/1.5 "JetBrains Mono",ui-monospace,monospace;display:block;margin:0;padding:12px;border:0;background:transparent;color:var(--ink);resize:vertical;width:100%;white-space:pre;overflow:auto}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 button{font:inherit;font-weight:500;font-size:.92rem;border:1px solid var(--btn);background:var(--btn);color:var(--btnink);border-radius:8px;padding:8px 14px;cursor:pointer}
-button:hover:not(:disabled){background:var(--brand);border-color:var(--brand);color:#000}
+button:hover:not(:disabled){background:var(--brand);border-color:var(--brand);color:#fff}
 button.g{background:var(--panel);color:var(--ink);border-color:var(--line);box-shadow:none}button.g:hover:not(:disabled){opacity:1;background:var(--bg);color:var(--ink);border-color:var(--mute)}
 button[aria-pressed=true]{background:var(--btn);border-color:var(--btn);color:var(--btnink)}
 button:disabled{opacity:.45;cursor:not-allowed}
 .bar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0;align-items:center}
 .sum{margin:8px 0 10px;color:var(--mute)}.sum b{color:var(--ink)}
-.msg{color:#ff6b6b;min-height:1.2em}
+.msg{color:#c4281c;min-height:1.2em}
 .tw{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:var(--r)}
 table{border-collapse:collapse;width:100%;font:12.5px/1.45 "JetBrains Mono",ui-monospace,monospace}
 td,th{text-align:left}
@@ -56,7 +56,7 @@ input[type=range],input[type=checkbox],input[type=radio]{accent-color:var(--btn)
 .bt-back a:hover{opacity:.75}
 
 input,select,textarea{box-sizing:border-box!important;max-width:100%}
-select{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif!important;font-size:.92rem;appearance:none;-webkit-appearance:none;padding-right:30px!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 11px center;cursor:pointer}
+select{font-family:var(--fb)!important;font-size:.92rem;appearance:none;-webkit-appearance:none;padding-right:30px!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 11px center;cursor:pointer}
 select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 11px center!important}
 input[type=file]{width:100%;font-size:.82rem}
 input[type=color]{width:46px;height:34px;padding:2px!important;border-radius:var(--r);border:1px solid var(--line);background:var(--panel);cursor:pointer}
@@ -75,290 +75,469 @@ details>summary{cursor:pointer}
 
 /*toolbar*/
 .tbar{margin:0!important;width:100%;border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:5}
-.tbar .in{width:100%;box-sizing:border-box;max-width:none;margin:0;padding:0 clamp(16px,2.2vw,40px);height:56px;display:flex;align-items:center;gap:12px}
-.tbar .brand{display:flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none;font-weight:700;letter-spacing:-.025em;font-size:.98rem}
-.tbar .lm{width:24px;height:24px;border-radius:7px;background:#ffb224;display:inline-block;position:relative}
-.tbar .lm:after{content:"";position:absolute;left:6px;top:7px;width:12px;height:10px;background:linear-gradient(#000,#000) 0 0/12px 2px no-repeat,linear-gradient(#000,#000) 0 4px/12px 2px no-repeat,linear-gradient(#000,#000) 0 8px/8px 2px no-repeat}
-.tbar .sl{color:var(--line);font-size:1.3rem;font-weight:300}
-.tbar h1{margin:0;display:flex;align-items:center;gap:10px;font-size:1rem;font-weight:650;letter-spacing:-.02em;line-height:1}
-.tbar .ti{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:color-mix(in srgb,var(--h) 16%,#000)}
-.tbar .ti svg{width:16px;height:16px;stroke:var(--h);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.tbar .in{width:100%;box-sizing:border-box;max-width:none;margin:0;padding:0 clamp(16px,2.2vw,40px);height:60px;display:flex;align-items:center;gap:12px}
+.tbar .brand,.tbar .sl,.tbar .al{display:none}
+.tbar h1{margin:0;display:flex;align-items:center;gap:11px;font-family:var(--fh);font-size:1.18rem;font-weight:700;letter-spacing:-.025em;line-height:1}
+.tbar .ti{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;background:var(--h)}
+.tbar .ti svg{width:17px;height:17px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .tbar .sp{flex:1}
-.tbar .al{color:var(--mute);text-decoration:none;font-size:.88rem}.tbar .al:hover{color:var(--ink)}
-.tbar .priv{display:flex;align-items:center;gap:7px;color:var(--mute);font-size:.84rem;padding-left:14px;border-left:1px solid var(--line)}
-.tbar .priv:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--h)}
+.tbar .priv{display:flex;align-items:center;gap:7px;color:var(--mute);font-size:.84rem}
+.tbar .priv:before{content:"";width:7px;height:7px;border-radius:50%;background:#0b8f63}
 .sub{color:var(--mute);margin:4px 0 16px;max-width:70ch;font-size:.97rem}
-@media(max-width:620px){.tbar .priv,.tbar .al,.tbar .sl{display:none}.tbar .in{gap:10px}}
+@media(max-width:620px){.tbar .priv{display:none}.tbar .in{gap:10px}}
 @media print{.tbar{display:none!important}}
 .drop:hover,.drop.on,.drop.over{border-color:var(--h)}
 .addbar{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;margin:2px 0 18px}
-.addbtn{display:inline-flex;align-items:center;gap:8px;background:#fff;color:#000;border:0;border-radius:8px;padding:10px 18px;font:600 .95rem Inter,system-ui,sans-serif;cursor:pointer;box-shadow:none}
-.addbtn:hover{background:var(--h,#ffb224)}
+.addbtn{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#fff;border:0;border-radius:9px;padding:10px 18px;font:600 .95rem var(--fb);cursor:pointer;box-shadow:none}
+.addbtn:hover{background:var(--h,#2447f5);color:#fff}
 .addbtn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
 .addtx{color:var(--mute);font-size:.92rem}.addfmt{color:var(--mute);font-size:.82rem;border:1px solid var(--line);border-radius:6px;padding:2px 8px}
 .addsp{flex:1}.addlnk{background:none;border:0;color:var(--ink);text-decoration:underline;font:inherit;font-size:.92rem;padding:4px;cursor:pointer;box-shadow:none}
-.addmsg{flex-basis:100%;color:#ff8a8a;font-size:.9rem;margin:0}.addmsg:empty{display:none}
-.dropov{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.86);display:flex;align-items:center;justify-content:center;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .12s}
+.addmsg{flex-basis:100%;color:#c4281c;font-size:.9rem;margin:0}.addmsg:empty{display:none}
+.dropov{position:fixed;inset:0;z-index:50;background:rgba(16,19,26,.72);display:flex;align-items:center;justify-content:center;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .12s}
 .dropov.on{opacity:1;visibility:visible}
-.dropov div{border:2px solid var(--h,#ffb224);border-radius:16px;padding:44px 56px;text-align:center;background:#0a0700;max-width:min(560px,86vw)}
-.dropov b{display:block;font-size:1.4rem;color:var(--h,#ffb224);margin-bottom:6px}.dropov span{color:var(--mute);font-size:.95rem}
+.dropov div{border:2px solid var(--h,#2447f5);border-radius:16px;padding:44px 56px;text-align:center;background:#fff;max-width:min(560px,86vw)}
+.dropov b{display:block;font-size:1.4rem;font-family:var(--fh);color:var(--ink);margin-bottom:6px}.dropov span{color:var(--mute);font-size:.95rem}
 @media(hover:none){.addtx{display:none}}
 @media(prefers-reduced-motion:reduce){.dropov{transition:none}}
 
 html.embed .tbar,html.embed .addbar,html.embed .sub{display:none!important}
 html.embed main{padding-top:14px}
 
-input[type=text],input[type=number],input[type=date],input[type=email],select,textarea.f{font:14px Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:6px 8px;width:100%;max-width:100%}
-textarea.f{height:64px;white-space:pre-wrap;resize:vertical}
-.lay{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:18px;align-items:start}
-@media(max-width:900px){.lay{grid-template-columns:minmax(0,1fr)}}
-.fs{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:12px;margin-bottom:12px}
-.fs h2{font-size:1rem;margin:0 0 8px}
-.fr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:8px}
-.fr.one{grid-template-columns:minmax(0,1fr)}
-.fr>*{min-width:0}
-@media(max-width:560px){.fr{grid-template-columns:minmax(0,1fr)}}
-.fs label{display:flex;flex-direction:column;gap:3px;font-size:.82rem;color:var(--mute)}
-.it{display:grid;grid-template-columns:minmax(0,1fr) 62px 100px auto;gap:6px;align-items:start;margin-bottom:8px}
-.it textarea.f{height:42px}
-.it button{padding:4px 9px}
-.pvw{position:sticky;top:68px;min-width:0}
-@media(max-width:900px){.pvw{position:static}}
-.paper{background:#fff;color:#14181f;border:1px solid var(--line);border-radius:4px;padding:28px 26px;box-shadow:0 2px 14px rgba(0,0,0,.12);font-size:13px;line-height:1.45;overflow:hidden}
-.paper,.paper *{font-family:Helvetica,Arial,"Liberation Sans",sans-serif!important;font-variant-numeric:tabular-nums;letter-spacing:normal}
-.paper h3{font-weight:700;text-transform:uppercase}
-.paper th{font-size:12px;font-weight:700}
-.paper .hd{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.paper .logo{max-width:150px;max-height:66px;display:block;margin-bottom:6px}
-.paper h3{margin:0;font-size:26px;letter-spacing:.01em;text-align:right;color:var(--ac)}
-.paper .mut{color:#5b6572;white-space:pre-line}
-.paper .mt{display:grid;grid-template-columns:auto auto;gap:2px 14px;justify-content:end;margin-top:6px;text-align:right}
-.paper .bt{margin:20px 0 12px}
-.paper table{width:100%;border-collapse:collapse;font:inherit}
-.paper th{background:var(--ac);color:#fff;padding:6px 8px;text-align:left;font-weight:600}
-.paper td{padding:6px 8px;border-bottom:1px solid #e5e7eb;vertical-align:top;white-space:pre-wrap}
-.paper .r{text-align:right;white-space:nowrap}
-.paper .tt{margin:12px 0 0 auto;width:min(300px,100%)}
-.paper .tt div{display:flex;justify-content:space-between;padding:2px 0}
-.paper .tt .g{font-weight:700;font-size:15px;border-top:2px solid var(--ac);margin-top:4px;padding-top:6px}
-.paper .tt .b{font-weight:700;background:#f3f4f6;padding:6px 8px;margin-top:4px}
-.paper .nt{margin-top:18px;white-space:pre-wrap}
-.paper .nt b{display:block}
-.warn{color:#b35900;font-size:.9rem;margin:6px 0}
-@media all{.warn{color:#ffc857}}
-.noprint-note{color:var(--mute);font-size:.88rem}
-@media print{
-  @page{margin:12mm}
-  body{background:#fff}
-  .noprint{display:none!important}
-  main{padding:0;max-width:none}
-  .lay{display:block}
-  .pvw{position:static}
-  .paper{border:0;box-shadow:none;padding:0;border-radius:0}
-  .paper th{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .paper .tt .b{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-}
+.hero{display:flex;align-items:center;gap:18px;justify-content:space-between;margin:0 0 14px;padding:4px 4px 4px 2px;border:0;border-radius:0;background:none}
+.hero .sub{margin:0;font-size:1rem;color:var(--muted,#5b6472);max-width:56ch;line-height:1.5;font-weight:400}
+.hero .art{flex:0 0 auto;width:96px;line-height:0;opacity:.85}.hero .art svg{width:100%;height:auto;display:block}
+@media(max-width:640px){.hero{padding:10px 8px 10px 14px;gap:6px}.hero .sub{font-size:.95rem}.hero .art{width:64px}}
+html.embed .hero{display:none!important}
+
+select,input[type=text],input[type=number],input[type=date],input[type=month],textarea{font:14px "Inter",system-ui,sans-serif;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:var(--r);padding:8px 10px;width:100%;box-sizing:border-box}
+textarea{min-height:84px;resize:vertical;line-height:1.45}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--acc);outline-offset:1px}
+.cats{margin:6px 0 4px}
+.cats h3{margin:20px 0 8px;font-size:1rem}
+.dg{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.dc{text-align:left;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;box-shadow:none;display:block;width:100%}
+.dc b{display:block;font-size:.98rem}
+.dc span{display:block;color:var(--mute);font-size:.84rem;margin-top:3px;line-height:1.35;font-weight:400}
+.dc:hover{border-color:var(--acc)}
+.top{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:10px 0 14px}
+.top h2{margin:0;font-size:1.25rem}
+.wrap{display:grid;grid-template-columns:minmax(300px,420px) 1fr;gap:22px;align-items:start}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}}
+.form{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
+.form h4{margin:18px 0 8px;font-size:.92rem;color:var(--mute);font-weight:600}
+.form h4:first-child{margin-top:2px}
+.fld{margin:0 0 11px}
+.fld label.l{display:block;font-size:.85rem;margin-bottom:4px}
+.fld .h{color:var(--mute);font-size:.78rem;margin-top:3px}
+.fld.ck label{display:flex;gap:8px;align-items:center}
+.fld.ck input{width:auto}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lst{border:1px solid var(--line);border-radius:var(--r);padding:8px}
+.lr{display:grid;gap:6px;margin-bottom:6px;align-items:center}
+.lr input{padding:6px 8px;font-size:13px}
+.lr button{padding:4px 9px;box-shadow:none;background:var(--panel);color:var(--ink);border:1px solid var(--line)}
+.pwrap{position:sticky;top:70px}
+.paper{background:#fff;color:#111;border-radius:3px;padding:44px 48px;box-shadow:0 2px 18px rgba(0,0,0,.45);font-size:13.5px;line-height:1.55;min-height:520px;max-height:calc(100vh - 150px);overflow:auto;word-wrap:break-word}
+.paper h1{font-size:1.5em;text-align:center;margin:0 0 6px;letter-spacing:.02em;color:var(--ac,#111);font-weight:700}
+.paper .meta{text-align:center;color:#555;margin:0 0 14px;font-size:.92em}
+.paper .ch{font-weight:700;margin:14px 0 2px;color:#111}
+.paper p{margin:0 0 8px;white-space:pre-wrap;color:#111}
+.paper table,.paper td,.paper th{font-family:inherit}.paper table{border-collapse:collapse;width:100%;margin:8px 0 12px;font-size:.95em}
+.paper th,.paper td{border:1px solid #bbb;padding:5px 8px;vertical-align:top;color:#111}
+.paper th{background:var(--acbg,#eee);color:var(--ac,#111);text-align:left}
+.paper td.r,.paper th.r{text-align:right}
+.paper tr.tot td{font-weight:700;background:#f6f6f6}
+.paper .sig{display:flex;gap:40px;margin-top:34px}
+.paper .sig div{flex:1;border-top:1px solid #111;padding-top:4px;font-size:.92em}
+.paper .sig small{display:block;color:#555}
+.paper img.lg{max-height:52px;max-width:200px;display:block;margin-bottom:12px}
+.paper .blank{background:#fff3c4}
+.acts{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 10px}
+.acts .big{padding:10px 20px}
+.note{color:var(--mute);font-size:.84rem}
+.opts{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin:0 0 10px}
+.opts label{display:flex;gap:6px;align-items:center;font-size:.88rem}
+.opts select{width:auto;padding:5px 8px}
+#view{display:none}
+@font-face{font-family:"DM-Caladea";src:url(../fonts/doc/Caladea-Regular.ttf)}@font-face{font-family:"DM-Caladea";font-weight:700;src:url(../fonts/doc/Caladea-Bold.ttf)}
+@font-face{font-family:"DM-Carlito";src:url(../fonts/doc/Carlito-Regular.ttf)}@font-face{font-family:"DM-Carlito";font-weight:700;src:url(../fonts/doc/Carlito-Bold.ttf)}
+@font-face{font-family:"DM-Crimson";src:url(../fonts/doc/CrimsonText-Regular.ttf)}@font-face{font-family:"DM-Crimson";font-weight:700;src:url(../fonts/doc/CrimsonText-Bold.ttf)}
+@font-face{font-family:"DM-Cardo";src:url(../fonts/doc/Cardo-Regular.ttf)}@font-face{font-family:"DM-Cardo";font-weight:700;src:url(../fonts/doc/Cardo-Bold.ttf)}
+@font-face{font-family:"DM-Fira";src:url(../fonts/doc/FiraSans-Regular.ttf)}@font-face{font-family:"DM-Fira";font-weight:700;src:url(../fonts/doc/FiraSans-Bold.ttf)}
+.paper.times{font-family:"Times New Roman",Times,serif}.paper.helv{font-family:Arial,Helvetica,sans-serif}.paper.cour{font-family:"Courier New",Courier,monospace;font-size:12.5px}
+.paper.caladea{font-family:"DM-Caladea",serif}.paper.carlito{font-family:"DM-Carlito",sans-serif;font-size:14.5px}.paper.crimson{font-family:"DM-Crimson",serif;font-size:15px}.paper.cardo{font-family:"DM-Cardo",serif}.paper.fira{font-family:"DM-Fira",sans-serif;font-size:13px}
+@media print{body *{visibility:hidden!important}.paper,.paper *{visibility:visible!important}.paper{position:absolute;left:0;top:0;width:100%;box-shadow:none;max-height:none;overflow:visible;padding:0}}
 </style>
-<meta name="description" content="Free invoice maker: create a clean PDF invoice with your logo, tax and totals. No watermark, no signup, no invoice limit."><link rel="canonical" href="https://ahmedalam96.github.io/trulyfree/tools/invoice-maker.html"><meta property="og:title" content="Invoice Maker | TrulyFree"><meta property="og:description" content="Free invoice maker: create a clean PDF invoice with your logo, tax and totals. No watermark, no signup, no invoice limit."><meta property="og:type" content="website"><meta property="og:url" content="https://ahmedalam96.github.io/trulyfree/tools/invoice-maker.html"><meta name="twitter:card" content="summary">
-<link rel="icon" href="../icon-192.png"><link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#000000"><link rel="apple-touch-icon" href="../icon-192.png"><script>if(/[?&]embed=1/.test(location.search))document.documentElement.classList.add("embed")</script>
+<script>history.replaceState(null,'','#invoice');</script><meta name="description" content="Invoices with line items, discount, shipping, tax and balance due. Download as PDF or Word. Free, in your browser. Your details stay on this device."><link rel="canonical" href="https://ahmedalam96.github.io/trulyfree/tools/invoice-maker.html"><meta property="og:title" content="Invoice maker | TrulyFree"><meta property="og:description" content="Invoices with line items, discount, shipping, tax and balance due. Download as PDF or Word. Free, in your browser. Your details stay on this device."><meta property="og:type" content="website"><meta property="og:url" content="https://ahmedalam96.github.io/trulyfree/tools/invoice-maker.html"><meta name="twitter:card" content="summary">
+<style>#back,#dname{display:none!important}</style><link rel="icon" href="../icon-192.png"><link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#f2f4f8"><link rel="apple-touch-icon" href="../icon-192.png"><script>if(/[?&]embed=1/.test(location.search))document.documentElement.classList.add("embed")</script>
 </head>
 <body>
-<header class="tbar" style="--h:#ff5fa2"><div class="in"><a class="brand" href="../index.html"><span class="lm"></span>TrulyFree</a><span class="sl">/</span><h1><span class="ti"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></span>Invoice Maker</h1><span class="sp"></span><a class="al" href="../index.html">All tools</a><span class="priv">Runs on your device</span></div></header>
-<style>:root{--h:#ff5fa2;--brand:#ff5fa2;--acc:#ff5fa2}</style><main>
-<p class="sub">Fill in the form, download a clean PDF. Your details are saved only on this device.</p>
-<div class="noprint">
+<header class="tbar" style="--h:#7b3fe4"><div class="in"><a class="brand" href="../index.html"><span class="lm"></span>TrulyFree</a><span class="sl">/</span><h1><span class="ti"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 9h6M9 13h6M9 17h3"/></svg></span>Invoice maker</h1><span class="sp"></span><a class="al" href="../index.html">All tools</a><span class="priv">Runs on your device</span></div></header>
+<style>:root{--h:#7b3fe4;--brand:#7b3fe4;--acc:#7b3fe4}</style><main>
+<section class="hero" style="--h:#7b3fe4"><p class="sub">Fill in the form, check the live preview, then download your invoice.</p><div class="art"><svg viewBox="0 0 250 150" role="img" aria-hidden="true" focusable="false"><ellipse cx="125" cy="140" rx="92" ry="7" fill="#7b3fe4" fill-opacity=".1"/><circle cx="29" cy="32" r="5" fill="#7b3fe4" fill-opacity="0.35"/><circle cx="226" cy="45" r="3" fill="#7b3fe4" fill-opacity="0.5"/><circle cx="33" cy="126" r="4" fill="#7b3fe4" fill-opacity="0.25"/><circle cx="220" cy="127" r="6" fill="#7b3fe4" fill-opacity="0.2"/><path d="M214 20v10M209 25h10" stroke="#7b3fe4" stroke-opacity=".5" stroke-width="2.5" stroke-linecap="round"/><rect x="46" y="14" width="124" height="128" rx="9" fill="#fff" stroke="#7b3fe4" stroke-opacity=".4"/><rect x="58" y="26" width="42" height="9" rx="4" fill="#7b3fe4" fill-opacity=".6"/><text x="120" y="35" font-family="Instrument Sans,Arial" font-weight="800" font-size="10" fill="#7b3fe4" fill-opacity=".6">INVOICE</text><path d="M58 52h100M58 64h100M58 76h100" stroke="#7b3fe4" stroke-opacity=".2" stroke-width="5" stroke-linecap="round"/><path d="M58 98h100" stroke="#7b3fe4" stroke-opacity=".4"/><text x="58" y="118" font-family="Instrument Sans,Arial" font-weight="700" font-size="12" fill="#7b3fe4" fill-opacity=".7">Total</text><text x="112" y="120" font-family="Bricolage Grotesque,Arial" font-weight="800" font-size="20" fill="#7b3fe4">$1,240</text><g transform="translate(210 112) rotate(-6) scale(0.72)"><circle r="34" fill="#7b3fe4"/><circle r="34" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3" transform="scale(.86)"/><g fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" transform="translate(-19.2 -19.2) scale(1.6)"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 9h6M9 13h6M9 17h3"/></g></g></svg></div></section>
 
-</div>
-<div class="lay">
-<div class="noprint" id="form">
-<div class="fs"><h2>Your business</h2>
-<div class="fr one"><label>Business name<input type="text" data-k="from.name" autocomplete="organization"></label></div>
-<div class="fr one"><label>Address<textarea class="f" data-k="from.address"></textarea></label></div>
-<div class="fr"><label>Email<input type="email" data-k="from.email"></label><label>Phone<input type="text" data-k="from.phone"></label></div>
-<div class="fr"><label>Tax or registration ID (optional)<input type="text" data-k="from.tax"></label><label>Logo (optional)<input type="file" id="logo" accept="image/*"></label></div>
-<button class="g" id="rlogo" hidden>Remove logo</button>
-</div>
-<div class="fs"><h2>Bill to</h2>
-<div class="fr one"><label>Client name<input type="text" data-k="to.name"></label></div>
-<div class="fr one"><label>Address<textarea class="f" data-k="to.address"></textarea></label></div>
-<div class="fr one"><label>Email (optional)<input type="email" data-k="to.email"></label></div>
-</div>
-<div class="fs"><h2>Invoice details</h2>
-<div class="fr"><label>Invoice number<input type="text" data-k="num"></label><label>Currency<select data-k="cur" id="cur"></select></label></div>
-<div class="fr"><label>Issue date<input type="date" data-k="issue"></label><label>Payment terms<select data-k="terms"><option value="receipt">Due on receipt</option><option value="7">Net 7 days</option><option value="14">Net 14 days</option><option value="30">Net 30 days</option><option value="60">Net 60 days</option><option value="custom">Pick a due date</option></select></label></div>
-<div class="fr"><label>Due date<input type="date" data-k="due" id="due"></label><label>Page size<select data-k="size"><option value="A4">A4</option><option value="Letter">US Letter</option></select></label></div>
-</div>
-<div class="fs"><h2>Items</h2>
-<div id="items"></div><button class="g" id="addIt">+ Add item</button>
-</div>
-<div class="fs"><h2>Totals</h2>
-<div class="fr"><label>Discount (%)<input type="number" step="any" min="0" data-k="disc" inputmode="decimal"></label><label>Shipping or fees<input type="number" step="any" min="0" data-k="ship" inputmode="decimal"></label></div>
-<div class="fr"><label>Tax rate (%)<input type="number" step="any" min="0" data-k="tax" inputmode="decimal"></label><label>Tax name<input type="text" data-k="taxName" placeholder="Tax, VAT, GST…"></label></div>
-<div class="fr one"><label>Amount already paid<input type="number" step="any" min="0" data-k="paid" inputmode="decimal"></label></div>
-</div>
-<div class="fs"><h2>Notes and payment details</h2>
-<div class="fr one"><label>Payment details (bank, account, link)<textarea class="f" data-k="pay"></textarea></label></div>
-<div class="fr one"><label>Notes or thank-you message<textarea class="f" data-k="notes"></textarea></label></div>
-<div class="fr"><label>Accent color<input type="color" data-k="accent" style="width:100%;height:34px"></label></div>
-</div>
-</div>
-<div class="pvw">
-<div class="bar noprint"><button id="dl">Download PDF</button><button class="g" id="pr">Print or save via browser</button><button class="g" id="nw">New invoice</button></div>
-<div class="warn noprint" id="wn"></div>
-<div class="paper" id="paper"></div>
-<p class="noprint-note noprint">The preview is close to the PDF but not identical. "Print or save via browser" prints exactly what you see and supports any language.</p>
-</div>
-</div>
+<div id="pick"></div>
+<div id="view">
+<div class="top"><button class="g" id="back">&larr; All documents</button><h2 id="dname"></h2></div>
+<div class="wrap">
+<div><div class="form" id="form"></div></div>
+<div class="pwrap">
+<div class="acts"><button class="big" id="dpdf">Download PDF</button><button class="g big" id="ddoc">Download Word</button><button class="g" id="dprint" title="Use this for names in non-Latin scripts">Print or save as PDF</button></div>
+<div class="opts"><label>Paper <select id="paper"><option value="a4">A4</option><option value="letter">Letter</option></select></label><label>Font <select id="font"><optgroup label="Most common"><option value="carlito">Calibri</option><option value="helv">Arial</option><option value="times">Times New Roman</option></optgroup><optgroup label="Serif"><option value="caladea">Cambria</option><option value="crimson">Garamond style (Crimson)</option><option value="cardo">Cardo (scholarly)</option></optgroup><optgroup label="Sans-serif"><option value="fira">Fira Sans (modern)</option></optgroup><optgroup label="Mono"><option value="cour">Courier New</option></optgroup></select></label><label>Accent color <input type="color" id="acc" value="#111111" style="width:38px;height:26px;padding:0;border:1px solid var(--line);background:none"></label><button class="g" id="clr">Clear form</button></div>
+<div class="note" id="stat"></div>
+<div class="paper carlito" id="paper-el" style="margin-top:8px"></div>
+<p class="note" id="disc"></p>
+</div></div></div>
 </main>
 <script>
 var $=function(i){return document.getElementById(i)};
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
-var CUR={USD:['$',2],EUR:['\u20AC',2],GBP:['\u00A3',2],JPY:['\u00A5',0],CAD:['CAD ',2],AUD:['AUD ',2],NZD:['NZD ',2],PKR:['PKR ',2],INR:['INR ',2],AED:['AED ',2],SAR:['SAR ',2],CHF:['CHF ',2],SGD:['SGD ',2],ZAR:['ZAR ',2],BRL:['BRL ',2],MXN:['MXN ',2],TRY:['TRY ',2],SEK:['SEK ',2],NOK:['NOK ',2],CNY:['CNY ',2]};
-Object.keys(CUR).forEach(function(k){var o=document.createElement('option');o.value=k;o.textContent=k;$('cur').appendChild(o)});
-function today(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
-function fresh(){return{from:{name:'',address:'',email:'',phone:'',tax:''},logo:'',logoW:0,logoH:0,to:{name:'',address:'',email:''},num:'INV-0001',issue:today(),terms:'14',due:'',cur:'USD',size:'A4',items:[{d:'',q:1,r:0}],disc:0,ship:0,tax:0,taxName:'Tax',paid:0,pay:'',notes:'Thank you for your business.',accent:'#0b57d0'}}
-var I=fresh();
-try{var sv=JSON.parse(localStorage.getItem('bt_invoice')||'null');if(sv&&sv.items){I=Object.assign(fresh(),sv)}}catch(e){}
-function get(p){return p.split('.').reduce(function(o,k){return o&&o[k]},I)}
-function setv(p,v){var a=p.split('.'),o=I;for(var i=0;i<a.length-1;i++)o=o[a[i]];o[a[a.length-1]]=v}
-var NUMK={disc:1,ship:1,tax:1,paid:1};
-function num(v){var n=parseFloat(v);return isFinite(n)?n:0}
-function cents(x){return Math.round((x+Number.EPSILON)*100)}
-function dueDate(){
-  if(I.terms==='custom')return I.due||I.issue;
-  var m=/^(\d+)-(\d+)-(\d+)$/.exec(I.issue);if(!m)return'';var d=new Date(+m[1],+m[2]-1,+m[3]+(I.terms==='receipt'?0:+I.terms));
-  return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);
+function loadScript(u){return new Promise(function(ok,no){var s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=function(){no(new Error('Could not load a helper library. Check your connection.'))};document.head.appendChild(s)})}
+var BL='__________';
+function fd(iso){if(!iso)return BL;var d=new Date(iso+'T00:00:00');return isNaN(d)?iso:d.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}
+function fm(iso){if(!iso)return BL;var d=new Date(iso+'-01T00:00:00');return isNaN(d)?iso:d.toLocaleDateString('en-GB',{month:'long',year:'numeric'})}
+function pl(n,w){n=num(n);return n+' '+w+(n===1?'':'s')}
+function num(x){var n=parseFloat(String(x==null?'':x).replace(/,/g,''));return isFinite(n)?n:0}
+function mt(c,x){return x===''||x==null?'':money(c,x)}
+function money(c,x){if(x===''||x==null)return BL;return(c||'')+num(x).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function g(v,k){var t=v[k];return t&&String(t).trim()?String(t).trim():BL}
+function today(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function T(id,label,o){return Object.assign({id:id,label:label,type:'text'},o||{})}
+function A(id,label,o){return Object.assign({id:id,label:label,type:'textarea'},o||{})}
+function Dt(id,label,o){return Object.assign({id:id,label:label,type:'date'},o||{})}
+function N(id,label,o){return Object.assign({id:id,label:label,type:'number'},o||{})}
+function S(id,label,opts,o){return Object.assign({id:id,label:label,type:'select',opts:opts},o||{})}
+function C(id,label,o){return Object.assign({id:id,label:label,type:'check'},o||{})}
+function H(t){return{type:'head',label:t}}
+var LAW=T('law','Governing law (country or state)',{ph:'e.g. State of California, USA',hint:'The place whose laws apply to this document.'});
+var CUR=T('cur','Currency symbol',{def:'$',ph:'$, £, €, Rs.'});
+/* ---------------- documents ---------------- */
+var DOCS=[
+{id:'service',cat:'Agreements',name:'Freelance service agreement',desc:'Scope, fees, payment, ownership and termination between a freelancer and a client.',
+ fields:[H('Parties'),T('p1','Service provider (your name or business)'),A('p1a','Provider address',{rows:2}),T('p2','Client name'),A('p2a','Client address',{rows:2}),Dt('eff','Agreement date',{def:'today'}),
+  H('The work'),A('svc','Services to be provided',{ph:'Describe the work, deliverables and deadlines.'}),Dt('start','Start date'),N('rev','Rounds of revisions included',{def:2}),
+  H('Fees'),CUR,S('ft','Fee type',['Fixed price','Hourly rate','Monthly retainer']),N('amt','Amount'),N('days','Payment due (days after invoice)',{def:14}),N('dep','Deposit before work starts (%)',{def:0}),
+  H('Terms'),S('ip','Who owns the finished work',['The client, once paid in full','The provider, with a licence to the client']),C('conf','Include a confidentiality clause',{def:true}),N('notice','Notice to end the agreement (days)',{def:14}),LAW],
+ build:function(v,c){var b=[],n=0;function cl(h,x){n++;b.push({t:'cl',n:n,h:h,x:x})}
+  b.push({t:'title',x:'SERVICE AGREEMENT'},{t:'meta',x:'Dated '+fd(v.eff)});
+  b.push({t:'p',x:'This Agreement is made between '+g(v,'p1')+', of '+g(v,'p1a').replace(/\n/g,', ')+' (the "Provider"), and '+g(v,'p2')+', of '+g(v,'p2a').replace(/\n/g,', ')+' (the "Client").'});
+  cl('Services','The Provider will perform the following services for the Client'+(v.start?', starting on '+fd(v.start):'')+':\n'+g(v,'svc')+'\nThe fee includes '+pl(v.rev===''?0:v.rev,'round')+' of revisions. Further revisions are charged separately at the Provider\'s usual rate.');
+  var f=v.ft==='Hourly rate'?money(v.cur,v.amt)+' per hour':v.ft==='Monthly retainer'?money(v.cur,v.amt)+' per month':'a fixed fee of '+money(v.cur,v.amt);
+  cl('Fees and payment','The Client will pay the Provider '+f+'. '+(num(v.dep)>0?'A deposit of '+num(v.dep)+'% is due before work begins. ':'')+'Invoices are payable within '+num(v.days||14)+' days of the invoice date. Late payments may be charged interest at 1.5% per month, or the highest rate the law allows if lower. The Provider may pause work while an invoice is overdue.');
+  cl('Term and termination','This Agreement starts on '+fd(v.start||v.eff)+' and continues until the services are completed, unless ended earlier. Either party may end it by giving '+num(v.notice||14)+' days\' written notice. The Client will pay for all work done up to the end date.');
+  cl('Ownership of work',v.ip&&/provider/i.test(v.ip)?'The Provider keeps ownership of all work product. The Provider grants the Client a non-exclusive, perpetual licence to use the finished deliverables for the Client\'s business.':'Ownership of the finished deliverables passes to the Client when the Provider has been paid in full. Until then, the Provider keeps ownership. The Provider may keep the right to show the work in a portfolio unless the Client objects in writing.');
+  if(v.conf!==false)cl('Confidentiality','Each party will keep the other\'s non-public business information confidential and use it only for this Agreement. This duty continues for two years after the Agreement ends.');
+  cl('Independent contractor','The Provider is an independent contractor, not an employee of the Client. The Provider decides how and when the work is done and is responsible for their own taxes and insurance.');
+  cl('Limit of liability','The Provider\'s total liability under this Agreement is limited to the fees paid by the Client in the three months before the claim. Neither party is liable for indirect or consequential losses.');
+  cl('General','This Agreement is governed by the laws of '+g(v,'law')+'. It is the whole agreement between the parties and can be changed only in writing signed by both. If any part is found unenforceable, the rest stays in effect.');
+  b.push({t:'sig',a:{n:g(v,'p1'),r:'Provider'},b:{n:g(v,'p2'),r:'Client'}});return b}},
+
+{id:'nda',cat:'Agreements',name:'Non-disclosure agreement (NDA)',desc:'One-way or mutual confidentiality agreement before sharing business information.',
+ fields:[H('Parties'),S('kind','Type',['One-way (one side shares)','Mutual (both sides share)']),T('p1','Disclosing party (shares the information)'),A('p1a','Address',{rows:2}),T('p2','Receiving party'),A('p2a','Address',{rows:2}),Dt('eff','Effective date',{def:'today'}),
+  H('Details'),A('purpose','Purpose of sharing',{ph:'e.g. Discussing a possible partnership on a mobile app.'}),N('term','Agreement lasts (years)',{def:2}),N('surv','Secrecy continues after it ends (years)',{def:3}),LAW],
+ build:function(v){var b=[],n=0,mut=v.kind&&/mutual/i.test(v.kind);function cl(h,x){n++;b.push({t:'cl',n:n,h:h,x:x})}
+  b.push({t:'title',x:(mut?'MUTUAL ':'')+'NON-DISCLOSURE AGREEMENT'},{t:'meta',x:'Effective '+fd(v.eff)});
+  b.push({t:'p',x:'This Agreement is between '+g(v,'p1')+', of '+g(v,'p1a').replace(/\n/g,', ')+(mut?'':' (the "Disclosing Party")')+', and '+g(v,'p2')+', of '+g(v,'p2a').replace(/\n/g,', ')+(mut?'':' (the "Receiving Party")')+(mut?' (each a "Party" and together the "Parties"). Each Party may share and receive Confidential Information.':'.')});
+  var who=mut?'the receiving Party':'the Receiving Party',whom=mut?'the disclosing Party':'the Disclosing Party';
+  cl('Purpose','The Confidential Information is shared only for this purpose: '+g(v,'purpose').replace(/[.\s]+$/,'')+' (the "Purpose").');
+  cl('Confidential Information','"Confidential Information" means any non-public information shared by '+whom+', in any form, that is marked confidential or that a reasonable person would understand to be confidential. This includes business plans, finances, customer lists, source code, designs and technical data.');
+  cl('Obligations','The receiving party will: (a) keep the Confidential Information secret using at least the care it uses for its own secrets, and no less than reasonable care; (b) use it only for the Purpose; (c) share it only with people who need to know it and are bound to keep it secret; and (d) tell the other party promptly if it learns of any unauthorised use or disclosure.');
+  cl('Exclusions','This Agreement does not cover information that: (a) is or becomes public through no fault of '+who+'; (b) was already known to '+who+' without a duty of secrecy; (c) is received lawfully from a third party without restriction; or (d) is developed independently without using the Confidential Information. '+who.charAt(0).toUpperCase()+who.slice(1)+' may disclose information if the law or a court requires it, after giving prompt notice where lawful.');
+  cl('Term','This Agreement lasts '+pl(v.term||2,'year')+' from the effective date. The duty to keep information secret continues for '+pl(v.surv||3,'year')+' after it ends. Trade secrets stay protected for as long as they remain trade secrets.');
+  cl('Return of materials','On request or when this Agreement ends, the receiving party will return or destroy all Confidential Information and confirm this in writing.');
+  cl('No licence','Nothing in this Agreement gives the receiving party any right or licence in the Confidential Information, other than to use it for the Purpose.');
+  cl('Remedies','Breach of this Agreement could cause harm that money cannot fully repair. The affected party may ask a court for an injunction in addition to any other remedy.');
+  cl('General','This Agreement is governed by the laws of '+g(v,'law')+'. It is the whole agreement on this subject and can be changed only in writing signed by both parties.');
+  b.push({t:'sig',a:{n:g(v,'p1'),r:mut?'Party':'Disclosing Party'},b:{n:g(v,'p2'),r:mut?'Party':'Receiving Party'}});return b}},
+
+{id:'rental',cat:'Agreements',name:'Residential rental agreement',desc:'Lease between a landlord and a tenant: rent, deposit, rules and notice.',
+ fields:[H('Parties'),T('p1','Landlord name'),A('p1a','Landlord address',{rows:2}),T('p2','Tenant name'),A('p2a','Tenant current address',{rows:2}),Dt('eff','Agreement date',{def:'today'}),
+  H('Property'),A('prop','Property address',{rows:2}),N('occ','Maximum number of occupants',{def:2}),S('pets','Pets',['Not allowed','Allowed with the landlord\'s written consent']),T('util','Utilities the tenant pays',{def:'Electricity, gas, water and internet'}),
+  H('Rent'),CUR,Dt('start','Lease starts'),N('months','Length (months)',{def:12}),N('rent','Monthly rent'),N('dueday','Rent due on day of month',{def:1}),N('dep','Security deposit'),N('late','Late fee (leave 0 for none)',{def:0}),N('notice','Notice to end the tenancy (days)',{def:30}),LAW],
+ build:function(v){var b=[],n=0;function cl(h,x){n++;b.push({t:'cl',n:n,h:h,x:x})}
+  b.push({t:'title',x:'RESIDENTIAL RENTAL AGREEMENT'},{t:'meta',x:'Dated '+fd(v.eff)});
+  b.push({t:'p',x:'This Agreement is made between '+g(v,'p1')+', of '+g(v,'p1a').replace(/\n/g,', ')+' (the "Landlord"), and '+g(v,'p2')+', of '+g(v,'p2a').replace(/\n/g,', ')+' (the "Tenant").'});
+  cl('Property','The Landlord rents to the Tenant the residential property at '+g(v,'prop').replace(/\n/g,', ')+' (the "Property"), for use as a private home by no more than '+pl(v.occ||2,'person').replace('persons','people')+'.');
+  var endd='';if(v.start&&v.months){var d=new Date(v.start+'T00:00:00');d.setMonth(d.getMonth()+num(v.months));d.setDate(d.getDate()-1);endd=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+  cl('Term','The tenancy starts on '+fd(v.start)+' and runs for '+pl(v.months||12,'month')+(endd?', ending on '+fd(endd):'')+'. After that it continues month to month unless either party ends it under clause 9.');
+  cl('Rent','The Tenant will pay rent of '+money(v.cur,v.rent)+' per month, in advance, on or before day '+num(v.dueday||1)+' of each month.'+(num(v.late)>0?' A late fee of '+money(v.cur,v.late)+' applies if rent is more than 5 days late.':''));
+  cl('Security deposit','The Tenant will pay a security deposit of '+money(v.cur,v.dep)+' before moving in. The Landlord will hold it and return it within 30 days after the tenancy ends, less any reasonable amount needed for unpaid rent or damage beyond normal wear and tear.');
+  cl('Utilities','The Tenant pays for: '+g(v,'util')+'. The Landlord pays for all other charges relating to the Property.');
+  cl('Use and care','The Tenant will keep the Property clean and in good condition, will not cause a nuisance or carry on any business or illegal activity there, and will not sublet or assign the tenancy without the Landlord\'s written consent.');
+  cl('Repairs','The Tenant will tell the Landlord promptly about any damage or fault. The Landlord will carry out necessary repairs to the structure and main systems. The Tenant is responsible for damage caused by the Tenant or their guests.');
+  cl('Entry and pets','The Landlord may enter the Property at reasonable times after giving at least 24 hours\' notice, or at any time in an emergency. '+(v.pets&&/consent/i.test(v.pets)?'Pets are allowed only with the Landlord\'s written consent.':'Pets are not allowed.'));
+  cl('Ending the tenancy','Either party may end the tenancy after the fixed term by giving '+num(v.notice||30)+' days\' written notice. At the end the Tenant will return the Property clean, with all keys, in the condition received apart from normal wear.');
+  cl('General','This Agreement is governed by the laws of '+g(v,'law')+'. It is the whole agreement between the parties and can be changed only in writing signed by both.');
+  b.push({t:'sig',a:{n:g(v,'p1'),r:'Landlord'},b:{n:g(v,'p2'),r:'Tenant'}});return b}},
+
+{id:'offer',cat:'Letters',name:'Job offer letter',desc:'Formal offer of employment with role, pay, start date and terms.',
+ logo:true,fields:[H('Company'),T('co','Company name'),A('coa','Company address',{rows:2}),Dt('date','Letter date',{def:'today'}),H('Candidate'),T('cand','Candidate name'),A('canda','Candidate address',{rows:2}),
+  H('The role'),T('pos','Job title'),T('rep','Reports to'),S('et','Employment type',['Full-time','Part-time','Fixed-term contract']),T('loc','Work location',{def:'Head office'}),Dt('start','Start date'),N('prob','Probation (months, 0 for none)',{def:3}),
+  H('Pay and terms'),CUR,N('sal','Pay amount'),S('per','Paid',['per year','per month','per hour']),A('ben','Benefits (optional)',{ph:'e.g. Health insurance, 20 days annual leave'}),N('notice','Notice period (weeks)',{def:4}),Dt('exp','Offer valid until'),T('sg','Signed by (name)'),T('sgt','Title of signer')],
+ build:function(v){var b=[];
+  b.push({t:'p',x:g(v,'co'),b:true,gap:0},{t:'p',x:g(v,'coa')},{t:'p',x:fd(v.date),al:'r'},{t:'p',x:g(v,'cand')+'\n'+g(v,'canda')},{t:'p',x:'Subject: Offer of employment, '+g(v,'pos'),b:true,gap:10},{t:'p',x:'Dear '+g(v,'cand')+',',gap:8});
+  b.push({t:'p',x:'We are pleased to offer you the position of '+g(v,'pos')+' at '+g(v,'co')+', reporting to '+g(v,'rep')+'. This is a '+(v.et||'full-time').toLowerCase()+' position based at '+g(v,'loc')+'. Your start date will be '+fd(v.start)+'.'});
+  b.push({t:'p',x:'Your pay will be '+money(v.cur,v.sal)+' '+(v.per||'per year')+', paid in line with the company\'s normal payroll schedule and subject to any tax and deductions required by law.'});
+  if(v.ben&&v.ben.trim())b.push({t:'p',x:'Benefits: '+v.ben.trim()});
+  if(num(v.prob)>0)b.push({t:'p',x:'The first '+pl(v.prob,'month')+' of employment are a probation period. Your performance will be reviewed during this time.'});
+  b.push({t:'p',x:'After probation, either you or the company may end the employment by giving '+pl(v.notice||4,'week')+'\' written notice. You agree to keep the company\'s confidential information private during and after your employment. This offer depends on satisfactory references and your right to work in the country of employment.'});
+  b.push({t:'p',x:'To accept, please sign and return a copy of this letter by '+fd(v.exp)+'. We are excited about the possibility of you joining us.'});
+  b.push({t:'p',x:'Yours sincerely,',gap:30},{t:'p',x:g(v,'sg')+'\n'+g(v,'sgt')+', '+g(v,'co'),b:true,gap:20});
+  b.push({t:'h',x:'Acceptance'},{t:'p',x:'I accept this offer of employment on the terms above.'},{t:'sig',a:{n:g(v,'cand'),r:'Signature'},b:{n:'Date',r:''}});return b}},
+
+{id:'resign',cat:'Letters',name:'Resignation letter',desc:'A professional resignation letter with your last working day.',
+ fields:[H('You'),T('me','Your name'),A('mea','Your address (optional)',{rows:2}),T('pos','Your job title'),Dt('date','Letter date',{def:'today'}),H('Employer'),T('to','Manager or HR name',{ph:'e.g. Ms. Khan'}),T('co','Company name'),
+  H('Details'),Dt('last','Last working day'),A('why','Reason (optional)',{ph:'Leave blank to keep it short.'}),C('help',"Offer to help with the handover",{def:true}),C('thanks','Thank the company',{def:true})],
+ build:function(v){var b=[];
+  if(v.mea&&v.mea.trim())b.push({t:'p',x:v.mea.trim(),al:'r'});b.push({t:'p',x:fd(v.date),al:'r'},{t:'p',x:g(v,'to')+'\n'+g(v,'co')},{t:'p',x:'Subject: Resignation, '+g(v,'pos'),b:true,gap:10},{t:'p',x:(v.to&&v.to.trim()?'Dear '+v.to.trim():'Dear Sir or Madam')+',',gap:8});
+  b.push({t:'p',x:'I am writing to resign from my position as '+g(v,'pos')+' at '+g(v,'co')+'. My last working day will be '+fd(v.last)+'.'});
+  if(v.why&&v.why.trim())b.push({t:'p',x:v.why.trim()});
+  if(v.thanks!==false)b.push({t:'p',x:'Thank you for the opportunities I have had during my time here. I have valued working with the team and have learned a great deal.'});
+  if(v.help!==false)b.push({t:'p',x:'I will do everything I can to make the handover smooth, and I am happy to help train or brief my replacement before I leave.'});
+  b.push({t:'p',x:'Please let me know if you need anything further from me.'},{t:'p',x:'Yours sincerely,',gap:30},{t:'p',x:g(v,'me'),b:true});return b}},
+
+{id:'exp',cat:'Letters',name:'Experience or employment letter',desc:'Confirms a person\'s role and dates of employment. Used for jobs, visas and loans.',
+ logo:true,fields:[H('Company'),T('co','Company name'),A('coa','Company address',{rows:2}),Dt('date','Letter date',{def:'today'}),H('Employee'),T('emp','Employee name'),T('pos','Job title'),T('dept','Department (optional)'),Dt('from','Joined on'),Dt('to','Last day'),C('now','Still employed',{def:false}),
+  A('duty','Main responsibilities (optional)',{ph:'One per line or a short paragraph.'}),S('conduct','Conduct and performance',['Do not mention','Good','Very good','Excellent']),T('purpose','Purpose of the letter (optional)',{ph:'e.g. visa application'}),T('sg','Signed by (name)'),T('sgt','Title of signer')],
+ build:function(v){var b=[];
+  b.push({t:'p',x:g(v,'co'),b:true,gap:0},{t:'p',x:g(v,'coa')},{t:'p',x:fd(v.date),al:'r'},{t:'p',x:'Subject: '+(v.now?'Employment verification':'Experience certificate')+', '+g(v,'emp'),b:true,gap:10},{t:'p',x:'To whom it may concern,',gap:8});
+  var t=g(v,'emp')+' '+(v.now?'has been employed':'was employed')+' at '+g(v,'co')+' as '+g(v,'pos')+(v.dept&&v.dept.trim()?' in the '+v.dept.trim()+' department':'')+' from '+fd(v.from)+(v.now?' to the present date.':' to '+fd(v.to)+'.');
+  b.push({t:'p',x:t});
+  if(v.duty&&v.duty.trim())b.push({t:'p',x:'Main responsibilities included:\n'+v.duty.trim()});
+  if(v.conduct&&v.conduct!=='Do not mention')b.push({t:'p',x:'During this time, '+g(v,'emp')+'\'s conduct and performance were '+v.conduct.toLowerCase()+'.'});
+  b.push({t:'p',x:'This letter is issued at the employee\'s request'+(v.purpose&&v.purpose.trim()?' for '+v.purpose.trim():'')+'. For any further information, please contact us at the address above.'});
+  b.push({t:'p',x:'Sincerely,',gap:30},{t:'p',x:g(v,'sg')+'\n'+g(v,'sgt')+'\n'+g(v,'co'),b:true});return b}},
+
+{id:'payslip',cat:'Money documents',name:'Salary slip (payslip)',desc:'Monthly payslip with earnings, deductions and net pay.',
+ logo:true,fields:[H('Company'),T('co','Company name'),A('coa','Company address',{rows:2}),H('Employee'),T('emp','Employee name'),T('eid','Employee ID (optional)'),T('des','Job title'),T('bank','Paid by (optional)',{ph:'e.g. Bank transfer, account ending 1234'}),
+  H('Pay period'),{id:'month',label:'Pay month',type:'month'},Dt('paid','Date paid'),CUR,
+  H('Earnings'),{id:'earn',label:'Earnings',type:'list',cols:[{id:'n',l:'Item',w:'1fr'},{id:'a',l:'Amount',w:'110px',num:1}],def:[{n:'Basic salary',a:''},{n:'Allowances',a:''}]},
+  H('Deductions'),{id:'ded',label:'Deductions',type:'list',cols:[{id:'n',l:'Item',w:'1fr'},{id:'a',l:'Amount',w:'110px',num:1}],def:[{n:'Income tax',a:''},{n:'Provident fund',a:''}]}],
+ build:function(v){var b=[],c=v.cur||'',E=(v.earn||[]).filter(function(r){return r.n||r.a}),D=(v.ded||[]).filter(function(r){return r.n||r.a});
+  var te=E.reduce(function(s,r){return s+num(r.a)},0),td=D.reduce(function(s,r){return s+num(r.a)},0);
+  b.push({t:'title',x:'SALARY SLIP'},{t:'meta',x:g(v,'co')+(v.coa&&v.coa.trim()?'\n'+v.coa.trim():'')},{t:'meta',x:'For the month of '+fm(v.month)});
+  b.push({t:'kv',rows:[['Employee',g(v,'emp')],['Employee ID',v.eid&&v.eid.trim()?v.eid.trim():'-'],['Job title',g(v,'des')],['Date paid',fd(v.paid)]].concat(v.bank&&v.bank.trim()?[['Paid by',v.bank.trim()]]:[])});
+  b.push({t:'tbl',head:['Earnings','Amount'],rows:E.map(function(r){return[r.n||'',mt(c,r.a)]}),foot:[['Total earnings',money(c,te)]],w:[.7,.3],al:['l','r']});
+  b.push({t:'tbl',head:['Deductions','Amount'],rows:D.map(function(r){return[r.n||'',mt(c,r.a)]}),foot:[['Total deductions',money(c,td)]],w:[.7,.3],al:['l','r']});
+  b.push({t:'tbl',head:['Net pay (earnings minus deductions)',money(c,te-td)],rows:[],w:[.7,.3],al:['l','r']});
+  b.push({t:'p',x:'This is a computer-generated payslip.',sz:9,gap:0});return b}},
+
+{id:'rentrec',cat:'Money documents',name:'Rent receipt',desc:'Receipt a landlord gives a tenant for rent paid.',
+ fields:[T('no','Receipt number (optional)'),Dt('date','Receipt date',{def:'today'}),H('Parties'),T('ll','Landlord name'),A('lla','Landlord address (optional)',{rows:2}),T('tn','Tenant name'),A('prop','Rented property address',{rows:2}),
+  H('Payment'),CUR,N('amt','Amount received'),Dt('from','Rent period from'),Dt('to','Rent period to'),S('how','Paid by',['Cash','Bank transfer','Cheque','Online payment','Mobile wallet'])],
+ build:function(v){var b=[];
+  b.push({t:'title',x:'RENT RECEIPT'},{t:'meta',x:(v.no&&v.no.trim()?'Receipt no. '+v.no.trim()+'    ':'')+'Date: '+fd(v.date)});
+  b.push({t:'p',x:'Received from '+g(v,'tn')+' the sum of '+money(v.cur,v.amt)+' as rent for the property at '+g(v,'prop').replace(/\n/g,', ')+', for the period from '+fd(v.from)+' to '+fd(v.to)+'.'});
+  b.push({t:'p',x:'Payment method: '+(v.how||'Cash')+'.'});
+  b.push({t:'sig',a:{n:g(v,'ll'),r:'Landlord signature'+(v.lla&&v.lla.trim()?' | '+v.lla.trim().replace(/\n/g,', '):'')}});return b}},
+
+{id:'payrec',cat:'Money documents',name:'Payment receipt',desc:'General receipt for any payment received by a person or business.',
+ logo:true,fields:[T('no','Receipt number (optional)'),Dt('date','Date',{def:'today'}),H('Who'),T('biz','Received by (name or business)'),A('biza','Address (optional)',{rows:2}),T('from','Received from'),
+  H('Payment'),CUR,N('amt','Amount received'),T('for','Payment for',{ph:'e.g. Website design, invoice 1042'}),S('how','Paid by',['Cash','Bank transfer','Cheque','Card','Online payment','Mobile wallet']),N('bal','Balance still due (leave 0 if paid in full)',{def:0})],
+ build:function(v){var b=[];
+  b.push({t:'title',x:'PAYMENT RECEIPT'},{t:'meta',x:(v.no&&v.no.trim()?'Receipt no. '+v.no.trim()+'    ':'')+'Date: '+fd(v.date)});
+  b.push({t:'kv',rows:[['Received from',g(v,'from')],['Received by',g(v,'biz')+(v.biza&&v.biza.trim()?', '+v.biza.trim().replace(/\n/g,', '):'')],['Payment for',g(v,'for')],['Payment method',v.how||'Cash']]});
+  b.push({t:'tbl',head:['Amount received',money(v.cur,v.amt)],rows:num(v.bal)>0?[['Balance still due',money(v.cur,v.bal)]]:[['Status','Paid in full']],w:[.7,.3],al:['l','r']});
+  b.push({t:'p',x:'Thank you for your payment.',gap:20},{t:'sig',a:{n:g(v,'biz'),r:'Authorised signature'}});return b}},
+
+{id:'invoice',cat:'Money documents',name:'Invoice',desc:'Invoice with line items, discount, shipping, tax, amount paid and balance due.',
+ logo:true,fields:[H('Your business'),T('biz','Business name'),A('biza','Address',{rows:2}),T('bem','Email (optional)'),T('bph','Phone (optional)'),T('btx','Tax or registration ID (optional)'),
+  H('Bill to'),T('cl','Client name'),A('cla','Client address',{rows:2}),T('cem','Client email (optional)'),
+  H('Invoice details'),T('no','Invoice number',{ph:'e.g. INV-0001'}),Dt('date','Issue date',{def:'today'}),S('terms','Payment terms',['Due on receipt','Net 7','Net 14','Net 30','Net 60','Custom due date']),Dt('due','Due date (used with Custom due date)'),CUR,
+  {id:'items',label:'Items',type:'list',cols:[{id:'d',l:'Description',w:'1fr'},{id:'q',l:'Qty',w:'56px',num:1},{id:'p',l:'Unit price',w:'96px',num:1}],def:[{d:'',q:'1',p:''}]},
+  H('Totals'),N('disc','Discount (%)',{def:0}),N('ship','Shipping or fees',{def:0}),N('tax','Tax (%)',{def:0}),T('taxn','Tax name',{def:'Tax',ph:'VAT, GST, Sales tax'}),N('paid','Amount already paid',{def:0}),
+  H('Notes'),A('pay','Payment details (bank, account, link)',{rows:3}),A('notes','Notes or thank-you message',{rows:3})],
+ build:function(v){var b=[],c=v.cur||'',I=(v.items||[]).filter(function(r){return r.d||r.p}),sub=I.reduce(function(s,r){return s+num(r.q||1)*num(r.p)},0),ds=sub*num(v.disc)/100,tx=(sub-ds)*num(v.tax)/100,sh=num(v.ship),tot=sub-ds+tx+sh,pd=num(v.paid),bal=tot-pd;
+  var due=v.due;if(v.terms&&/^Net (\d+)$/.test(v.terms)&&v.date){var d=new Date(v.date+'T00:00:00');d.setDate(d.getDate()+(+RegExp.$1));due=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}else if(v.terms==='Due on receipt')due=v.date;
+  b.push({t:'title',x:'INVOICE'},{t:'meta',x:(v.no&&v.no.trim()?'Invoice no. '+v.no.trim()+'    ':'')+'Issued: '+fd(v.date)+'    Due: '+(v.terms==='Due on receipt'?'on receipt':fd(due))});
+  var fr=g(v,'biz')+(v.biza&&v.biza.trim()?'\n'+v.biza.trim():'')+(v.bem&&v.bem.trim()?'\n'+v.bem.trim():'')+(v.bph&&v.bph.trim()?'\n'+v.bph.trim():'')+(v.btx&&v.btx.trim()?'\nTax ID: '+v.btx.trim():'');
+  b.push({t:'kv',rows:[['From',fr],['Bill to',g(v,'cl')+(v.cla&&v.cla.trim()?'\n'+v.cla.trim():'')+(v.cem&&v.cem.trim()?'\n'+v.cem.trim():'')]]});
+  var foot=[['Subtotal',money(c,sub)]];if(num(v.disc)>0)foot.push(['Discount ('+num(v.disc)+'%)','-'+money(c,ds)]);if(sh>0)foot.push(['Shipping or fees',money(c,sh)]);if(num(v.tax)>0)foot.push([(v.taxn||'Tax')+' ('+num(v.tax)+'%)',money(c,tx)]);foot.push(['Total',money(c,tot)]);if(pd>0){foot.push(['Amount paid','-'+money(c,pd)]);foot.push(['Balance due',money(c,bal)])}
+  b.push({t:'tbl',head:['Description','Qty','Unit price','Amount'],rows:I.map(function(r){return[r.d||'',String(num(r.q||1)),mt(c,r.p),r.p===''?'':money(c,num(r.q||1)*num(r.p))]}),foot:foot,span:2,w:[.46,.1,.22,.22],al:['l','r','r','r']});
+  if(v.pay&&v.pay.trim())b.push({t:'h',x:'Payment details'},{t:'p',x:v.pay.trim()});
+  if(v.notes&&v.notes.trim())b.push({t:'h',x:'Notes'},{t:'p',x:v.notes.trim()});return b}},
+
+{id:'quote',cat:'Money documents',name:'Quotation (quote)',desc:'Price quote with line items, tax and validity date to send to a client.',
+ logo:true,fields:[H('Your business'),T('biz','Business name'),A('biza','Address and contact',{rows:3}),H('Client'),T('cl','Client name'),A('cla','Client address',{rows:2}),
+  H('Quote'),T('no','Quote number (optional)'),Dt('date','Date',{def:'today'}),Dt('valid','Valid until'),CUR,{id:'items',label:'Items',type:'list',cols:[{id:'d',l:'Description',w:'1fr'},{id:'q',l:'Qty',w:'56px',num:1},{id:'p',l:'Unit price',w:'96px',num:1}],def:[{d:'',q:'1',p:''}]},
+  N('disc','Discount (%)',{def:0}),N('tax','Tax (%)',{def:0}),T('taxn','Tax name',{def:'Tax',ph:'VAT, GST, Sales tax'}),A('terms','Terms and notes',{ph:'e.g. 50% deposit to start. Delivery in 3 weeks.'})],
+ build:function(v){var b=[],c=v.cur||'',I=(v.items||[]).filter(function(r){return r.d||r.p}),sub=I.reduce(function(s,r){return s+num(r.q||1)*num(r.p)},0),ds=sub*num(v.disc)/100,tx=(sub-ds)*num(v.tax)/100;
+  b.push({t:'title',x:'QUOTATION'},{t:'meta',x:(v.no&&v.no.trim()?'Quote no. '+v.no.trim()+'    ':'')+'Date: '+fd(v.date)+'    Valid until: '+fd(v.valid)});
+  b.push({t:'kv',rows:[['From',g(v,'biz')+(v.biza&&v.biza.trim()?'\n'+v.biza.trim():'')],['Prepared for',g(v,'cl')+(v.cla&&v.cla.trim()?'\n'+v.cla.trim():'')]]});
+  var foot=[];if(num(v.disc)>0||num(v.tax)>0)foot.push(['','Subtotal',money(c,sub)]);if(num(v.disc)>0)foot.push(['','Discount ('+num(v.disc)+'%)','-'+money(c,ds)]);if(num(v.tax)>0)foot.push(['',(v.taxn||'Tax')+' ('+num(v.tax)+'%)',money(c,tx)]);foot.push(['','Total',money(c,sub-ds+tx)]);
+  b.push({t:'tbl',head:['Description','Qty','Unit price','Amount'],rows:I.map(function(r){return[r.d||'',String(num(r.q||1)),mt(c,r.p),r.p===''?'':money(c,num(r.q||1)*num(r.p))]}),foot:foot.map(function(f){return[f[1],f[2]]}),span:2,w:[.46,.1,.22,.22],al:['l','r','r','r']});
+  if(v.terms&&v.terms.trim())b.push({t:'h',x:'Terms and notes'},{t:'p',x:v.terms.trim()});
+  b.push({t:'p',x:'To accept this quotation, please sign below and return a copy.',gap:4},{t:'sig',a:{n:g(v,'cl'),r:'Client signature'},b:{n:'Date',r:''}});return b}}
+];
+/* ---------------- state ---------------- */
+var cur=null,V={},LOGO=null,SK='tf-docmaker-v1';
+var SHARED={p1:1,p1a:1,co:1,coa:1,biz:1,biza:1,me:1,mea:1,ll:1,lla:1,sg:1,sgt:1,cur:1,law:1};
+function skey(d,f){return SHARED[f.id]?f.id:d.id+':'+f.id}
+function loadStore(){try{return JSON.parse(localStorage.getItem(SK)||'{}')}catch(e){return{}}}
+function defs(d){var s=loadStore(),v={};d.fields.forEach(function(f){if(f.type==='head')return;var k=f.id;
+  if(f.type==='list'){v[k]=(s['L:'+d.id+':'+k]||JSON.parse(JSON.stringify(f.def||[])))}
+  else if(s[skey(d,f)]!==undefined&&f.type!=='date'&&f.type!=='month')v[k]=s[skey(d,f)];
+  else if(f.def==='today')v[k]=today();else if(f.def!==undefined)v[k]=f.def;else v[k]=f.type==='check'?false:''});return v}
+function pickUI(){
+  var cats={};DOCS.forEach(function(d){(cats[d.cat]=cats[d.cat]||[]).push(d)});
+  $('pick').innerHTML='<div class="cats">'+Object.keys(cats).map(function(c){return'<h3>'+c+'</h3><div class="dg">'+cats[c].map(function(d){return'<button class="dc" data-d="'+d.id+'"><b>'+esc(d.name)+'</b><span>'+esc(d.desc)+'</span></button>'}).join('')+'</div>'}).join('')+'</div><p class="note" style="margin-top:18px">These are general templates, not legal advice. Laws differ by country, so have a lawyer check anything of high value. Your entries stay on this device.</p>';
 }
-function fdate(s){var m=/^(\d+)-(\d+)-(\d+)$/.exec(s||'');if(!m)return'';return new Date(+m[1],+m[2]-1,+m[3]).toLocaleDateString('en-US',{year:'numeric',month:'short',day:'numeric'})}
-function money(c){var cf=CUR[I.cur]||CUR.USD,d=cf[1],neg=c<0,a=Math.abs(c)/100;return(neg?'-':'')+cf[0]+a.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})}
-function calc(){
-  var T={lines:[],sub:0};
-  I.items.forEach(function(it){var c=cents(num(it.q)*num(it.r));T.lines.push(c);T.sub+=c});
-  T.disc=Math.round(T.sub*num(I.disc)/100);var base=T.sub-T.disc;T.taxc=Math.round(base*num(I.tax)/100);T.ship=cents(num(I.ship));
-  T.total=base+T.taxc+T.ship;T.paid=cents(num(I.paid));T.bal=T.total-T.paid;return T;
+$('pick').onclick=function(e){var b=e.target.closest('button[data-d]');if(b)openDoc(b.dataset.d)};
+$('back').onclick=function(){$('view').style.display='none';$('pick').style.display='block';cur=null;try{history.replaceState(null,'','#')}catch(e){}};
+function openDoc(id){
+  cur=DOCS.filter(function(d){return d.id===id})[0];if(!cur)return;V=defs(cur);LOGO=null;
+  $('pick').style.display='none';$('view').style.display='block';$('dname').textContent=cur.name;try{history.replaceState(null,'','#'+id)}catch(e){}
+  buildForm();preview();window.scrollTo(0,0);
+  $('disc').textContent=/Agreements/.test(cur.cat)?'This is a general template, not legal advice. Have a lawyer review it before relying on it for anything important.':'';
 }
-function nl(s){return esc(s)}
-function preview(){
-  var T=calc(),ac=I.accent||'#0b57d0',h='';
-  $('paper').style.setProperty('--ac',ac);
-  h+='<div class="hd"><div>'+(I.logo?'<img class="logo" alt="" src="'+I.logo+'">':'')+(I.from.name?'<b style="font-size:15px">'+esc(I.from.name)+'</b>':'')
-   +'<div class="mut">'+esc([I.from.address,I.from.email,I.from.phone,I.from.tax?'Tax ID: '+I.from.tax:''].filter(Boolean).join('\n'))+'</div></div>'
-   +'<div><h3>INVOICE</h3><div class="mt"><span class="mut">No.</span><span>'+esc(I.num)+'</span><span class="mut">Issued</span><span>'+esc(fdate(I.issue))+'</span><span class="mut">Due</span><span>'+esc(fdate(dueDate()))+'</span></div></div></div>';
-  h+='<div class="bt"><div class="mut" style="font-weight:600">Bill to</div>'+(I.to.name?'<b>'+esc(I.to.name)+'</b>':'<span class="mut">Client name</span>')+'<div class="mut">'+esc([I.to.address,I.to.email].filter(Boolean).join('\n'))+'</div></div>';
-  h+='<table><thead><tr><th>Description</th><th class="r">Qty</th><th class="r">Rate</th><th class="r">Amount</th></tr></thead><tbody>';
-  I.items.forEach(function(it,i){h+='<tr><td>'+esc(it.d)+'</td><td class="r">'+esc(num(it.q))+'</td><td class="r">'+money(cents(num(it.r)))+'</td><td class="r">'+money(T.lines[i])+'</td></tr>'});
-  h+='</tbody></table><div class="tt"><div><span>Subtotal</span><span>'+money(T.sub)+'</span></div>';
-  if(T.disc)h+='<div><span>Discount ('+num(I.disc)+'%)</span><span>-'+money(T.disc)+'</span></div>';
-  if(num(I.tax))h+='<div><span>'+esc(I.taxName||'Tax')+' ('+num(I.tax)+'%)</span><span>'+money(T.taxc)+'</span></div>';
-  if(T.ship)h+='<div><span>Shipping or fees</span><span>'+money(T.ship)+'</span></div>';
-  h+='<div class="g"><span>Total</span><span>'+money(T.total)+'</span></div>';
-  if(T.paid)h+='<div><span>Paid</span><span>-'+money(T.paid)+'</span></div><div class="b"><span>Balance due</span><span>'+money(T.bal)+'</span></div>';
-  h+='</div>';
-  if(I.pay)h+='<div class="nt"><b>Payment details</b>'+esc(I.pay)+'</div>';
-  if(I.notes)h+='<div class="nt"><b>Notes</b>'+esc(I.notes)+'</div>';
-  $('paper').innerHTML=h;
-  var all=[I.from.name,I.from.address,I.from.email,I.from.phone,I.to.name,I.to.address,I.pay,I.notes,I.num].concat(I.items.map(function(x){return x.d})).join('');
-  $('wn').textContent=/[^\u0000-\u00FF\u20AC\u2018\u2019\u201C\u201D\u2013\u2014\u2022\u2026]/.test(all)?'Some characters will not show in the PDF download. Use "Print or save via browser" for this invoice.':'';
+function buildForm(){
+  var h='',pend=null;
+  cur.fields.forEach(function(f){
+    if(f.type==='head'){h+='<h4>'+esc(f.label)+'</h4>';return}
+    var id='f_'+f.id,val=V[f.id],inp='';
+    if(f.type==='text')inp='<input type="text" id="'+id+'" value="'+esc(val)+'" placeholder="'+esc(f.ph||'')+'" autocomplete="off">';
+    else if(f.type==='textarea')inp='<textarea id="'+id+'" rows="'+(f.rows||4)+'" style="min-height:'+((f.rows||4)*22+20)+'px" placeholder="'+esc(f.ph||'')+'">'+esc(val)+'</textarea>';
+    else if(f.type==='date'||f.type==='month'||f.type==='number')inp='<input type="'+(f.type==='number'?'number':f.type)+'" id="'+id+'" value="'+esc(val)+'"'+(f.type==='number'?' step="any" inputmode="decimal"':'')+'>';
+    else if(f.type==='select')inp='<select id="'+id+'">'+f.opts.map(function(o){return'<option'+(o===val||(!val&&o===f.opts[0])?' selected':'')+'>'+esc(o)+'</option>'}).join('')+'</select>';
+    else if(f.type==='check'){h+='<div class="fld ck"><label><input type="checkbox" id="'+id+'"'+(val?' checked':'')+'> '+esc(f.label)+'</label></div>';return}
+    else if(f.type==='list'){inp='<div class="lst" id="'+id+'"></div>'}
+    h+='<div class="fld"><label class="l" for="'+id+'">'+esc(f.label)+'</label>'+inp+(f.hint?'<div class="h">'+esc(f.hint)+'</div>':'')+'</div>';
+  });
+  if(cur.logo)h+='<h4>Logo (optional)</h4><div class="fld"><input type="file" id="logo" accept="image/*"><div class="h">Shown at the top of the document. Not saved after you leave.</div></div>';
+  $('form').innerHTML=h;
+  cur.fields.forEach(function(f){if(f.type==='list')drawList(f)});
+  if(cur.logo)$('logo').onchange=function(){readLogo(this.files[0])};
 }
-function items(){
-  $('items').innerHTML=I.items.map(function(it,i){return'<div class="it"><textarea class="f" data-i="'+i+'" data-f="d" placeholder="Description" aria-label="Description">'+esc(it.d)+'</textarea><input type="number" step="any" data-i="'+i+'" data-f="q" value="'+esc(it.q)+'" aria-label="Quantity" inputmode="decimal"><input type="number" step="any" data-i="'+i+'" data-f="r" value="'+esc(it.r)+'" aria-label="Rate" inputmode="decimal"><button class="g" data-x="'+i+'" aria-label="Remove item" title="Remove">&times;</button></div>'}).join('');
+function drawList(f){
+  var el=$('f_'+f.id),rows=V[f.id],tpl=f.cols.map(function(c){return c.w}).join(' ')+' 30px';
+  el.innerHTML=rows.map(function(r,i){return'<div class="lr" style="grid-template-columns:'+tpl+'">'+f.cols.map(function(c){return'<input type="'+(c.num?'number':'text')+'" data-l="'+f.id+'" data-i="'+i+'" data-c="'+c.id+'" placeholder="'+esc(c.l)+'" value="'+esc(r[c.id])+'"'+(c.num?' step="any" inputmode="decimal"':'')+'>'}).join('')+'<button data-rm="'+f.id+'" data-i="'+i+'" aria-label="Remove row">×</button></div>'}).join('')+'<button class="g" data-add="'+f.id+'" style="padding:5px 12px">+ Add row</button>';
 }
-$('items').oninput=function(e){var t=e.target,i=t.getAttribute('data-i');if(i===null)return;I.items[+i][t.getAttribute('data-f')]=t.getAttribute('data-f')==='d'?t.value:t.value;changed()};
-$('items').onclick=function(e){var b=e.target.closest('[data-x]');if(!b)return;I.items.splice(+b.getAttribute('data-x'),1);if(!I.items.length)I.items.push({d:'',q:1,r:0});items();changed()};
-$('addIt').onclick=function(){I.items.push({d:'',q:1,r:0});items();changed();var t=$('items').querySelectorAll('textarea');t[t.length-1].focus()};
-function fill(){
-  [].forEach.call(document.querySelectorAll('[data-k]'),function(el){var v=get(el.getAttribute('data-k'));el.value=v==null?'':v});
-  $('due').disabled=I.terms!=='custom';$('due').value=dueDate();$('rlogo').hidden=!I.logo;items();preview();
-}
-document.querySelector('#form').addEventListener('input',function(e){
-  var k=e.target.getAttribute&&e.target.getAttribute('data-k');if(!k)return;
-  setv(k,e.target.value);
-  if(k==='terms'||k==='issue'||k==='due'){$('due').disabled=I.terms!=='custom';if(I.terms!=='custom')$('due').value=dueDate()}
-  changed();
+$('form').addEventListener('input',function(e){
+  var t=e.target;if(t.hasAttribute('data-l')){V[t.dataset.l][+t.dataset.i][t.dataset.c]=t.value;persist();preview();return}
+  if(t.id&&t.id.indexOf('f_')===0){var k=t.id.slice(2);V[k]=t.type==='checkbox'?t.checked:t.value;persist();preview()}
 });
-function changed(){preview();try{localStorage.setItem('bt_invoice',JSON.stringify(I))}catch(e){}}
-$('logo').onchange=function(){
-  var f=this.files[0];if(!f)return;var im=new Image();
-  im.onload=function(){
-    var s=Math.min(1,480/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.naturalWidth*s));c.height=Math.max(1,Math.round(im.naturalHeight*s));
-    c.getContext('2d').drawImage(im,0,0,c.width,c.height);I.logo=c.toDataURL('image/png');I.logoW=c.width;I.logoH=c.height;$('rlogo').hidden=false;changed();
-  };
-  im.onerror=function(){$('wn').textContent='That logo file could not be read. Try a PNG or JPG.'};
-  im.src=URL.createObjectURL(f);this.value='';
-};
-$('rlogo').onclick=function(){I.logo='';I.logoW=I.logoH=0;this.hidden=true;changed()};
-var nwT=0;
-$('nw').onclick=function(){
-  var b=this;
-  if(!nwT){b.textContent='Click again to clear client and items';nwT=setTimeout(function(){nwT=0;b.textContent='New invoice'},4000);return}
-  clearTimeout(nwT);nwT=0;b.textContent='New invoice';
-  var n=fresh(),m=/^(.*?)(\d+)(\D*)$/.exec(I.num||''),next=I.num;
-  if(m){next=m[1]+String(+m[2]+1).padStart(m[2].length,'0')+m[3]}
-  I=Object.assign(n,{from:I.from,logo:I.logo,logoW:I.logoW,logoH:I.logoH,cur:I.cur,size:I.size,taxName:I.taxName,tax:I.tax,terms:I.terms,pay:I.pay,notes:I.notes,accent:I.accent,num:next});
-  fill();changed();
-};
-$('pr').onclick=function(){window.print()};
-function rgb(h){var m=/^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(h||'');return m?[parseInt(m[1],16),parseInt(m[2],16),parseInt(m[3],16)]:[11,87,208]}
-function makePdf(){
-  var J=window.jspdf.jsPDF,doc=new J({unit:'mm',format:I.size==='Letter'?'letter':'a4'}),W=doc.internal.pageSize.getWidth(),H=doc.internal.pageSize.getHeight(),M=16,A=rgb(I.accent),T=calc();
-  var INK=[20,24,31],MUT=[90,100,114];
-  function col(c){doc.setTextColor(c[0],c[1],c[2])}
-  var ly=M;
-  if(I.logo&&I.logoW){var s=Math.min(50/I.logoW,22/I.logoH),lw=I.logoW*s,lh=I.logoH*s;doc.addImage(I.logo,'PNG',M,ly,lw,lh);ly+=lh+3}
-  doc.setFont('helvetica','bold');doc.setFontSize(12);col(INK);if(I.from.name){doc.text(I.from.name,M,ly+4);ly+=6}
-  doc.setFont('helvetica','normal');doc.setFontSize(9);col(MUT);
-  var fl=[I.from.address,I.from.email,I.from.phone,I.from.tax?'Tax ID: '+I.from.tax:''].filter(Boolean).join('\n');
-  if(fl){var ls=doc.splitTextToSize(fl,95);doc.text(ls,M,ly+3);ly+=ls.length*4+2}
-  doc.setFont('helvetica','bold');doc.setFontSize(26);col(A);doc.text('INVOICE',W-M,M+8,{align:'right'});
-  var ry=M+16;doc.setFontSize(9);
-  [['No.',I.num],['Issued',fdate(I.issue)],['Due',fdate(dueDate())]].forEach(function(r){doc.setFont('helvetica','normal');col(MUT);doc.text(r[0],W-M-34,ry,{align:'right'});doc.setFont('helvetica','bold');col(INK);doc.text(String(r[1]||''),W-M,ry,{align:'right'});ry+=5});
-  var y=Math.max(ly,ry)+8;
-  doc.setFont('helvetica','bold');doc.setFontSize(9);col(MUT);doc.text('Bill to',M,y);y+=5;
-  doc.setFontSize(11);col(INK);if(I.to.name){doc.text(I.to.name,M,y);y+=5}
-  doc.setFont('helvetica','normal');doc.setFontSize(9.5);col(MUT);
-  var bl=[I.to.address,I.to.email].filter(Boolean).join('\n');if(bl){var bs=doc.splitTextToSize(bl,95);doc.text(bs,M,y);y+=bs.length*4.3}
-  y+=8;
-  var cw={q:18,r:30,a:34},dw=W-2*M-cw.q-cw.r-cw.a,xq=M+dw+cw.q,xr=xq+cw.r,xa=xr+cw.a;
-  function head(){
-    doc.setFillColor(A[0],A[1],A[2]);doc.rect(M,y,W-2*M,8,'F');doc.setFont('helvetica','bold');doc.setFontSize(9.5);doc.setTextColor(255,255,255);
-    doc.text('Description',M+2,y+5.4);doc.text('Qty',xq,y+5.4,{align:'right'});doc.text('Rate',xr,y+5.4,{align:'right'});doc.text('Amount',xa-2,y+5.4,{align:'right'});y+=8;
-  }
-  function ensure(h,redraw){if(y+h>H-M-6){doc.addPage();y=M;if(redraw)head()}}
-  head();
-  I.items.forEach(function(it,i){
-    doc.setFont('helvetica','normal');doc.setFontSize(9.5);
-    var ds=doc.splitTextToSize(String(it.d||''),dw-4),rh=Math.max(ds.length*4.4+3.6,8);ensure(rh,true);
-    col(INK);doc.text(ds,M+2,y+5);doc.text(String(num(it.q)),xq,y+5,{align:'right'});doc.text(money(cents(num(it.r))),xr,y+5,{align:'right'});doc.text(money(T.lines[i]),xa-2,y+5,{align:'right'});
-    doc.setDrawColor(229,231,235);doc.setLineWidth(.2);doc.line(M,y+rh,W-M,y+rh);y+=rh;
-  });
-  y+=6;var tx=W-M-82,tr=W-M-2;
-  function row(l,v,bold){ensure(7);doc.setFont('helvetica',bold?'bold':'normal');doc.setFontSize(bold?11:9.5);col(INK);doc.text(l,tx+2,y+4);doc.text(v,tr,y+4,{align:'right'});y+=bold?8:5.6}
-  var rows=[['Subtotal',money(T.sub)]];
-  if(T.disc)rows.push(['Discount ('+num(I.disc)+'%)','-'+money(T.disc)]);
-  if(num(I.tax))rows.push([(I.taxName||'Tax')+' ('+num(I.tax)+'%)',money(T.taxc)]);
-  if(T.ship)rows.push(['Shipping or fees',money(T.ship)]);
-  ensure(rows.length*5.6+22);
-  rows.forEach(function(r){row(r[0],r[1],false)});
-  doc.setDrawColor(A[0],A[1],A[2]);doc.setLineWidth(.6);doc.line(tx,y+1,W-M,y+1);y+=3;row('Total',money(T.total),true);
-  if(T.paid){row('Paid','-'+money(T.paid),false);doc.setFillColor(243,244,246);doc.rect(tx,y,W-M-tx,9,'F');doc.setFont('helvetica','bold');doc.setFontSize(11);col(INK);doc.text('Balance due',tx+2,y+6);doc.text(money(T.bal),tr,y+6,{align:'right'});y+=11}
-  y+=6;
-  [['Payment details',I.pay],['Notes',I.notes]].forEach(function(b){
-    if(!b[1])return;doc.setFontSize(9.5);var ls=doc.splitTextToSize(String(b[1]),W-2*M);ensure(10+ls.length*4.3);
-    doc.setFont('helvetica','bold');col(INK);doc.text(b[0],M,y+4);y+=6;doc.setFont('helvetica','normal');col(MUT);
-    ls.forEach(function(l){ensure(5);doc.text(l,M,y+3);y+=4.3});y+=5;
-  });
-  var n=doc.getNumberOfPages();
-  if(n>1)for(var p=1;p<=n;p++){doc.setPage(p);doc.setFont('helvetica','normal');doc.setFontSize(8);col(MUT);doc.text('Page '+p+' of '+n,W/2,H-8,{align:'center'})}
-  return doc;
+$('form').addEventListener('change',function(e){var t=e.target;if(t.id&&t.id.indexOf('f_')===0&&(t.type==='checkbox'||t.tagName==='SELECT')){V[t.id.slice(2)]=t.type==='checkbox'?t.checked:t.value;persist();preview()}});
+$('form').addEventListener('click',function(e){
+  var b=e.target.closest('button');if(!b)return;var f;
+  if(b.dataset.add){f=cur.fields.filter(function(x){return x.id===b.dataset.add})[0];var r={};f.cols.forEach(function(c){r[c.id]=''});V[f.id].push(r);drawList(f);persist();preview()}
+  else if(b.dataset.rm){f=cur.fields.filter(function(x){return x.id===b.dataset.rm})[0];V[f.id].splice(+b.dataset.i,1);drawList(f);persist();preview()}
+});
+function persist(){try{var s=loadStore();cur.fields.forEach(function(f){if(f.type==='head')return;if(f.type==='list')s['L:'+cur.id+':'+f.id]=V[f.id];else if(f.type!=='date'&&f.type!=='month')s[skey(cur,f)]=V[f.id]});localStorage.setItem(SK,JSON.stringify(s))}catch(e){}}
+function readLogo(file){
+  if(!file){LOGO=null;preview();return}
+  var im=new Image();im.onload=function(){var s=Math.min(1,500/im.width),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);var x=c.getContext('2d');x.drawImage(im,0,0,c.width,c.height);LOGO={url:c.toDataURL('image/png'),w:c.width,h:c.height};preview()};
+  im.onerror=function(){LOGO=null};im.src=URL.createObjectURL(file);
 }
-$('dl').onclick=function(){
+$('clr').onclick=function(){try{var s=loadStore();cur.fields.forEach(function(f){delete s[skey(cur,f)];delete s['L:'+cur.id+':'+f.id]});localStorage.setItem(SK,JSON.stringify(s))}catch(e){}V={};cur.fields.forEach(function(f){if(f.type!=='head')V[f.id]=f.type==='list'?JSON.parse(JSON.stringify(f.def||[])):f.def==='today'?today():f.def!==undefined?f.def:f.type==='check'?false:''});buildForm();preview()};
+/* ---------------- preview ---------------- */
+var timer=0;
+function blocks(){return cur.build(V)}
+function nl(s){return esc(s)}
+function html(bl){
+  var h='';if(LOGO&&cur.logo)h+='<img class="lg" src="'+LOGO.url+'" alt="">';
+  bl.forEach(function(b){
+    if(b.t==='title')h+='<h1>'+nl(b.x)+'</h1>';
+    else if(b.t==='meta')h+='<div class="meta">'+nl(b.x).replace(/\n/g,'<br>')+'</div>';
+    else if(b.t==='h')h+='<div class="ch" style="font-size:1.1em">'+nl(b.x)+'</div>';
+    else if(b.t==='cl')h+='<div class="ch">'+b.n+'. '+nl(b.h)+'</div><p>'+nl(b.x)+'</p>';
+    else if(b.t==='p')h+='<p style="'+(b.al==='r'?'text-align:right;':b.al==='c'?'text-align:center;':'')+(b.b?'font-weight:700;':'')+(b.sz?'font-size:'+b.sz+'px;':'')+(b.gap>=20?'margin-bottom:'+(b.gap*.8)+'px;':'')+'">'+nl(b.x)+'</p>';
+    else if(b.t==='kv')h+='<table style="border:0">'+b.rows.map(function(r){return'<tr><td style="border:0;width:28%;color:#555;padding:3px 8px 3px 0">'+nl(r[0])+'</td><td style="border:0;padding:3px 0;white-space:pre-wrap">'+nl(r[1])+'</td></tr>'}).join('')+'</table>';
+    else if(b.t==='tbl'){
+      h+='<table><thead><tr>'+b.head.map(function(c,i){return'<th'+(b.al[i]==='r'?' class="r"':'')+(b.rows.length===0&&i===0?' colspan="1"':'')+'>'+nl(c)+'</th>'}).join('')+'</tr></thead><tbody>'+b.rows.map(function(r){return'<tr>'+r.map(function(c,i){return'<td'+(b.al[i]==='r'?' class="r"':'')+'>'+nl(c)+'</td>'}).join('')+'</tr>'}).join('')+(b.foot||[]).map(function(r){return'<tr class="tot"><td colspan="'+(b.span?b.head.length-1:1)+'" class="r">'+nl(r[0])+'</td><td class="r">'+nl(r[1])+'</td></tr>'}).join('')+'</tbody></table>';}
+    else if(b.t==='sig')h+='<div class="sig"><div>'+nl(b.a.n)+(b.a.r?'<small>'+nl(b.a.r)+'</small>':'')+'</div>'+(b.b?'<div>'+nl(b.b.n)+(b.b.r?'<small>'+nl(b.b.r)+'</small>':'')+'</div>':'<div style="border:0"></div>')+'</div>';
+  });
+  return h;
+}
+function preview(){
+  clearTimeout(timer);timer=setTimeout(function(){
+    var bl=blocks(),el=$('paper-el');el.className='paper '+$('font').value;el.style.setProperty('--ac',accHex());el.style.setProperty('--acbg',accIsDef()?'#eee':rgb2hex(tint(accRGB(),.86)));el.innerHTML=html(bl);
+    var blanks=0;bl.forEach(function(b){var s=JSON.stringify(b);var m=s.match(/__________/g);if(m)blanks+=m.length});
+    $('stat').textContent=blanks?blanks+' blank'+(blanks>1?'s':'')+' left. Blanks print as lines you can fill in by hand.':'All fields filled in.';
+  },60);
+}
+$('font').onchange=preview;$('acc').oninput=preview;
+function accHex(){return $('acc').value||'#111111'}function accIsDef(){return accHex().toLowerCase()==='#111111'}
+function accRGB(){var h=accHex().slice(1);return[parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)]}
+function tint(c,t){return c.map(function(x){return Math.round(x+(255-x)*t)})}
+function rgb2hex(c){return'#'+c.map(function(x){return('0'+x.toString(16)).slice(-2)}).join('')}
+/* ---------------- PDF ---------------- */
+function fname(){return cur.name.replace(/\s*\(.*?\)/g,'').replace(/[^\w ]+/g,'').trim()}
+function lat1(s){return String(s).replace(/[\u2018\u2019]/g,"'").replace(/[\u201c\u201d]/g,'"').replace(/[\u2013\u2014]/g,'-').replace(/\u2026/g,'...').replace(/[^\x00-\xFF]/g,'?')}
+var FONTS={times:{pdf:'times',word:'Times New Roman'},helv:{pdf:'helvetica',word:'Arial'},cour:{pdf:'courier',word:'Courier New'},
+ caladea:{pdf:'Caladea',word:'Cambria',files:['Caladea-Regular.ttf','Caladea-Bold.ttf']},carlito:{pdf:'Carlito',word:'Calibri',files:['Carlito-Regular.ttf','Carlito-Bold.ttf']},
+ crimson:{pdf:'CrimsonText',word:'Garamond',files:['CrimsonText-Regular.ttf','CrimsonText-Bold.ttf']},cardo:{pdf:'Cardo',word:'Book Antiqua',files:['Cardo-Regular.ttf','Cardo-Bold.ttf']},
+ fira:{pdf:'FiraSans',word:'Segoe UI',files:['FiraSans-Regular.ttf','FiraSans-Bold.ttf']}};
+var fb={};
+function uni(s){return String(s).replace(/[\u2018\u2019]/g,"'").replace(/[\u201c\u201d]/g,'"').replace(/\u2026/g,'...').replace(/[^\u0000-\u024F\u2013\u2014\u2022\u20AC\u2122]/g,'?')}
+async function loadFonts(k){var f=FONTS[k].files;if(!f)return;for(var i=0;i<f.length;i++){if(fb[f[i]])continue;var r=await fetch('../fonts/doc/'+f[i]);if(!r.ok)throw new Error('Could not load the font file.');var u=new Uint8Array(await r.arrayBuffer()),bin='';for(var j=0;j<u.length;j+=8192)bin+=String.fromCharCode.apply(null,u.subarray(j,j+8192));fb[f[i]]=btoa(bin)}}
+function makePDF(bl){var r=toPDF(bl,-1);if(r&&r.retry!=null)r=toPDF(bl,r.retry);return r}
+function grpStart(bl){var si=-1;bl.forEach(function(b,i){if(b.t==='sig')si=i});if(si<1)return -1;var st=si-1;if(st>0&&bl[st-1].t==='h')st--;return st}
+function toPDF(bl,brk){
+  var J=window.jspdf.jsPDF,pf=$('paper').value==='letter'?'letter':'a4',d=new J({unit:'pt',format:pf}),W=d.internal.pageSize.getWidth(),Hh=d.internal.pageSize.getHeight(),M=64,FK=$('font').value,FD=FONTS[FK],fnt=FD.pdf,y=M,CW=W-2*M;
+  if(FD.files){d.addFileToVFS(FD.files[0],fb[FD.files[0]]);d.addFont(FD.files[0],fnt,'normal');d.addFileToVFS(FD.files[1],fb[FD.files[1]]);d.addFont(FD.files[1],fnt,'bold')}
+  function latin(t){return FD.files?uni(t):lat1(t)}
+  function need(h){if(y+h>Hh-M){d.addPage();y=M}}
+  function wrap(t,w,sz,b){d.setFont(fnt,b?'bold':'normal');d.setFontSize(sz);return d.splitTextToSize(latin(t),w)}
+  function para(t,o){o=o||{};var sz=o.sz||11,lh=sz*1.42,ls=wrap(t,CW,sz,o.b);ls.forEach(function(l){need(lh);d.setFont(fnt,o.b?'bold':'normal');d.setFontSize(sz);if(o.color)d.setTextColor(o.color[0],o.color[1],o.color[2]);var x=M,al='left';if(o.al==='c'){x=W/2;al='center'}else if(o.al==='r'){x=W-M;al='right'}d.text(l,x,y+sz,{align:al});if(o.color)d.setTextColor(0);y+=lh});y+=(o.gap==null?7:o.gap)}
+  if(LOGO&&cur.logo){var lh=44,lw=LOGO.w*lh/LOGO.h;if(lw>180){lw=180;lh=LOGO.h*lw/LOGO.w}try{d.addImage(LOGO.url,'PNG',M,y,lw,lh)}catch(e){}y+=lh+12}
+  var sigAt=grpStart(bl);
+  bl.forEach(function(b,bi){
+    if(brk>=0&&bi===brk&&y>M+4){d.addPage();y=M}
+    if(b.t==='title'){y+=2;para(b.x,{sz:17,b:true,al:'c',gap:4,color:accIsDef()?null:accRGB()})}
+    else if(b.t==='meta')para(b.x,{sz:10,al:'c',gap:12});
+    else if(b.t==='h'){need(40);para(b.x,{sz:12.5,b:true,gap:5})}
+    else if(b.t==='cl'){need(56);para(b.n+'. '+b.h,{sz:11.5,b:true,gap:2});para(b.x,{gap:7})}
+    else if(b.t==='p')para(b.x,{b:b.b,al:b.al,sz:b.sz,gap:b.gap});
+    else if(b.t==='kv'){b.rows.forEach(function(r){var l2=wrap(r[1],CW*.7,11,false),rh=Math.max(l2.length,1)*15.5;need(rh);d.setFont(fnt,'normal');d.setFontSize(11);d.setTextColor(90);d.text(latin(r[0]),M,y+11);d.setTextColor(0);l2.forEach(function(l,i){d.text(l,M+CW*.3,y+11+i*15.5)});y+=rh+2});y+=6}
+    else if(b.t==='tbl'){
+      var cw=b.w.map(function(x){return x*CW}),pad=5,lh2=14,span=b.span||1;
+      var bodyRow=false;
+      function row(cells,bold,fill,cws,als){var ls=cells.map(function(c,i){return wrap(c,cws[i]-2*pad,10.5,bold)}),h=Math.max.apply(0,ls.map(function(a){return a.length}))*lh2+2*pad;if(y+h>Hh-M){d.addPage();y=M;if(bodyRow){bodyRow=false;row(b.head,true,230,cw,b.al);bodyRow=true}}var x=M;
+        var hd=(fill===230&&!accIsDef());if(fill){if(hd)d.setFillColor.apply(d,tint(accRGB(),.86));else d.setFillColor(fill);d.rect(M,y,CW,h,'F')}if(hd){var ac=accRGB();d.setTextColor(ac[0],ac[1],ac[2])}
+        d.setDrawColor(160);cws.forEach(function(w,i){d.rect(x,y,w,h);d.setFont(fnt,bold?'bold':'normal');d.setFontSize(10.5);ls[i].forEach(function(l,j){var ty=y+pad+10+j*lh2;if(als[i]==='r')d.text(l,x+w-pad,ty,{align:'right'});else d.text(l,x+pad,ty)});x+=w});if(hd)d.setTextColor(0);y+=h}
+      row(b.head,true,230,cw,b.al);bodyRow=true;b.rows.forEach(function(r){row(r,false,null,cw,b.al)});
+      if(b.foot&&y+b.foot.length*26>Hh-M){d.addPage();y=M;row(b.head,true,230,cw,b.al)}
+      (b.foot||[]).forEach(function(r){var ns=b.span?b.head.length-1:1,first=cw.slice(0,ns).reduce(function(a,c){return a+c},0);row(r,true,245,[first,cw[ns]],['r','r'])});bodyRow=false;y+=12}
+    else if(b.t==='sig'){if(brk<0&&y+80>Hh-M)return{retry:sigAt};need(80);y+=34;var half=(CW-40)/2,cols=b.b?[b.a,b.b]:[b.a];cols.forEach(function(s,i){var x=M+i*(half+40);d.setDrawColor(0);d.line(x,y,x+half,y);d.setFont(fnt,'normal');d.setFontSize(10.5);d.text(latin(s.n),x,y+13);if(s.r){d.setTextColor(90);d.setFontSize(9.5);d.text(latin(s.r),x,y+26);d.setTextColor(0)}});y+=40}
+  });
+  var n=d.getNumberOfPages();for(var i=1;i<=n;i++){d.setPage(i);d.setFont(fnt,'normal');d.setFontSize(8.5);d.setTextColor(130);d.text('Page '+i+' of '+n,W/2,Hh-30,{align:'center'});d.setTextColor(0)}
+  return d;
+}
+$('dpdf').onclick=async function(){try{await loadFonts($('font').value);makePDF(blocks()).save(fname()+'.pdf')}catch(e){alert('Could not make the PDF: '+e.message)}};
+$('dprint').onclick=function(){$('paper-el').style.maxHeight='none';preview();setTimeout(function(){window.print();$('paper-el').style.maxHeight=''},200)};
+/* ---------------- Word ---------------- */
+$('ddoc').onclick=async function(){
   try{
-    if(!window.jspdf){$('wn').textContent='The PDF helper could not load. Check your connection, or use "Print or save via browser".';return}
-    var doc=makePdf(),name=(I.num||'invoice').replace(/[^A-Za-z0-9._-]+/g,'-')+'.pdf';doc.save(name);
-  }catch(e){$('wn').textContent='Could not build the PDF: '+(e.message||e)}
+    if(!window.docx)await loadScript('../lib/docx.min.js');var X=window.docx,bl=blocks(),FN=FONTS[$('font').value].word,ch=[],letter=$('paper').value==='letter';
+    function run(t,o){o=o||{};return new X.TextRun({text:t,bold:!!o.b,size:(o.sz||11)*2,font:FN,color:o.color,break:o.br})}
+    function lines(t,o){var a=String(t).split('\n'),r=[];a.forEach(function(l,i){r.push(new X.TextRun({text:l,bold:!!(o&&o.b),size:((o&&o.sz)||11)*2,font:FN,color:o&&o.color,break:i?1:0}))});return r}
+    function P(t,o){o=o||{};return new X.Paragraph({children:lines(t,o),alignment:o.al==='c'?X.AlignmentType.CENTER:o.al==='r'?X.AlignmentType.RIGHT:X.AlignmentType.LEFT,spacing:{after:(o.gap==null?7:o.gap)*20,line:300},keepNext:!!o.keep})}
+    var CWD=letter?9720:9386,sigAt=grpStart(bl),NB={style:X.BorderStyle.NONE,size:0,color:'FFFFFF'},NBS={top:NB,bottom:NB,left:NB,right:NB};
+    function cell(t,w,o){o=o||{};return new X.TableCell({width:{size:Math.round(w/100*CWD),type:X.WidthType.DXA},margins:{top:70,bottom:70,left:100,right:100},shading:o.fill?{fill:o.fill,type:X.ShadingType.CLEAR,color:'auto'}:undefined,borders:o.nob?NBS:undefined,columnSpan:o.span,children:[new X.Paragraph({alignment:o.al==='r'?X.AlignmentType.RIGHT:X.AlignmentType.LEFT,children:lines(t,{b:o.b,sz:10.5,color:o.color})})]})}
+    if(LOGO&&cur.logo){var lh=44,lw=LOGO.w*lh/LOGO.h;if(lw>180){lw=180;lh=LOGO.h*lw/LOGO.w}var bin=atob(LOGO.url.split(',')[1]),u8=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);ch.push(new X.Paragraph({spacing:{after:200},children:[new X.ImageRun({data:u8,type:'png',transformation:{width:Math.round(lw),height:Math.round(lh)}})]}))}
+    bl.forEach(function(b,bi){var K=sigAt>=0&&bi>=sigAt&&bi<sigAt+3;
+      if(b.t==='title')ch.push(P(b.x,{sz:17,b:true,al:'c',gap:4,color:accIsDef()?undefined:accHex().slice(1)}));
+      else if(b.t==='meta')ch.push(P(b.x,{sz:10,al:'c',gap:12}));
+      else if(b.t==='h')ch.push(P(b.x,{sz:12.5,b:true,gap:5,keep:true}));
+      else if(b.t==='cl'){ch.push(P(b.n+'. '+b.h,{sz:11.5,b:true,gap:2,keep:true}));ch.push(P(b.x,{keep:K}))}
+      else if(b.t==='p')ch.push(P(b.x,Object.assign({},b,{keep:K})));
+      else if(b.t==='kv')ch.push(new X.Table({width:{size:CWD,type:X.WidthType.DXA},columnWidths:[Math.round(.3*CWD),Math.round(.7*CWD)],layout:X.TableLayoutType.FIXED,borders:{top:NB,bottom:NB,left:NB,right:NB,insideHorizontal:NB,insideVertical:NB},rows:b.rows.map(function(r){return new X.TableRow({children:[cell(r[0],30,{nob:1}),cell(r[1],70,{nob:1})]})})}),P('',{gap:4}));
+      else if(b.t==='tbl'){var span=b.span||1,ws=b.w.map(function(x){return Math.round(x*100)}),rows=[new X.TableRow({tableHeader:true,children:b.head.map(function(c,i){return cell(c,ws[i],{b:true,fill:accIsDef()?'E6E6E6':rgb2hex(tint(accRGB(),.86)).slice(1),color:accIsDef()?undefined:accHex().slice(1),al:b.al[i]})})})];
+        b.rows.forEach(function(r){rows.push(new X.TableRow({cantSplit:true,children:r.map(function(c,i){return cell(c,ws[i],{al:b.al[i]})})}))});
+        (b.foot||[]).forEach(function(r){var ns=b.span?b.head.length-1:1,fw=ws.slice(0,ns).reduce(function(a,c){return a+c},0);rows.push(new X.TableRow({children:[cell(r[0],fw,{b:true,fill:'F5F5F5',al:'r',span:ns>1?ns:undefined}),cell(r[1],ws[ns],{b:true,fill:'F5F5F5',al:'r'})]}))});
+        ch.push(new X.Table({width:{size:CWD,type:X.WidthType.DXA},columnWidths:ws.map(function(w){return Math.round(w/100*CWD)}),layout:X.TableLayoutType.FIXED,rows:rows}),P('',{gap:6}))}
+      else if(b.t==='sig'){ch.push(P('',{gap:18,keep:true}));var cols=b.b?[b.a,b.b]:[b.a],TB={style:X.BorderStyle.SINGLE,size:6,color:'000000'};
+        ch.push(new X.Table({width:{size:CWD,type:X.WidthType.DXA},columnWidths:[Math.round(CWD/2),Math.round(CWD/2)],layout:X.TableLayoutType.FIXED,borders:{top:NB,bottom:NB,left:NB,right:NB,insideHorizontal:NB,insideVertical:NB},rows:[new X.TableRow({cantSplit:true,children:cols.map(function(s){return new X.TableCell({width:{size:Math.round(CWD/2),type:X.WidthType.DXA},borders:{top:TB,bottom:NB,left:NB,right:NB},margins:{top:80,left:40,right:200},children:[new X.Paragraph({children:lines(s.n,{sz:10.5})}),new X.Paragraph({children:[run(s.r||'',{sz:9.5,color:'666666'})]})]})}).concat(b.b?[]:[new X.TableCell({width:{size:Math.round(CWD/2),type:X.WidthType.DXA},borders:NBS,children:[new X.Paragraph('')]})])})]}))}
+    });
+    var doc=new X.Document({sections:[{properties:{page:{size:letter?{width:12240,height:15840}:{width:11906,height:16838},margin:{top:1260,bottom:1260,left:1260,right:1260}}},children:ch}]});
+    var blob=await X.Packer.toBlob(doc),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fname()+'.docx';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},4000);
+  }catch(e){alert('Could not make the Word file: '+e.message)}
 };
-fill();
+$('paper').onchange=function(){};
+pickUI();
+var hh=(location.hash||'').slice(1);if(hh)openDoc(hh);
 </script>
-<script>if('serviceWorker'in navigator&&/^https?:/.test(location.protocol))addEventListener('load',function(){navigator.serviceWorker.register('../sw.js').catch(function(){})})</script>
+<script src="../tools.js"></script><script src="../shell.js"></script><script>if('serviceWorker'in navigator&&/^https?:/.test(location.protocol))addEventListener('load',function(){navigator.serviceWorker.register('../sw.js').catch(function(){})})</script>
 </body>
 </html>

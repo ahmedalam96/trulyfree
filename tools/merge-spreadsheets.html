@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Merge spreadsheets | TrulyFree</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>/*tokens*/
+:root{--bg:#f2f4f8;--panel:#ffffff;--soft:#e9edf3;--ink:#10131a;--mute:#454d5e;--line:#d5dbe5;--acc:#2447f5;--brand:#2447f5;--btn:#10131a;--btn2:#10131a;--btnink:#ffffff;--r:10px;--shadow:0 1px 2px rgba(16,19,26,.06);--delbg:#fde7e4;--addbg:#dff4e8;--delmk:#f5b5ad;--addmk:#9fdcbb;--fh:"Bricolage Grotesque","Instrument Sans",system-ui,sans-serif;--fb:"Instrument Sans",Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+
+html{scroll-padding-top:72px}
+*,*:before,*:after{box-sizing:inherit}
+body{margin:0;background-color:var(--bg);color:var(--ink);font:16px/1.55 var(--fb);-webkit-font-smoothing:antialiased}
+main{max-width:none;margin:0;padding:20px clamp(16px,2.2vw,40px) 48px}
+h1{font-family:var(--fh);font-weight:700;font-size:clamp(2rem,4.5vw,2.7rem);line-height:1.06;margin:14px 0 12px;letter-spacing:-.045em}
+.lede{color:var(--mute);max-width:62ch;margin:0 0 16px}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;align-items:center}
+.opts label{display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--panel);padding:5px 10px;border-radius:var(--r);font-size:.9rem;cursor:pointer}
+.opts select{font:inherit;background:transparent;color:var(--ink);border:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);min-width:0}
+.bh{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 12px;border-bottom:1px solid var(--line);font-weight:600}
+.bh small{color:var(--mute);font-weight:400;margin-left:8px}
+textarea{font:13px/1.5 "JetBrains Mono",ui-monospace,monospace;display:block;margin:0;padding:12px;border:0;background:transparent;color:var(--ink);resize:vertical;width:100%;white-space:pre;overflow:auto}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+button{font:inherit;font-weight:500;font-size:.92rem;border:1px solid var(--btn);background:var(--btn);color:var(--btnink);border-radius:8px;padding:8px 14px;cursor:pointer}
+button:hover:not(:disabled){background:var(--brand);border-color:var(--brand);color:#fff}
+button.g{background:var(--panel);color:var(--ink);border-color:var(--line);box-shadow:none}button.g:hover:not(:disabled){opacity:1;background:var(--bg);color:var(--ink);border-color:var(--mute)}
+button[aria-pressed=true]{background:var(--btn);border-color:var(--btn);color:var(--btnink)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0;align-items:center}
+.sum{margin:8px 0 10px;color:var(--mute)}.sum b{color:var(--ink)}
+.msg{color:#c4281c;min-height:1.2em}
+.tw{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:var(--r)}
+table{border-collapse:collapse;width:100%;font:12.5px/1.45 "JetBrains Mono",ui-monospace,monospace}
+td,th{text-align:left}
+th{font-family:Inter,sans-serif;color:var(--mute);padding:6px 10px;border-bottom:1px solid var(--line)}
+td.ln{color:var(--mute);text-align:right;user-select:none}
+td.c{white-space:pre-wrap;word-break:break-word;width:50%}
+td.d{background:var(--delbg)}td.a{background:var(--addbg)}td.e{background:transparent}
+mark{border-radius:2px;color:inherit}
+td.d mark{background:var(--delmk)}td.a mark{background:var(--addmk)}
+
+
+input[type=text],input[type=number],input[type=email],input[type=date],select,textarea.in{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:6px 10px}
+input[type=text]:focus,input[type=number]:focus,select:focus,textarea:focus{outline:2px solid var(--acc);outline-offset:1px;border-color:transparent}
+input[type=range],input[type=checkbox],input[type=radio]{accent-color:var(--btn)}
+.drop{transition:border-color .15s,background .15s,transform .15s}.drop:hover,.drop.on{border-color:var(--mute)!important;background:color-mix(in srgb,var(--ink) 3%,transparent)!important}
+.drop b{font-size:1.05rem}
+.chip,.ml span{border-radius:8px!important}
+.bt-back{margin:0 0 10px}
+.bt-back a{display:inline-flex;align-items:center;gap:10px;padding:0;border:0;background:none;color:var(--ink)!important;font-weight:600;font-size:1.02rem;letter-spacing:-.02em;text-decoration:none!important}
+.bt-back .lm{width:24px;height:24px;border-radius:7px;background:var(--brand);display:inline-block;position:relative}.bt-back .lm:after{content:"";position:absolute;left:6px;top:7px;width:12px;height:10px;background:linear-gradient(#000,#000) 0 0/12px 2px no-repeat,linear-gradient(#000,#000) 0 4px/12px 2px no-repeat,linear-gradient(#000,#000) 0 8px/8px 2px no-repeat}
+.bt-back a:hover{opacity:.75}
+
+input,select,textarea{box-sizing:border-box!important;max-width:100%}
+select{font-family:var(--fb)!important;font-size:.92rem;appearance:none;-webkit-appearance:none;padding-right:30px!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 11px center;cursor:pointer}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 11px center!important}
+input[type=file]{width:100%;font-size:.82rem}
+input[type=color]{width:46px;height:34px;padding:2px!important;border-radius:var(--r);border:1px solid var(--line);background:var(--panel);cursor:pointer}
+input[type=color]::-webkit-color-swatch-wrapper{padding:2px}input[type=color]::-webkit-color-swatch{border:0;border-radius:2px}
+input[type=file]{font:inherit;font-size:.9rem;color:var(--mute);max-width:100%}
+input[type=file]::file-selector-button{font:inherit;font-weight:500;font-size:.88rem;margin-right:10px;padding:6px 12px;border-radius:var(--r);border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+input[type=file]::file-selector-button:hover{border-color:var(--ink)}
+input[type=range]{height:4px}
+label{color:var(--mute)}
+details>summary{cursor:pointer}
+::placeholder{color:color-mix(in srgb,var(--mute) 70%,transparent)}
+.chips .chip,.chip{background:var(--panel);border:1px solid var(--line)}
+.ex,.sg,.box,.tw{border-radius:var(--r)}
+.drop{color:var(--ink)}
+[hidden]{display:none!important}
+
+/*toolbar*/
+.tbar{margin:0!important;width:100%;border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:5}
+.tbar .in{width:100%;box-sizing:border-box;max-width:none;margin:0;padding:0 clamp(16px,2.2vw,40px);height:60px;display:flex;align-items:center;gap:12px}
+.tbar .brand,.tbar .sl,.tbar .al{display:none}
+.tbar h1{margin:0;display:flex;align-items:center;gap:11px;font-family:var(--fh);font-size:1.18rem;font-weight:700;letter-spacing:-.025em;line-height:1}
+.tbar .ti{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;background:var(--h)}
+.tbar .ti svg{width:17px;height:17px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tbar .sp{flex:1}
+.tbar .priv{display:flex;align-items:center;gap:7px;color:var(--mute);font-size:.84rem}
+.tbar .priv:before{content:"";width:7px;height:7px;border-radius:50%;background:#0b8f63}
+.sub{color:var(--mute);margin:4px 0 16px;max-width:70ch;font-size:.97rem}
+@media(max-width:620px){.tbar .priv{display:none}.tbar .in{gap:10px}}
+@media print{.tbar{display:none!important}}
+.drop:hover,.drop.on,.drop.over{border-color:var(--h)}
+.addbar{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;margin:2px 0 18px}
+.addbtn{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#fff;border:0;border-radius:9px;padding:10px 18px;font:600 .95rem var(--fb);cursor:pointer;box-shadow:none}
+.addbtn:hover{background:var(--h,#2447f5);color:#fff}
+.addbtn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.addtx{color:var(--mute);font-size:.92rem}.addfmt{color:var(--mute);font-size:.82rem;border:1px solid var(--line);border-radius:6px;padding:2px 8px}
+.addsp{flex:1}.addlnk{background:none;border:0;color:var(--ink);text-decoration:underline;font:inherit;font-size:.92rem;padding:4px;cursor:pointer;box-shadow:none}
+.addmsg{flex-basis:100%;color:#c4281c;font-size:.9rem;margin:0}.addmsg:empty{display:none}
+.dropov{position:fixed;inset:0;z-index:50;background:rgba(16,19,26,.72);display:flex;align-items:center;justify-content:center;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .12s}
+.dropov.on{opacity:1;visibility:visible}
+.dropov div{border:2px solid var(--h,#2447f5);border-radius:16px;padding:44px 56px;text-align:center;background:#fff;max-width:min(560px,86vw)}
+.dropov b{display:block;font-size:1.4rem;font-family:var(--fh);color:var(--ink);margin-bottom:6px}.dropov span{color:var(--mute);font-size:.95rem}
+@media(hover:none){.addtx{display:none}}
+@media(prefers-reduced-motion:reduce){.dropov{transition:none}}
+
+html.embed .tbar,html.embed .addbar,html.embed .sub{display:none!important}
+html.embed main{padding-top:14px}
+
+.hero{display:flex;align-items:center;gap:18px;justify-content:space-between;margin:0 0 14px;padding:4px 4px 4px 2px;border:0;border-radius:0;background:none}
+.hero .sub{margin:0;font-size:1rem;color:var(--muted,#5b6472);max-width:56ch;line-height:1.5;font-weight:400}
+.hero .art{flex:0 0 auto;width:96px;line-height:0;opacity:.85}.hero .art svg{width:100%;height:auto;display:block}
+@media(max-width:640px){.hero{padding:10px 8px 10px 14px;gap:6px}.hero .sub{font-size:.95rem}.hero .art{width:64px}}
+html.embed .hero{display:none!important}
+
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media(max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}}
+.pn{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;min-width:0}
+.pn>h2,.lb{font:700 .95rem var(--fb);margin:0 0 8px;display:block;color:var(--ink)}
+textarea.t{width:100%;min-height:240px;font:.9rem/1.5 "JetBrains Mono",ui-monospace,monospace;resize:vertical;padding:12px!important}
+textarea.s{min-height:120px}
+.row{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:12px 0 0}
+.row label{display:flex;align-items:center;gap:7px;color:var(--ink)}
+.row input[type=number],.row input[type=text],.row input[type=date],.row input[type=datetime-local]{width:auto}
+#op{width:100%;min-width:0}
+select{max-width:100%}.row label{max-width:100%}
+.grow{flex:1;min-width:120px}
+.row label.grow{display:flex;align-items:center;min-width:0;white-space:nowrap}.row input.grow{min-width:0;width:100%}
+.out{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;font:.9rem/1.55 "JetBrains Mono",ui-monospace,monospace;white-space:pre-wrap;word-break:break-word;min-height:60px}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0}
+.kv>div{background:var(--bg);border-radius:10px;padding:12px 14px}.kv b{display:block;font:800 1.55rem/1.1 var(--fh);letter-spacing:-.02em}.kv span{color:var(--mute);font-size:.86rem}
+.tbl{width:100%;border-collapse:collapse;font-size:.92rem}.tbl th,.tbl td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}.tbl th{background:var(--bg);font-weight:650}.tbl td.n,.tbl th.n{text-align:right;font-variant-numeric:tabular-nums}
+.tbl tr:last-child td{border-bottom:0}
+.sc{overflow:auto;border:1px solid var(--line);border-radius:10px;max-height:420px}
+ins{background:var(--addbg);text-decoration:none;border-radius:3px}del{background:var(--delbg);border-radius:3px}
+mark{background:#ffe27a;color:var(--ink);border-radius:3px}
+.err{color:#c4281c}.ok{color:#0b7a55}
+.big{font:800 clamp(1.8rem,4vw,2.6rem)/1.1 var(--fh);letter-spacing:-.03em}
+.seg2{display:flex;flex-wrap:wrap;gap:8px}.seg2 button{padding:8px 14px}
+.seg2 button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+button.g{background:#fff;color:var(--ink);border:1px solid var(--line)}button.g:hover:not(:disabled){background:#fff;color:var(--ink);border-color:var(--ink)}
+.sw{width:56px;height:56px;border-radius:12px;border:1px solid var(--line)}
+</style>
+<meta name="description" content="Stack CSV and Excel files into one file. Columns are matched by name. Free, runs in your browser. Nothing is uploaded."><link rel="canonical" href="https://ahmedalam96.github.io/trulyfree/tools/merge-spreadsheets.html"><meta property="og:title" content="Merge spreadsheets | TrulyFree"><meta property="og:description" content="Stack CSV and Excel files into one file. Columns are matched by name. Free, runs in your browser. Nothing is uploaded."><meta property="og:type" content="website"><meta property="og:url" content="https://ahmedalam96.github.io/trulyfree/tools/merge-spreadsheets.html"><meta name="twitter:card" content="summary">
+<link rel="icon" href="../icon-192.png"><link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#f2f4f8"><link rel="apple-touch-icon" href="../icon-192.png"><script>if(/[?&]embed=1/.test(location.search))document.documentElement.classList.add("embed")</script>
+</head>
+<body>
+<header class="tbar" style="--h:#2447f5"><div class="in"><a class="brand" href="../index.html"><span class="lm"></span>TrulyFree</a><span class="sl">/</span><h1><span class="ti"><svg viewBox="0 0 24 24"><path d="M6 4v5a4 4 0 004 4h4a4 4 0 014 4v3M18 4v5a4 4 0 01-4 4M15 19l3 3 3-3"/></svg></span>Merge spreadsheets</h1><span class="sp"></span><a class="al" href="../index.html">All tools</a><span class="priv">Runs on your device</span></div></header>
+<style>:root{--h:#2447f5;--brand:#2447f5;--acc:#2447f5}</style><main>
+<section class="hero" style="--h:#2447f5"><p class="sub">Add two or more files with the same kind of data.</p><div class="art"><svg viewBox="0 0 250 150" role="img" aria-hidden="true" focusable="false"><ellipse cx="125" cy="140" rx="92" ry="7" fill="#2447f5" fill-opacity=".1"/><circle cx="31" cy="30" r="5" fill="#2447f5" fill-opacity="0.35"/><circle cx="227" cy="41" r="3" fill="#2447f5" fill-opacity="0.5"/><circle cx="32" cy="122" r="4" fill="#2447f5" fill-opacity="0.25"/><circle cx="215" cy="130" r="6" fill="#2447f5" fill-opacity="0.2"/><path d="M214 20v10M209 25h10" stroke="#2447f5" stroke-opacity=".5" stroke-width="2.5" stroke-linecap="round"/><rect x="26" y="24" width="74" height="50" rx="8" fill="#fff" stroke="#2447f5" stroke-opacity=".4"/><rect x="30" y="28" width="19" height="11" rx="3" fill="#2447f5" fill-opacity=".1"/><rect x="52" y="28" width="19" height="11" rx="3" fill="#2447f5" fill-opacity=".1"/><rect x="74" y="28" width="19" height="11" rx="3" fill="#2447f5" fill-opacity=".1"/><rect x="30" y="42" width="19" height="11" rx="3" fill="#2447f5" fill-opacity=".1"/><rect x="52" y="42" width="19" height="11" rx="3" fill="#2447f5" fill-opacity=".1"/><rect x="74" y="42" width="19" height="11" rx="3" fill="#2447f5" fill-opacity=".1"/><rect x="30" y="56" width="19" height="11" rx="3" fill="#2447f5" fill-opacity=".1"/><rect x="52" y="56" width="19" height="11" rx="3" fill="#2447f5" fill-opacity=".1"/><rect x="74" y="56" width="19" height="11" rx="3" fill="#2447f5" fill-opacity=".1"/><rect x="26" y="84" width="74" height="50" rx="8" fill="#fff" stroke="#2447f5" stroke-opacity=".4"/><rect x="30" y="88" width="19" height="11" rx="3" fill="#2447f5" fill-opacity=".1"/><rect x="52" y="88" width="19" height="11" rx="3" fill="#2447f5" fill-opacity=".1"/><rect x="74" y="88" width="19" height="11" rx="3" fill="#2447f5" fill-opacity=".1"/><rect x="30" y="102" width="19" height="11" rx="3" fill="#2447f5" fill-opacity=".1"/><rect x="52" y="102" width="19" height="11" rx="3" fill="#2447f5" fill-opacity=".1"/><rect x="74" y="102" width="19" height="11" rx="3" fill="#2447f5" fill-opacity=".1"/><rect x="30" y="116" width="19" height="11" rx="3" fill="#2447f5" fill-opacity=".1"/><rect x="52" y="116" width="19" height="11" rx="3" fill="#2447f5" fill-opacity=".1"/><rect x="74" y="116" width="19" height="11" rx="3" fill="#2447f5" fill-opacity=".1"/><path d="M104 76L126 76" stroke="#2447f5" stroke-width="3.5" stroke-linecap="round" fill="none"/><path d="M119 70L126 76L119 82" stroke="#2447f5" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><rect x="130" y="42" width="74" height="78" rx="8" fill="#fff" stroke="#2447f5" stroke-opacity=".4"/><rect x="134" y="46" width="19" height="11" rx="3" fill="#2447f5" fill-opacity=".1"/><rect x="156" y="46" width="19" height="11" rx="3" fill="#2447f5" fill-opacity=".1"/><rect x="178" y="46" width="19" height="11" rx="3" fill="#2447f5" fill-opacity=".1"/><rect x="134" y="60" width="19" height="11" rx="3" fill="#2447f5" fill-opacity=".1"/><rect x="156" y="60" width="19" height="11" rx="3" fill="#2447f5" fill-opacity=".1"/><rect x="178" y="60" width="19" height="11" rx="3" fill="#2447f5" fill-opacity=".1"/><rect x="134" y="74" width="19" height="11" rx="3" fill="#2447f5" fill-opacity=".1"/><rect x="156" y="74" width="19" height="11" rx="3" fill="#2447f5" fill-opacity=".1"/><rect x="178" y="74" width="19" height="11" rx="3" fill="#2447f5" fill-opacity=".1"/><rect x="134" y="88" width="19" height="11" rx="3" fill="#2447f5" fill-opacity=".1"/><rect x="156" y="88" width="19" height="11" rx="3" fill="#2447f5" fill-opacity=".1"/><rect x="178" y="88" width="19" height="11" rx="3" fill="#2447f5" fill-opacity=".1"/><rect x="134" y="102" width="19" height="11" rx="3" fill="#2447f5" fill-opacity=".1"/><rect x="156" y="102" width="19" height="11" rx="3" fill="#2447f5" fill-opacity=".1"/><rect x="178" y="102" width="19" height="11" rx="3" fill="#2447f5" fill-opacity=".1"/><g transform="translate(210 112) rotate(3) scale(0.72)"><circle r="34" fill="#2447f5"/><circle r="34" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3" transform="scale(.86)"/><g fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" transform="translate(-19.2 -19.2) scale(1.6)"><path d="M6 4v5a4 4 0 004 4h4a4 4 0 014 4v3M18 4v5a4 4 0 01-4 4M15 19l3 3 3-3"/></g></g></svg></div></section><div class="addbar" id="addbar"><button type="button" class="addbtn" id="addbtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add file</button><span class="addtx">or drop files anywhere on this page</span><span class="addfmt">CSV, TSV, Excel or ODS files</span><span class="addsp"></span><p class="addmsg" id="addmsg" role="status" aria-live="polite"></p></div><div class="dropov" id="dropov" aria-hidden="true"><div><b>Drop to add your file</b><span>CSV, TSV, Excel or ODS files. It stays on this device.</span></div></div><style>#nohide{display:none!important}</style>
+
+<script src="../lib/data/xlsx.full.min.js"></script><script src="../lib/data/papaparse.min.js"></script><script src="../lib/jszip.min.js"></script><input type="file" id="fl" multiple accept=".csv,.tsv,.txt,.xlsx,.xls,.xlsm,.ods" style="display:none"><div class="pn" id="lstw"><div id="lst"></div></div><div class="pn" style="margin-top:14px"><div class="row" style="margin:0"><label>Match columns by <select id="mode"><option value="name">Column name</option><option value="pos">Position</option></select></label><label><input type="checkbox" id="alls"> Use every sheet in each file</label><label><input type="checkbox" id="src" checked> Add a "Source file" column</label><label>Save as <select id="out"><option value="xlsx">Excel</option><option value="csv">CSV</option></select></label></div></div>
+<div class="pn" style="margin-top:14px" id="sum" hidden></div><div class="pn" style="margin-top:14px"><div class="row" style="margin:0"><button type="button" id="go" disabled>Download</button><span id="msg" role="status"></span></div></div>
+</main>
+<script>
+var $=function(i){return document.getElementById(i)};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function copyText(t,b){var done=function(){if(b){var o=b.textContent;b.textContent='Copied';setTimeout(function(){b.textContent=o},1200)}};try{navigator.clipboard.writeText(t).then(done,fb)}catch(e){fb()}function fb(){var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity=0;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove();done()}}
+function dlText(name,t,mime){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:mime||'text/plain'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)}
+function val(i){var e=$(i);return e.value!==undefined&&e.tagName!=='DIV'?e.value:e.textContent}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-copy]');if(b){copyText(val(b.dataset.copy),b);return}b=e.target.closest('[data-dl]');if(b){var p=b.dataset.dl.split('|');dlText(p[1],val(p[0]),p[2])}});
+function bind(ids,fn){ids.split(',').forEach(function(i){var e=$(i);if(!e)return;e.addEventListener('input',fn);e.addEventListener('change',fn)})}
+function readText(inp,cb){var f=inp.files&&inp.files[0];if(!f)return;var r=new FileReader();r.onload=function(){cb(String(r.result),f)};r.readAsText(f)}
+function pad(n,w){n=String(n);while(n.length<(w||2))n='0'+n;return n}
+</script>
+<script>var FILES=[],MULTI=true,XLMAX=1048576;
+function ext(n){return(String(n).split('.').pop()||'').toLowerCase()}
+function base(n){return String(n).replace(/\.[^.]+$/,'')}
+function isTxt(n){return /^(csv|tsv|txt)$/.test(ext(n))}
+function parseFile(f){return f.arrayBuffer().then(function(buf){
+ if(isTxt(f.name)){var t=new TextDecoder('utf-8').decode(buf),r=Papa.parse(t,{skipEmptyLines:'greedy'});return{name:f.name,delim:r.meta.delimiter,sheets:[{name:'Sheet1',rows:r.data}]}}
+ var wb=XLSX.read(buf,{type:'array',cellDates:true});return{name:f.name,sheets:wb.SheetNames.map(function(n){return{name:n,rows:XLSX.utils.sheet_to_json(wb.Sheets[n],{header:1,raw:true,defval:'',blankrows:false})}})}})}
+function dstr(d){var y=d.getFullYear(),m=pad(d.getMonth()+1),da=pad(d.getDate()),h=d.getHours(),mi=d.getMinutes(),s=d.getSeconds();return y+'-'+m+'-'+da+((h||mi||s)?' '+pad(h)+':'+pad(mi)+':'+pad(s):'')}
+function cv(v){if(v==null)return'';if(v instanceof Date)return isNaN(v)?'':dstr(v);return v}
+function toCSV(rows,sep,bom){var o=rows.map(function(r){return r.map(function(v){v=String(cv(v));return(v.indexOf(sep)>=0||/["\n\r]/.test(v))?'"'+v.replace(/"/g,'""')+'"':v}).join(sep)}).join('\r\n');return(bom?'\ufeff':'')+o+'\r\n'}
+function numify(rows){return rows.map(function(r){return r.map(function(v){return(typeof v==='string'&&/^-?(0|[1-9]\d{0,14})(\.\d+)?$/.test(v)&&v.length<16)?parseFloat(v):v})})}
+function safeSheet(n,used){n=String(n||'Sheet').replace(/[\[\]:*?\/\\]/g,' ').trim().slice(0,31)||'Sheet';var b=n,i=2;while(used.indexOf(n.toLowerCase())>=0){var s=' ('+i++ +')';n=b.slice(0,31-s.length)+s}used.push(n.toLowerCase());return n}
+function book(sheets,filter){var wb=XLSX.utils.book_new(),used=[];sheets.forEach(function(s){var ws=XLSX.utils.aoa_to_sheet(s.rows,{cellDates:true}),w=[];s.rows.slice(0,200).forEach(function(r){r.forEach(function(v,i){var l=String(cv(v)).length;w[i]=Math.max(w[i]||6,Math.min(48,l+2))})});ws['!cols']=w.map(function(x){return{wch:x}});if(filter&&s.rows.length&&s.rows[0].length)ws['!autofilter']={ref:XLSX.utils.encode_range({s:{r:0,c:0},e:{r:s.rows.length-1,c:s.rows[0].length-1}})};XLSX.utils.book_append_sheet(wb,ws,safeSheet(s.name,used))});return wb}
+function bytes(sheets,type,filter){return XLSX.write(book(sheets,filter),{type:'array',bookType:type||'xlsx',compression:true})}
+var MIME={xlsx:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',xls:'application/vnd.ms-excel',ods:'application/vnd.oasis.opendocument.spreadsheet',csv:'text/csv',tsv:'text/tab-separated-values',json:'application/json',zip:'application/zip'};
+function save(name,data,mime){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:mime||MIME[ext(name)]||'application/octet-stream'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},800)}
+function saveZip(entries,name){var z=new JSZip(),seen={};entries.forEach(function(e){var n=e.name;if(seen[n.toLowerCase()]){var m=/^(.*?)(\.[^.]+)?$/.exec(n);n=m[1]+' ('+seen[n.toLowerCase()]+')'+(m[2]||'')}seen[e.name.toLowerCase()]=(seen[e.name.toLowerCase()]||1)+1;z.file(n,e.data)});return z.generateAsync({type:'blob',compression:'DEFLATE'}).then(function(b){save(name,b,'application/zip')})}
+function clean(n){return String(n).replace(/[\\\/:*?"<>|]+/g,'_').trim().slice(0,80)||'file'}
+function say(t,cls){var m=$('msg');if(!m)return;m.className=cls||'';m.textContent=t||''}
+function tableHTML(rows,max){max=max||8;var h='<div class="sc"><table class="tbl"><tbody>';rows.slice(0,max).forEach(function(r,i){h+='<tr>'+r.slice(0,12).map(function(v){return(i?'<td>':'<th>')+esc(String(cv(v)).slice(0,40))+(i?'</td>':'</th>')}).join('')+(r.length>12?'<td>…</td>':'')+'</tr>'});return h+'</tbody></table></div>'+(rows.length>max?'<p class="sub" style="margin:8px 0 0">Showing the first '+(max-1)+' of '+(rows.length-1).toLocaleString()+' rows.</p>':'')}
+function listFiles(){var L=$('lst');if(!L)return;if(!FILES.length){L.innerHTML='<p class="sub" style="margin:0">No file yet. Press Add file above, or drop one anywhere on this page.</p>';return}
+ L.innerHTML='<div class="sc"><table class="tbl"><thead><tr><th>File</th><th class="n">Sheets</th><th class="n">Rows</th><th class="n">Columns</th><th></th></tr></thead><tbody>'+FILES.map(function(f,i){var r=0,c=0;f.sheets.forEach(function(s){r+=Math.max(0,s.rows.length-1);s.rows.forEach(function(x){c=Math.max(c,x.length)})});return'<tr><td style="word-break:break-all">'+esc(f.name)+'</td><td class="n">'+f.sheets.length+'</td><td class="n">'+r.toLocaleString()+'</td><td class="n">'+c+'</td><td style="width:50px"><button type="button" class="g" data-rm="'+i+'" aria-label="Remove '+esc(f.name)+'">&times;</button></td></tr>'}).join('')+'</tbody></table></div>'}
+function change(){listFiles();try{onFiles()}catch(e){say(e.message,'err')}}
+if($('lst'))$('lst').addEventListener('click',function(e){var b=e.target.closest('[data-rm]');if(b){FILES.splice(+b.dataset.rm,1);change()}});
+$('fl').addEventListener('change',function(){var fs=[].slice.call(this.files);this.value='';if(!fs.length)return;say('Reading…');var ok=fs.filter(function(f){return SHEET_EXT.indexOf(ext(f.name))>=0});if(!MULTI&&ok.length)ok=[ok[0]];
+ Promise.all(ok.map(function(f){return parseFile(f).catch(function(){return{err:f.name}})})).then(function(R){var bad=R.filter(function(r){return r.err}).map(function(r){return r.err});R=R.filter(function(r){return!r.err});if(!MULTI)FILES=R.slice(0,1);else FILES=FILES.concat(R);say(bad.length?'Could not read: '+bad.join(', '):(fs.length>ok.length?'Skipped files this tool cannot open.':''),bad.length?'err':'');change()})});
+var SHEET_EXT=['csv','tsv','txt','xlsx','xls','xlsm','ods'];
+var MG=null;
+function norm(s){return String(cv(s)).trim().toLowerCase()}
+function merge(){var srcs=[];FILES.forEach(function(f){(($('alls').checked)?f.sheets:f.sheets.slice(0,1)).forEach(function(s){if(s.rows.length)srcs.push({f:f,s:s})})});
+ var cols=[],keys=[],rows=[],miss=[];
+ srcs.forEach(function(x){var hd=x.s.rows[0].map(function(h,i){return String(cv(h)).trim()||'Column '+(i+1)}),seen={},map=[];
+  hd.forEach(function(h,i){var k=$('mode').value==='pos'?String(i):norm(h);if(seen[k]){var n=2;while(seen[k+'#'+n])n++;k=k+'#'+n}seen[k]=1;var ix=keys.indexOf(k);if(ix<0){keys.push(k);cols.push(h);ix=keys.length-1}map.push(ix)});
+  x.map=map;x.n=map.length});
+ srcs.forEach(function(x){var lab=x.f.name+(($('alls').checked&&x.f.sheets.length>1)?' ('+x.s.name+')':'');x.s.rows.slice(1).forEach(function(r){var o=new Array(cols.length).fill('');x.map.forEach(function(ix,i){if(r[i]!==undefined)o[ix]=r[i]});if($('src').checked)o.push(lab);rows.push(o)})});
+ var hdr=cols.slice();if($('src').checked)hdr.push('Source file');
+ srcs.forEach(function(x){var have=x.map,m=cols.filter(function(c,i){return have.indexOf(i)<0});if(m.length&&$('mode').value==='name')miss.push(x.f.name+' has no: '+m.join(', '))});
+ return{rows:[hdr].concat(rows),srcs:srcs,miss:miss}}
+function onFiles(){var s=$('sum');$('go').disabled=FILES.length<2;s.hidden=!FILES.length;if(FILES.length<2){s.innerHTML=FILES.length?'<p class="sub" style="margin:0">Add at least one more file to merge.</p>':'';MG=null;return}
+ MG=merge();var n=MG.rows.length-1,h='<div class="kv"><div><b>'+MG.srcs.length+'</b><span>Tables merged</span></div><div><b>'+n.toLocaleString()+'</b><span>Rows</span></div><div><b>'+MG.rows[0].length+'</b><span>Columns</span></div></div>';
+ if(MG.miss.length)h+='<p class="err" style="margin:10px 0 0">Some files are missing columns (left blank): '+esc(MG.miss.join('. '))+'</p>';
+ if(n+1>XLMAX&&$('out').value==='xlsx')h+='<p class="err" style="margin:10px 0 0">That is more rows than Excel can hold. Save as CSV instead.</p>';
+ s.innerHTML=h+'<div style="margin-top:12px">'+tableHTML(MG.rows,6)+'</div>'}
+bind('mode,alls,src,out',onFiles);
+$('go').onclick=function(){if(!MG)return;var o=$('out').value;if(o==='xlsx'){if(MG.rows.length>XLMAX){say('Too many rows for Excel. Choose CSV.','err');return}save('merged.xlsx',bytes([{name:'Merged',rows:numify(MG.rows)}],'xlsx',true))}else save('merged.csv',toCSV(MG.rows,',',true));say('Done. '+(MG.rows.length-1).toLocaleString()+' rows.','ok')};
+listFiles();</script>
+<script src="../tools.js"></script><script src="../shell.js"></script><script>if('serviceWorker'in navigator&&/^https?:/.test(location.protocol))addEventListener('load',function(){navigator.serviceWorker.register('../sw.js').catch(function(){})})</script>
+<script>(function(){if(!/[?&]from=drop\b/.test(location.search))return;var A=[{"exts":["csv","tsv","txt","xlsx","xls","xlsm","ods"],"input":"#fl","text":"Merge it with other files"}];
+function get(cb){try{var r=indexedDB.open('tf-handoff',1);r.onupgradeneeded=function(){r.result.createObjectStore('f')};r.onerror=function(){cb(null)};r.onsuccess=function(){var db=r.result,tx=db.transaction('f','readwrite'),s=tx.objectStore('f'),g=s.get('file');g.onsuccess=function(){var f=g.result;s.delete('file');tx.oncomplete=function(){db.close();cb(f)}};g.onerror=function(){cb(null)}}}catch(e){cb(null)}}
+function pick(f){var ext=(f.name.split('.').pop()||'').toLowerCase(),mime=(f.type||'').split('/')[0]+'/*';for(var i=0;i<A.length;i++){if(A[i].exts.indexOf(ext)>=0||(f.type&&A[i].exts.indexOf(mime)>=0))return A[i].input}return A[0]&&A[0].input}
+function go(){get(function(f){if(!f)return;var el=document.querySelector(pick(f));if(!el)return;try{var dt=new DataTransfer();dt.items.add(f);el.files=dt.files;el.dispatchEvent(new Event('change',{bubbles:true}))}catch(e){}try{history.replaceState(null,'',location.pathname)}catch(e){}})}
+if(document.readyState==='complete')go();else addEventListener('load',go)}());</script>
+<script>(function(){var C={"inputs":["#fl"],"multi":true,"hint":"CSV, TSV, Excel or ODS files"},A=[{"exts":["csv","tsv","txt","xlsx","xls","xlsm","ods"],"input":"#fl","text":"Merge it with other files"}];var bar=document.getElementById('addbar'),ov=document.getElementById('dropov'),msg=document.getElementById('addmsg'),btn=document.getElementById('addbtn');if(!bar)return;
+function $(s){return document.querySelector(s)}
+function vis(){var o=[];C.inputs.forEach(function(s){var e=$(s);if(e&&!(e.parentElement&&e.parentElement.closest('[hidden]')))o.push(e)});return o}
+function ok(f){var ext=(f.name.split('.').pop()||'').toLowerCase(),m=(f.type||'').split('/')[0]+'/*';return A.some(function(a){return a.exts.indexOf(ext)>=0||(f.type&&a.exts.indexOf(m)>=0)})}
+function setf(el,fs){try{var dt=new DataTransfer();for(var i=0;i<fs.length;i++)dt.items.add(fs[i]);el.files=dt.files;el.dispatchEvent(new Event('change',{bubbles:true}))}catch(e){}}
+function say(t){msg.textContent=t||''}
+function slotsLeft(){return C.filled?C.inputs.filter(function(s,i){return!$(C.filled[i])}):C.inputs}
+function route(fs){say('');fs=[].slice.call(fs);if(!fs.length)return;var good=fs.filter(ok);if(!good.length){say('That file type is not supported here. This tool takes '+C.hint+'.');return}if(good.length<fs.length)say('Skipped '+(fs.length-good.length)+' file'+(fs.length-good.length>1?'s':'')+' this tool cannot open.');
+ if(C.filled){var left=slotsLeft();if(!left.length)left=C.inputs.slice();if(good.length>=2){setf($(C.inputs[0]),[good[0]]);setf($(C.inputs[1]),[good[1]])}else setf($(left[0]),[good[0]]);return}
+ var v=vis();if(!v.length)return;setf(v[0],C.multi?good:[good[0]])}
+btn.addEventListener('click',function(){say('');if(C.filled){var l=slotsLeft();var e=$(l.length?l[0]:C.inputs[0]);e.value='';e.click();return}var v=vis();if(v.length){v[0].value='';v[0].click()}});
+if(C.sample){var sb=document.getElementById('addsamp');if(sb)sb.addEventListener('click',function(){var e=$(C.sample);if(e)e.click()})}
+var n=0;function has(e){var t=e.dataTransfer&&e.dataTransfer.types;return t&&[].indexOf.call(t,'Files')>=0}
+addEventListener('dragenter',function(e){if(!has(e))return;e.preventDefault();n++;ov.classList.add('on')},true);
+addEventListener('dragover',function(e){if(!has(e))return;e.preventDefault();e.stopPropagation();try{e.dataTransfer.dropEffect='copy'}catch(x){}ov.classList.add('on')},true);
+addEventListener('dragleave',function(e){if(!has(e))return;n=Math.max(0,n-1);if(!n||e.relatedTarget===null)ov.classList.remove('on')},true);
+addEventListener('drop',function(e){if(!has(e))return;e.preventDefault();e.stopPropagation();n=0;ov.classList.remove('on');route(e.dataTransfer.files)},true);
+addEventListener('dragend',function(){n=0;ov.classList.remove('on')},true);
+document.addEventListener('change',function(e){var t=e.target;if(C.inputs.some(function(s){return $(s)===t})&&t.files&&t.files.length){btn.lastChild.nodeValue=C.multi?'Add more files':(C.filled?'Add file':'Replace file')}},true)
+}());</script>
+</body>
+</html>
