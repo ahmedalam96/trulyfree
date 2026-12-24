@@ -10,13 +10,13 @@
 <script src="../lib/pdfconv/bank.js"></script>
 <script src="../lib/pdfconv/word.js"></script>
 <style>/*tokens*/
-:root{--bg:#000;--panel:#0a0a0a;--ink:#fff;--mute:#b8b8b8;--line:#242424;--acc:#ffb224;--brand:#ffb224;--btn:#fff;--btn2:#fff;--btnink:#000;--r:10px;--shadow:none;--delbg:#2a1412;--addbg:#10261a;--delmk:#7a2f2a;--addmk:#25704a;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{--bg:#f2f4f8;--panel:#ffffff;--soft:#e9edf3;--ink:#10131a;--mute:#454d5e;--line:#d5dbe5;--acc:#2447f5;--brand:#2447f5;--btn:#10131a;--btn2:#10131a;--btnink:#ffffff;--r:10px;--shadow:0 1px 2px rgba(16,19,26,.06);--delbg:#fde7e4;--addbg:#dff4e8;--delmk:#f5b5ad;--addmk:#9fdcbb;--fh:"Bricolage Grotesque","Instrument Sans",system-ui,sans-serif;--fb:"Instrument Sans",Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 
 html{scroll-padding-top:72px}
 *,*:before,*:after{box-sizing:inherit}
-body{margin:0;background-color:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+body{margin:0;background-color:var(--bg);color:var(--ink);font:16px/1.55 var(--fb);-webkit-font-smoothing:antialiased}
 main{max-width:none;margin:0;padding:20px clamp(16px,2.2vw,40px) 48px}
-h1{font-family:Inter,system-ui,sans-serif;font-weight:700;font-size:clamp(2rem,4.5vw,2.7rem);line-height:1.06;margin:14px 0 12px;letter-spacing:-.045em}
+h1{font-family:var(--fh);font-weight:700;font-size:clamp(2rem,4.5vw,2.7rem);line-height:1.06;margin:14px 0 12px;letter-spacing:-.045em}
 .lede{color:var(--mute);max-width:62ch;margin:0 0 16px}
 .opts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;align-items:center}
 .opts label{display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--panel);padding:5px 10px;border-radius:var(--r);font-size:.9rem;cursor:pointer}
@@ -29,13 +29,13 @@ h1{font-family:Inter,system-ui,sans-serif;font-weight:700;font-size:clamp(2rem,4
 textarea{font:13px/1.5 "JetBrains Mono",ui-monospace,monospace;display:block;margin:0;padding:12px;border:0;background:transparent;color:var(--ink);resize:vertical;width:100%;white-space:pre;overflow:auto}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 button{font:inherit;font-weight:500;font-size:.92rem;border:1px solid var(--btn);background:var(--btn);color:var(--btnink);border-radius:8px;padding:8px 14px;cursor:pointer}
-button:hover:not(:disabled){background:var(--brand);border-color:var(--brand);color:#000}
+button:hover:not(:disabled){background:var(--brand);border-color:var(--brand);color:#fff}
 button.g{background:var(--panel);color:var(--ink);border-color:var(--line);box-shadow:none}button.g:hover:not(:disabled){opacity:1;background:var(--bg);color:var(--ink);border-color:var(--mute)}
 button[aria-pressed=true]{background:var(--btn);border-color:var(--btn);color:var(--btnink)}
 button:disabled{opacity:.45;cursor:not-allowed}
 .bar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0;align-items:center}
 .sum{margin:8px 0 10px;color:var(--mute)}.sum b{color:var(--ink)}
-.msg{color:#ff6b6b;min-height:1.2em}
+.msg{color:#c4281c;min-height:1.2em}
 .tw{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:var(--r)}
 table{border-collapse:collapse;width:100%;font:12.5px/1.45 "JetBrains Mono",ui-monospace,monospace}
 td,th{text-align:left}
@@ -59,7 +59,7 @@ input[type=range],input[type=checkbox],input[type=radio]{accent-color:var(--btn)
 .bt-back a:hover{opacity:.75}
 
 input,select,textarea{box-sizing:border-box!important;max-width:100%}
-select{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif!important;font-size:.92rem;appearance:none;-webkit-appearance:none;padding-right:30px!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 11px center;cursor:pointer}
+select{font-family:var(--fb)!important;font-size:.92rem;appearance:none;-webkit-appearance:none;padding-right:30px!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 11px center;cursor:pointer}
 select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 11px center!important}
 input[type=file]{width:100%;font-size:.82rem}
 input[type=color]{width:46px;height:34px;padding:2px!important;border-radius:var(--r);border:1px solid var(--line);background:var(--panel);cursor:pointer}
@@ -78,38 +78,40 @@ details>summary{cursor:pointer}
 
 /*toolbar*/
 .tbar{margin:0!important;width:100%;border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:5}
-.tbar .in{width:100%;box-sizing:border-box;max-width:none;margin:0;padding:0 clamp(16px,2.2vw,40px);height:56px;display:flex;align-items:center;gap:12px}
-.tbar .brand{display:flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none;font-weight:700;letter-spacing:-.025em;font-size:.98rem}
-.tbar .lm{width:24px;height:24px;border-radius:7px;background:#ffb224;display:inline-block;position:relative}
-.tbar .lm:after{content:"";position:absolute;left:6px;top:7px;width:12px;height:10px;background:linear-gradient(#000,#000) 0 0/12px 2px no-repeat,linear-gradient(#000,#000) 0 4px/12px 2px no-repeat,linear-gradient(#000,#000) 0 8px/8px 2px no-repeat}
-.tbar .sl{color:var(--line);font-size:1.3rem;font-weight:300}
-.tbar h1{margin:0;display:flex;align-items:center;gap:10px;font-size:1rem;font-weight:650;letter-spacing:-.02em;line-height:1}
-.tbar .ti{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:color-mix(in srgb,var(--h) 16%,#000)}
-.tbar .ti svg{width:16px;height:16px;stroke:var(--h);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.tbar .in{width:100%;box-sizing:border-box;max-width:none;margin:0;padding:0 clamp(16px,2.2vw,40px);height:60px;display:flex;align-items:center;gap:12px}
+.tbar .brand,.tbar .sl,.tbar .al{display:none}
+.tbar h1{margin:0;display:flex;align-items:center;gap:11px;font-family:var(--fh);font-size:1.18rem;font-weight:700;letter-spacing:-.025em;line-height:1}
+.tbar .ti{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;background:var(--h)}
+.tbar .ti svg{width:17px;height:17px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .tbar .sp{flex:1}
-.tbar .al{color:var(--mute);text-decoration:none;font-size:.88rem}.tbar .al:hover{color:var(--ink)}
-.tbar .priv{display:flex;align-items:center;gap:7px;color:var(--mute);font-size:.84rem;padding-left:14px;border-left:1px solid var(--line)}
-.tbar .priv:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--h)}
+.tbar .priv{display:flex;align-items:center;gap:7px;color:var(--mute);font-size:.84rem}
+.tbar .priv:before{content:"";width:7px;height:7px;border-radius:50%;background:#0b8f63}
 .sub{color:var(--mute);margin:4px 0 16px;max-width:70ch;font-size:.97rem}
-@media(max-width:620px){.tbar .priv,.tbar .al,.tbar .sl{display:none}.tbar .in{gap:10px}}
+@media(max-width:620px){.tbar .priv{display:none}.tbar .in{gap:10px}}
 @media print{.tbar{display:none!important}}
 .drop:hover,.drop.on,.drop.over{border-color:var(--h)}
 .addbar{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;margin:2px 0 18px}
-.addbtn{display:inline-flex;align-items:center;gap:8px;background:#fff;color:#000;border:0;border-radius:8px;padding:10px 18px;font:600 .95rem Inter,system-ui,sans-serif;cursor:pointer;box-shadow:none}
-.addbtn:hover{background:var(--h,#ffb224)}
+.addbtn{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#fff;border:0;border-radius:9px;padding:10px 18px;font:600 .95rem var(--fb);cursor:pointer;box-shadow:none}
+.addbtn:hover{background:var(--h,#2447f5);color:#fff}
 .addbtn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
 .addtx{color:var(--mute);font-size:.92rem}.addfmt{color:var(--mute);font-size:.82rem;border:1px solid var(--line);border-radius:6px;padding:2px 8px}
 .addsp{flex:1}.addlnk{background:none;border:0;color:var(--ink);text-decoration:underline;font:inherit;font-size:.92rem;padding:4px;cursor:pointer;box-shadow:none}
-.addmsg{flex-basis:100%;color:#ff8a8a;font-size:.9rem;margin:0}.addmsg:empty{display:none}
-.dropov{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.86);display:flex;align-items:center;justify-content:center;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .12s}
+.addmsg{flex-basis:100%;color:#c4281c;font-size:.9rem;margin:0}.addmsg:empty{display:none}
+.dropov{position:fixed;inset:0;z-index:50;background:rgba(16,19,26,.72);display:flex;align-items:center;justify-content:center;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .12s}
 .dropov.on{opacity:1;visibility:visible}
-.dropov div{border:2px solid var(--h,#ffb224);border-radius:16px;padding:44px 56px;text-align:center;background:#0a0700;max-width:min(560px,86vw)}
-.dropov b{display:block;font-size:1.4rem;color:var(--h,#ffb224);margin-bottom:6px}.dropov span{color:var(--mute);font-size:.95rem}
+.dropov div{border:2px solid var(--h,#2447f5);border-radius:16px;padding:44px 56px;text-align:center;background:#fff;max-width:min(560px,86vw)}
+.dropov b{display:block;font-size:1.4rem;font-family:var(--fh);color:var(--ink);margin-bottom:6px}.dropov span{color:var(--mute);font-size:.95rem}
 @media(hover:none){.addtx{display:none}}
 @media(prefers-reduced-motion:reduce){.dropov{transition:none}}
 
 html.embed .tbar,html.embed .addbar,html.embed .sub{display:none!important}
 html.embed main{padding-top:14px}
+
+.hero{display:flex;align-items:center;gap:18px;justify-content:space-between;margin:0 0 14px;padding:4px 4px 4px 2px;border:0;border-radius:0;background:none}
+.hero .sub{margin:0;font-size:1rem;color:var(--muted,#5b6472);max-width:56ch;line-height:1.5;font-weight:400}
+.hero .art{flex:0 0 auto;width:96px;line-height:0;opacity:.85}.hero .art svg{width:100%;height:auto;display:block}
+@media(max-width:640px){.hero{padding:10px 8px 10px 14px;gap:6px}.hero .sub{font-size:.95rem}.hero .art{width:64px}}
+html.embed .hero{display:none!important}
 
 select,input[type=number],input[type=password]{font:13px "JetBrains Mono",monospace;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:var(--r);padding:5px 7px;max-width:100%}
 .qg{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin:14px 0}
@@ -128,7 +130,7 @@ select,input[type=number],input[type=password]{font:13px "JetBrains Mono",monosp
 .panel h3{margin:0 0 10px;font-size:1rem}
 .seg{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 4px}
 .seg button{background:var(--panel);color:var(--ink);border:1px solid var(--line);box-shadow:none;padding:8px 16px}
-.seg button.on{background:var(--acc);color:#111;border-color:var(--acc);font-weight:700}
+.seg button.on{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:700}
 .seg.s button{padding:5px 12px;font-size:.9rem}
 .opt{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin:12px 0 0}
 .opt label{display:flex;gap:6px;align-items:center}
@@ -154,12 +156,12 @@ input[type=range]{width:180px;accent-color:var(--acc)}
 .big{font-size:1.05rem;padding:12px 26px}
 </style>
 <meta name="description" content="Free PDF to Excel and PDF to Word converter in your browser. Finds tables, checks bank statement balances, reads scanned PDFs with OCR. No upload, no signup, no watermark."><link rel="canonical" href="https://ahmedalam96.github.io/trulyfree/tools/pdf-converter.html"><meta property="og:title" content="PDF Converter | TrulyFree"><meta property="og:description" content="Free PDF to Excel and PDF to Word converter in your browser. Finds tables, checks bank statement balances, reads scanned PDFs with OCR. No upload, no signup, no watermark."><meta property="og:type" content="website"><meta property="og:url" content="https://ahmedalam96.github.io/trulyfree/tools/pdf-converter.html"><meta name="twitter:card" content="summary">
-<link rel="icon" href="../icon-192.png"><link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#000000"><link rel="apple-touch-icon" href="../icon-192.png"><script>if(/[?&]embed=1/.test(location.search))document.documentElement.classList.add("embed")</script>
+<link rel="icon" href="../icon-192.png"><link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#f2f4f8"><link rel="apple-touch-icon" href="../icon-192.png"><script>if(/[?&]embed=1/.test(location.search))document.documentElement.classList.add("embed")</script>
 </head>
 <body>
-<header class="tbar" style="--h:#2fbf8f"><div class="in"><a class="brand" href="../index.html"><span class="lm"></span>TrulyFree</a><span class="sl">/</span><h1><span class="ti"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M8.5 12.5h4.5M11 10.5l2 2-2 2M8.5 17h7"/></svg></span>PDF Converter</h1><span class="sp"></span><a class="al" href="../index.html">All tools</a><span class="priv">Runs on your device</span></div></header>
-<style>:root{--h:#2fbf8f;--brand:#2fbf8f;--acc:#2fbf8f}</style><main>
-<p class="sub">Turn PDFs into Excel, Word, text or images. It finds tables, checks bank statement balances and reads scanned pages.</p><div class="addbar" id="addbar"><button type="button" class="addbtn" id="addbtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add file</button><span class="addtx">or drop files anywhere on this page</span><span class="addfmt">PDF files</span><span class="addsp"></span><p class="addmsg" id="addmsg" role="status" aria-live="polite"></p></div><div class="dropov" id="dropov" aria-hidden="true"><div><b>Drop to add your file</b><span>PDF files. It stays on this device.</span></div></div><style>#nodz{display:none!important}</style>
+<header class="tbar" style="--h:#d9480f"><div class="in"><a class="brand" href="../index.html"><span class="lm"></span>TrulyFree</a><span class="sl">/</span><h1><span class="ti"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M8.5 12.5h4.5M11 10.5l2 2-2 2M8.5 17h7"/></svg></span>PDF Converter</h1><span class="sp"></span><a class="al" href="../index.html">All tools</a><span class="priv">Runs on your device</span></div></header>
+<style>:root{--h:#d9480f;--brand:#d9480f;--acc:#d9480f}</style><main>
+<section class="hero" style="--h:#d9480f"><p class="sub">Turn PDFs into Excel, Word, text or images. It finds tables, checks bank statement balances and reads scanned pages.</p><div class="art"><svg viewBox="0 0 250 150" role="img" aria-hidden="true" focusable="false"><ellipse cx="125" cy="140" rx="92" ry="7" fill="#d9480f" fill-opacity=".1"/><circle cx="31" cy="36" r="5" fill="#d9480f" fill-opacity="0.35"/><circle cx="229" cy="44" r="3" fill="#d9480f" fill-opacity="0.5"/><circle cx="33" cy="121" r="4" fill="#d9480f" fill-opacity="0.25"/><circle cx="215" cy="133" r="6" fill="#d9480f" fill-opacity="0.2"/><path d="M214 20v10M209 25h10" stroke="#d9480f" stroke-opacity=".5" stroke-width="2.5" stroke-linecap="round"/><g transform="rotate(-9 110 80)"><rect x="52" y="22" width="92" height="116" rx="9" fill="#fff" stroke="#d9480f" stroke-opacity=".25"/><path d="M64 44h50M64 56h64M64 68h40" stroke="#d9480f" stroke-opacity=".25" stroke-width="5" stroke-linecap="round"/></g><g transform="rotate(7 130 80)"><rect x="86" y="16" width="96" height="120" rx="9" fill="#fff" stroke="#d9480f" stroke-opacity=".35"/><path d="M168 16v20h-0l14-14z" fill="#d9480f" fill-opacity=".15"/><path d="M99 44h52M99 56h68M99 68h46M99 80h60M99 92h30" stroke="#d9480f" stroke-opacity=".3" stroke-width="5" stroke-linecap="round"/></g><g transform="translate(180 102) rotate(0) scale(1)"><circle r="34" fill="#d9480f"/><circle r="34" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3" transform="scale(.86)"/><g fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" transform="translate(-19.2 -19.2) scale(1.6)"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M8.5 12.5h4.5M11 10.5l2 2-2 2M8.5 17h7"/></g></g></svg></div></section><div class="addbar" id="addbar"><button type="button" class="addbtn" id="addbtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add file</button><span class="addtx">or drop files anywhere on this page</span><span class="addfmt">PDF files</span><span class="addsp"></span><p class="addmsg" id="addmsg" role="status" aria-live="polite"></p></div><div class="dropov" id="dropov" aria-hidden="true"><div><b>Drop to add your file</b><span>PDF files. It stays on this device.</span></div></div><style>#nodz{display:none!important}</style>
 
 <input type="file" id="fi" accept="application/pdf,.pdf" multiple hidden>
 <div class="qg" id="files"></div>
@@ -219,7 +221,7 @@ var $=function(i){return document.getElementById(i)};
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
 pdfjsLib.GlobalWorkerOptions.workerSrc='../lib/pdf.worker.min.js';
 var F=[],S={fmt:'xlsx',xmode:'tables',k:1.1,wmode:'edit'},busy=false,MAXP=500;
-function msg(t,bad){$('msg').textContent=t||'';$('msg').style.color=bad?'#ff6b6b':'var(--mute)'}
+function msg(t,bad){$('msg').textContent=t||'';$('msg').style.color=bad?'#c4281c':'var(--mute)'}
 function bar(p){$('pb').hidden=p==null;if(p!=null)$('pf').style.width=Math.round(p*100)+'%'}
 function loadScript(u){return new Promise(function(ok,no){var s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=function(){no(new Error('Could not load a helper library. Check your connection.'))};document.head.appendChild(s)})}
 function sz(n){return n>=1048576?(n/1048576).toFixed(1)+' MB':Math.max(1,Math.round(n/1024))+' KB'}
@@ -312,7 +314,7 @@ function render(){
     var th=it.th?'<img src="'+it.th+'" alt="First page of '+esc(it.name)+'">':'<b>'+(it.locked?'Locked':'PDF')+'</b>';
     var st='';
     if(it.state==='read')st='<div class="mt">Reading'+(it.prog?' page '+it.prog:'')+'…</div>';
-    else if(it.state==='err')st='<div class="mt" style="color:#ff6b6b">'+esc(it.err)+'</div>';
+    else if(it.state==='err')st='<div class="mt" style="color:#c4281c">'+esc(it.err)+'</div>';
     else if(it.state==='locked')st='<div class="mt">Password protected'+(it.wrong?'. That password did not work.':'.')+'</div><div class="lk"><input type="password" data-p="'+i+'" placeholder="Password" size="12" autocomplete="off"><button data-u="'+i+'">Unlock</button></div>';
     else if(it.state==='ready'){
       st='<div class="mt">'+it.n+' page'+(it.n>1?'s':'')+' · '+sz(it.f.size)+'</div>';
@@ -606,7 +608,7 @@ $('go').onclick=async function(){
 (function(){var m=/[?&]fmt=(xlsx|docx|txt|img)/.exec(location.search);if(m)S.fmt=m[1]})();
 syncSeg();update();
 </script>
-<script>if('serviceWorker'in navigator&&/^https?:/.test(location.protocol))addEventListener('load',function(){navigator.serviceWorker.register('../sw.js').catch(function(){})})</script>
+<script src="../tools.js"></script><script src="../shell.js"></script><script>if('serviceWorker'in navigator&&/^https?:/.test(location.protocol))addEventListener('load',function(){navigator.serviceWorker.register('../sw.js').catch(function(){})})</script>
 <script>(function(){if(!/[?&]from=drop\b/.test(location.search))return;var A=[{"exts":["pdf"],"input":"#fi","text":"Convert it to Excel, Word, text or images"}];
 function get(cb){try{var r=indexedDB.open('tf-handoff',1);r.onupgradeneeded=function(){r.result.createObjectStore('f')};r.onerror=function(){cb(null)};r.onsuccess=function(){var db=r.result,tx=db.transaction('f','readwrite'),s=tx.objectStore('f'),g=s.get('file');g.onsuccess=function(){var f=g.result;s.delete('file');tx.oncomplete=function(){db.close();cb(f)}};g.onerror=function(){cb(null)}}}catch(e){cb(null)}}
 function pick(f){var ext=(f.name.split('.').pop()||'').toLowerCase(),mime=(f.type||'').split('/')[0]+'/*';for(var i=0;i<A.length;i++){if(A[i].exts.indexOf(ext)>=0||(f.type&&A[i].exts.indexOf(mime)>=0))return A[i].input}return A[0]&&A[0].input}
