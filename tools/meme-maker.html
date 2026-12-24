@@ -109,6 +109,25 @@ html.embed main{padding-top:14px}
 @media(max-width:640px){.hero{padding:10px 8px 10px 14px;gap:6px}.hero .sub{font-size:.95rem}.hero .art{width:48px}}
 html.embed .hero{display:none!important}
 
+
+/* design C */
+:root{--bg:#f7f8fa;--line:#e3e7ee;--mute:#5b6270}
+.tbar{border-bottom:0!important}
+.tbar .in{height:76px}
+.tbar h1{gap:13px;font-size:1.45rem;line-height:1.15}
+.tbar .ti{width:46px;height:46px;border-radius:13px;background:color-mix(in srgb,var(--h) 12%,#fff);flex:none}
+.tbar .ti svg{width:23px;height:23px;stroke:var(--h)}
+.hero{margin:0 0 14px!important;padding:0!important}
+.hero .art{display:none!important}
+.addbar{background:#fff;border:1.5px dashed #b4bccb;border-radius:18px;padding:18px;margin:0 0 16px}
+.addbtn{border-radius:11px;padding:12px 20px}
+body.col main{max-width:920px;margin:0 auto}
+body.col .tbar .in{max-width:920px;margin:0 auto}
+@media(max-width:620px){.tbar .in{height:68px}.tbar h1{font-size:1.2rem}.tbar .ti{width:40px;height:40px}.addbar{justify-content:center}.addbtn{width:100%;justify-content:center}.addtx{display:none}
+body.col #go{width:100%;justify-content:center}}
+
+@media(max-width:620px){main input[type=color],main input[type=range],main input[type=text],main input[type=number],main select,main button{min-height:32px}main input[type=color]{min-width:40px}}
+
 .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
 @media(max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}}
 .pn{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;min-width:0}
@@ -140,7 +159,7 @@ button.g{background:#fff;color:var(--ink);border:1px solid var(--line)}button.g:
 <meta name="description" content="Make a meme from your own picture: big white text with a black outline on top and bottom. No watermark. Free, runs in your browser. Nothing is uploaded."><link rel="canonical" href="https://ahmedalam96.github.io/trulyfree/tools/meme-maker.html"><meta property="og:title" content="Meme maker | TrulyFree"><meta property="og:description" content="Make a meme from your own picture: big white text with a black outline on top and bottom. No watermark. Free, runs in your browser. Nothing is uploaded."><meta property="og:type" content="website"><meta property="og:url" content="https://ahmedalam96.github.io/trulyfree/tools/meme-maker.html"><meta name="twitter:card" content="summary">
 <link rel="icon" type="image/svg+xml" href="../logo.svg"><link rel="icon" type="image/png" href="../icon-192.png"><link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#f2f4f8"><link rel="apple-touch-icon" href="../icon-192.png"><script>if(/[?&]embed=1/.test(location.search))document.documentElement.classList.add("embed")</script>
 </head>
-<body>
+<body class="col">
 <header class="tbar" style="--h:#c026d3"><div class="in"><a class="brand" href="../index.html"><span class="lm"></span>TrulyFree</a><span class="sl">/</span><h1><span class="ti"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M6 8h12M7 16h10"/></svg></span>Meme maker</h1><span class="sp"></span><a class="al" href="../index.html">All tools</a><span class="priv">Runs on your device</span></div></header>
 <style>:root{--h:#c026d3;--brand:#c026d3;--acc:#c026d3}</style><main>
 <section class="hero" style="--h:#c026d3"><p class="sub">Add a picture, type your text and download the meme.</p><div class="art"><svg viewBox="0 0 250 150" role="img" aria-hidden="true" focusable="false"><ellipse cx="125" cy="140" rx="92" ry="7" fill="#c026d3" fill-opacity=".1"/><circle cx="26" cy="34" r="5" fill="#c026d3" fill-opacity="0.35"/><circle cx="222" cy="41" r="3" fill="#c026d3" fill-opacity="0.5"/><circle cx="37" cy="123" r="4" fill="#c026d3" fill-opacity="0.25"/><circle cx="218" cy="129" r="6" fill="#c026d3" fill-opacity="0.2"/><path d="M214 20v10M209 25h10" stroke="#c026d3" stroke-opacity=".5" stroke-width="2.5" stroke-linecap="round"/><rect x="52" y="18" width="136" height="118" rx="14" fill="#fff" stroke="#c026d3" stroke-opacity=".35"/><rect x="66" y="32" width="108" height="30" rx="7" fill="#c026d3" fill-opacity=".12"/><path d="M158 47h-30" stroke="#c026d3" stroke-opacity=".5" stroke-width="5" stroke-linecap="round"/><circle cx="72" cy="82" r="7" fill="#c026d3" fill-opacity="0.45"/><circle cx="72" cy="104" r="7" fill="#c026d3" fill-opacity="0.15"/><circle cx="98" cy="82" r="7" fill="#c026d3" fill-opacity="0.15"/><circle cx="98" cy="104" r="7" fill="#c026d3" fill-opacity="0.15"/><circle cx="124" cy="82" r="7" fill="#c026d3" fill-opacity="0.15"/><circle cx="124" cy="104" r="7" fill="#c026d3" fill-opacity="0.45"/><circle cx="150" cy="82" r="7" fill="#c026d3" fill-opacity="0.45"/><circle cx="150" cy="104" r="7" fill="#c026d3" fill-opacity="0.15"/><g transform="translate(180 96) rotate(6) scale(1)"><circle r="34" fill="#c026d3"/><circle r="34" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3" transform="scale(.86)"/><g fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" transform="translate(-19.2 -19.2) scale(1.6)"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M6 8h12M7 16h10"/></g></g></svg></div></section><div class="addbar" id="addbar"><button type="button" class="addbtn" id="addbtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add file</button><span class="addtx">or drop a file anywhere on this page</span><span class="addfmt">A picture (JPG, PNG, WebP)</span><span class="addsp"></span><p class="addmsg" id="addmsg" role="status" aria-live="polite"></p></div><div class="dropov" id="dropov" aria-hidden="true"><div><b>Drop to add your file</b><span>A picture (JPG, PNG, WebP). It stays on this device.</span></div></div><style>#fl{display:none!important}</style>

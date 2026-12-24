@@ -109,6 +109,25 @@ html.embed main{padding-top:14px}
 @media(max-width:640px){.hero{padding:10px 8px 10px 14px;gap:6px}.hero .sub{font-size:.95rem}.hero .art{width:48px}}
 html.embed .hero{display:none!important}
 
+
+/* design C */
+:root{--bg:#f7f8fa;--line:#e3e7ee;--mute:#5b6270}
+.tbar{border-bottom:0!important}
+.tbar .in{height:76px}
+.tbar h1{gap:13px;font-size:1.45rem;line-height:1.15}
+.tbar .ti{width:46px;height:46px;border-radius:13px;background:color-mix(in srgb,var(--h) 12%,#fff);flex:none}
+.tbar .ti svg{width:23px;height:23px;stroke:var(--h)}
+.hero{margin:0 0 14px!important;padding:0!important}
+.hero .art{display:none!important}
+.addbar{background:#fff;border:1.5px dashed #b4bccb;border-radius:18px;padding:18px;margin:0 0 16px}
+.addbtn{border-radius:11px;padding:12px 20px}
+body.col main{max-width:920px;margin:0 auto}
+body.col .tbar .in{max-width:920px;margin:0 auto}
+@media(max-width:620px){.tbar .in{height:68px}.tbar h1{font-size:1.2rem}.tbar .ti{width:40px;height:40px}.addbar{justify-content:center}.addbtn{width:100%;justify-content:center}.addtx{display:none}
+body.col #go{width:100%;justify-content:center}}
+
+@media(max-width:620px){main input[type=color],main input[type=range],main input[type=text],main input[type=number],main select,main button{min-height:32px}main input[type=color]{min-width:40px}}
+
 .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
 @media(max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}}
 .pn{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;min-width:0}
@@ -140,7 +159,7 @@ button.g{background:#fff;color:var(--ink);border:1px solid var(--line)}button.g:
 <meta name="description" content="Build matching color palettes from one color: shades, complements, triads and more. Free, runs in your browser. Nothing is uploaded."><link rel="canonical" href="https://ahmedalam96.github.io/trulyfree/tools/color-palette-generator.html"><meta property="og:title" content="Color palette generator | TrulyFree"><meta property="og:description" content="Build matching color palettes from one color: shades, complements, triads and more. Free, runs in your browser. Nothing is uploaded."><meta property="og:type" content="website"><meta property="og:url" content="https://ahmedalam96.github.io/trulyfree/tools/color-palette-generator.html"><meta name="twitter:card" content="summary">
 <link rel="icon" type="image/svg+xml" href="../logo.svg"><link rel="icon" type="image/png" href="../icon-192.png"><link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#f2f4f8"><link rel="apple-touch-icon" href="../icon-192.png"><script>if(/[?&]embed=1/.test(location.search))document.documentElement.classList.add("embed")</script>
 </head>
-<body>
+<body class="col">
 <header class="tbar" style="--h:#c026d3"><div class="in"><a class="brand" href="../index.html"><span class="lm"></span>TrulyFree</a><span class="sl">/</span><h1><span class="ti"><svg viewBox="0 0 24 24"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><circle cx="12" cy="16" r="3"/></svg></span>Color palette generator</h1><span class="sp"></span><a class="al" href="../index.html">All tools</a><span class="priv">Runs on your device</span></div></header>
 <style>:root{--h:#c026d3;--brand:#c026d3;--acc:#c026d3}</style><main>
 <section class="hero" style="--h:#c026d3"><p class="sub">Pick a color. Click any swatch to copy it.</p><div class="art"><svg viewBox="0 0 250 150" role="img" aria-hidden="true" focusable="false"><ellipse cx="125" cy="140" rx="92" ry="7" fill="#c026d3" fill-opacity=".1"/><circle cx="25" cy="37" r="5" fill="#c026d3" fill-opacity="0.35"/><circle cx="230" cy="42" r="3" fill="#c026d3" fill-opacity="0.5"/><circle cx="38" cy="118" r="4" fill="#c026d3" fill-opacity="0.25"/><circle cx="216" cy="126" r="6" fill="#c026d3" fill-opacity="0.2"/><path d="M214 20v10M209 25h10" stroke="#c026d3" stroke-opacity=".5" stroke-width="2.5" stroke-linecap="round"/><rect x="34" y="30" width="26" height="86" rx="8" fill="#c026d3" fill-opacity="0.95"/><rect x="64" y="40" width="26" height="86" rx="8" fill="#c026d3" fill-opacity="0.7"/><rect x="94" y="30" width="26" height="86" rx="8" fill="#c026d3" fill-opacity="0.5"/><rect x="124" y="40" width="26" height="86" rx="8" fill="#c026d3" fill-opacity="0.32"/><rect x="154" y="30" width="26" height="86" rx="8" fill="#c026d3" fill-opacity="0.18"/><g transform="translate(210 112) rotate(0) scale(0.72)"><circle r="34" fill="#c026d3"/><circle r="34" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3" transform="scale(.86)"/><g fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" transform="translate(-19.2 -19.2) scale(1.6)"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><circle cx="12" cy="16" r="3"/></g></g></svg></div></section>
@@ -161,7 +180,7 @@ function pad(n,w){n=String(n);while(n.length<(w||2))n='0'+n;return n}
 <script>function h2r(h){return[1,3,5].map(function(i){return parseInt(h.slice(i,i+2),16)})}
 function r2hsl(r,g,b){r/=255;g/=255;b/=255;var mx=Math.max(r,g,b),mn=Math.min(r,g,b),h=0,s=0,l=(mx+mn)/2,d=mx-mn;if(d){s=l>.5?d/(2-mx-mn):d/(mx+mn);h=mx===r?(g-b)/d+(g<b?6:0):mx===g?(b-r)/d+2:(r-g)/d+4;h*=60}return[h,s*100,l*100]}
 function hsl2hex(h,s,l){h=((h%360)+360)%360;s=Math.max(0,Math.min(100,s))/100;l=Math.max(0,Math.min(100,l))/100;var a=s*Math.min(l,1-l),f=function(n){var k=(n+h/30)%12;return Math.round(255*(l-a*Math.max(-1,Math.min(k-3,Math.min(9-k,1)))))};return'#'+[f(0),f(8),f(4)].map(function(x){return x.toString(16).padStart(2,'0')}).join('')}
-function ink(h){var c=h2r(h),y=(c[0]*299+c[1]*587+c[2]*114)/1000;return y>150?'#10131a':'#fff'}
+function ink(h){var c=h2r(h).map(function(v){v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)}),L=.2126*c[0]+.7152*c[1]+.0722*c[2];return (L+.05)/.0555>1.05/(L+.05)?'#10131a':'#fff'}
 function row(t,L){return'<div class="pn" style="margin-top:14px"><span class="lb">'+t+'</span><div style="display:flex;border-radius:12px;overflow:hidden;border:1px solid var(--line)">'+L.map(function(x){return'<button type="button" data-h="'+x+'" style="flex:1;min-width:0;height:84px;border:0;background:'+x+';color:'+ink(x)+';font:600 .78rem \'JetBrains Mono\',monospace;cursor:pointer;padding:0">'+x.toUpperCase()+'</button>'}).join('')+'</div></div>'}
 function run(){var h=$('hx').value.trim();if(!/^#[0-9a-f]{6}$/i.test(h)){$('msg').className='err';$('msg').textContent='Use a color like #2447F5';return}$('msg').textContent='';$('c').value=h;var c=h2r(h),H=r2hsl(c[0],c[1],c[2]),b=H[0],s=H[1],l=H[2];
  $('ps').innerHTML=row('Shades and tints',[92,82,70,58,l,40,30,20,12].map(function(x,i){return i===4?h:hsl2hex(b,s,x)}))+row('Complementary',[h,hsl2hex(b+180,s,l)])+row('Analogous',[hsl2hex(b-30,s,l),hsl2hex(b-15,s,l),h,hsl2hex(b+15,s,l),hsl2hex(b+30,s,l)])+row('Triadic',[h,hsl2hex(b+120,s,l),hsl2hex(b+240,s,l)])+row('Split complementary',[h,hsl2hex(b+150,s,l),hsl2hex(b+210,s,l)])+row('Tetradic',[h,hsl2hex(b+90,s,l),hsl2hex(b+180,s,l),hsl2hex(b+270,s,l)])+row('Monochrome',[hsl2hex(b,s,l),hsl2hex(b,s*.7,l),hsl2hex(b,s*.45,l),hsl2hex(b,s*.2,l),hsl2hex(b,0,l)])}
